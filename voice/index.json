@@ -1,1 +1,14 @@
-
+{
+ "note": "Shhanti's own voices, made by dev/make-voice.mjs. Each folder holds one voice's clips; the default voice comes first.",
+ "voices": [
+  {
+   "folder": "monika",
+   "name": "Monika",
+   "elevenlabs": {
+    "id": "1mrmwdWVC5cggRCdxBXt",
+    "name": "Monika Sogam - Soothing Meditation Guide for Peace & Mindfulness"
+   },
+   "default": true
+  }
+ ]
+}
