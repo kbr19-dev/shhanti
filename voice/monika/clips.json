@@ -1,0 +1,2483 @@
+{
+ "voice": {
+  "id": "1mrmwdWVC5cggRCdxBXt",
+  "name": "Monika Sogam - Soothing Meditation Guide for Peace & Mindfulness",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75,
+   "style": 0,
+   "use_speaker_boost": true,
+   "speed": 0.9
+  },
+  "seed": 7,
+  "made": "2026-12-11"
+ },
+ "gapSec": 0.6,
+ "clips": {
+  "Welcome.": [
+   "068396947f807e1f.ogg",
+   0.772
+  ],
+  "Before we begin, let's listen to the sounds around you.": [
+   "633fba966cda6a20.ogg",
+   4.858
+  ],
+  "I won't mention every sound straight away, so the practice can flow.": [
+   "9b6e303e1e823b09.ogg",
+   5.423
+  ],
+  "If something needs your attention, like the doorbell, I'll let you know.": [
+   "900c2368d1339742.ogg",
+   5.717
+  ],
+  "Whatever you hear is welcome.": [
+   "f44526cc2755f719.ogg",
+   1.975
+  ],
+  "The room doesn't need to be silent for you to practise.": [
+   "b0df912820db9bbb.ogg",
+   3.968
+  ],
+  "This is your time to be calm.": [
+   "9080c9a7bed370ac.ogg",
+   2.208
+  ],
+  "Whatever today has been like, you don't need to fix anything right now.": [
+   "08101e16455924c9.ogg",
+   5.308
+  ],
+  "For the next few minutes, there is nowhere else to be, and nothing else to do.": [
+   "fea6470d8fc1f58c.ogg",
+   7.754
+  ],
+  "Today is Day 1, and the skill is arriving.": [
+   "a6c5550a0fddc5ab.ogg",
+   4.693
+  ],
+  "Arriving means bringing your body and your attention to the same place.": [
+   "691e179cc761d02a.ogg",
+   8.007
+  ],
+  "Here.": [
+   "6aea01e1b61b5edf.ogg",
+   0.622
+  ],
+  "Let's start with your posture.": [
+   "2b89ab9739d0b8e0.ogg",
+   2.144
+  ],
+  "Sit on a chair or a cushion, with your back upright but not stiff.": [
+   "68293a709ea87a1d.ogg",
+   6.783
+  ],
+  "Imagine a thread gently lifting the top of your head.": [
+   "645d438df990db4b.ogg",
+   4.024
+  ],
+  "Let your shoulders drop away from your ears.": [
+   "2fc7c317a3d61fe8.ogg",
+   3.038
+  ],
+  "Rest your hands on your thighs or in your lap, wherever they feel heavy and easy.": [
+   "bd6c06fb77166283.ogg",
+   8.891
+  ],
+  "If you're sitting on a chair, place both feet flat on the floor.": [
+   "9a51adc04407db7d.ogg",
+   5.892
+  ],
+  "Now, let your eyes close.": [
+   "cb419d729f5ff154.ogg",
+   2.544
+  ],
+  "Or, if you prefer, lower your gaze to a spot on the floor in front of you.": [
+   "f277cc793608a696.ogg",
+   7.217
+  ],
+  "Here is the most important thing to know today.": [
+   "033d0139d53f591a.ogg",
+   3.415
+  ],
+  "Your mind will wander.": [
+   "493f67a49838af6f.ogg",
+   1.475
+  ],
+  "To plans, to memories, to sounds around you.": [
+   "deb38c6f7dfec443.ogg",
+   5.187
+  ],
+  "That is what minds do.": [
+   "2fea2a86a2f0d77f.ogg",
+   1.467
+  ],
+  "When you notice it has wandered, that moment of noticing is the practice.": [
+   "f9deb73efd9532d8.ogg",
+   7.058
+  ],
+  "Simply come back.": [
+   "66ecb763cacccfc8.ogg",
+   1.713
+  ],
+  "There's no need to scold yourself.": [
+   "f61dbbe54cd06f5e.ogg",
+   2.353
+  ],
+  "If a sound catches your attention, I may name it for you.": [
+   "5ec5138cc6c1fa41.ogg",
+   4.42
+  ],
+  "Let it be part of the background, like weather passing.": [
+   "1e8f90e6d6f53a87.ogg",
+   5.112
+  ],
+  "Begin by feeling where your body touches the ground.": [
+   "a382e376e5e6a445.ogg",
+   4.402
+  ],
+  "The weight of your body on the seat…": [
+   "6917774bb994fe2e.ogg",
+   2.669
+  ],
+  "the floor under your feet…": [
+   "ceaa24d0aeec68a7.ogg",
+   1.986
+  ],
+  "your hands resting.": [
+   "b30ae81035da7121.ogg",
+   1.494
+  ],
+  "Let the body be heavy.": [
+   "a23c4887f3b8bec2.ogg",
+   1.574
+  ],
+  "Let the ground hold you.": [
+   "1d6fd095da7a2519.ogg",
+   1.816
+  ],
+  "Let each out-breath be a little softer than the last.": [
+   "d42d59e822f8525e.ogg",
+   5.169
+  ],
+  "Now bring your attention to your breathing.": [
+   "ec65393f26de7918.ogg",
+   3.3
+  ],
+  "You don't need to change it.": [
+   "f05f9954065d8d21.ogg",
+   1.555
+  ],
+  "Just notice the air moving in…": [
+   "da088cab86c2d3da.ogg",
+   2.998
+  ],
+  "and moving out.": [
+   "2d8575c1acb3fd88.ogg",
+   1.266
+  ],
+  "Find the place where you feel the breath most clearly.": [
+   "682804caa89481e5.ogg",
+   5.802
+  ],
+  "The nostrils, the chest, or the belly rising and falling.": [
+   "6f9ce5782e427e9b.ogg",
+   5.65
+  ],
+  "If your mind has wandered, that's okay.": [
+   "c097c6e4e3dcf76c.ogg",
+   3.577
+  ],
+  "Notice where it went…": [
+   "7c57b053bab1ac98.ogg",
+   1.756
+  ],
+  "and come back to the next breath.": [
+   "81b5bea0dd0b7256.ogg",
+   2.097
+  ],
+  "There's nothing to get right here.": [
+   "8ee233ccda9042fb.ogg",
+   1.837
+  ],
+  "Just rest with what you're doing.": [
+   "a63a40913219eb64.ogg",
+   2.607
+  ],
+  "Notice the start of each in-breath…": [
+   "6b7f07e9ff4d21bd.ogg",
+   3.101
+  ],
+  "and the end of each out-breath.": [
+   "fafd3d7122052fa2.ogg",
+   2.367
+  ],
+  "Is the breath long or short?": [
+   "6b7186cacdc973d6.ogg",
+   2.418
+  ],
+  "Smooth or uneven?": [
+   "7a2a1ce6e7488bd6.ogg",
+   1.907
+  ],
+  "There's no right answer.": [
+   "c976fff81d562a06.ogg",
+   1.283
+  ],
+  "Just notice.": [
+   "47d9190bc59432e3.ogg",
+   1.34
+  ],
+  "We're coming to the end of this practice.": [
+   "f51ffe07bbd35a91.ogg",
+   2.436
+  ],
+  "Notice how you feel now.": [
+   "759d0c34d7d00d42.ogg",
+   1.819
+  ],
+  "Not how you think you should feel.": [
+   "d4497d7c0d30eeca.ogg",
+   2.903
+  ],
+  "Just how you are.": [
+   "845d6792ab9b6f47.ogg",
+   1.723
+  ],
+  "This calm is always one slow breath away.": [
+   "5357b91ddcd4650e.ogg",
+   3.523
+  ],
+  "You can come back to it anytime today.": [
+   "321a407afdbf9e5a.ogg",
+   2.572
+  ],
+  "Let's take one deeper breath together.": [
+   "c1e855c7461847a1.ogg",
+   2.788
+  ],
+  "Breathe in…": [
+   "681d146b94b8ab9e.ogg",
+   1.08
+  ],
+  "In…": [
+   "313d86a5dce0e6a0.ogg",
+   0.636
+  ],
+  "and out…": [
+   "cf54cd743d082435.ogg",
+   0.885
+  ],
+  "Out…": [
+   "95cee784384e3a80.ogg",
+   0.777
+  ],
+  "Gently move your fingers and toes.": [
+   "6f2441cd8d210397.ogg",
+   3.659
+  ],
+  "And when you're ready, open your eyes.": [
+   "99164044bd58e5c6.ogg",
+   2.616
+  ],
+  "Gently, back to the breath.": [
+   "ee4fd7fadac3eb41.ogg",
+   2.584
+  ],
+  "Just this breath.": [
+   "c5cbad3fddd1e66e.ogg",
+   1.429
+  ],
+  "If you've drifted, notice where you went, and come back.": [
+   "a5428c8faa108d9c.ogg",
+   6.398
+  ],
+  "Let the body stay soft and still.": [
+   "084bba5ef1c4ef52.ogg",
+   2.865
+  ],
+  "Breathing in…": [
+   "7fbd94b81931a60a.ogg",
+   1.284
+  ],
+  "and breathing out.": [
+   "c9b888a7bec33cbc.ogg",
+   1.348
+  ],
+  "Nothing to do.": [
+   "5d3cc5f1ae39b7e4.ogg",
+   1.064
+  ],
+  "Just breathe, and be here.": [
+   "394eaac29841a253.ogg",
+   2.283
+  ],
+  "You said you're feeling unsettled.": [
+   "772c0a104b65c50a.ogg",
+   2.035
+  ],
+  "That's alright.": [
+   "09ac07d1a60842fd.ogg",
+   1.125
+  ],
+  "Let's take three slow breaths first.": [
+   "a1ac14818ef017cf.ogg",
+   3.166
+  ],
+  "Good.": [
+   "9566ffcb0e7dd2bb.ogg",
+   0.636
+  ],
+  "Now let the breath find its own pace again.": [
+   "807355aae82fcb2d.ogg",
+   3.142
+  ],
+  "You're arriving fairly settled.": [
+   "eb3e8f0c761857ce.ogg",
+   2.287
+  ],
+  "Let's use that, and let it deepen.": [
+   "2e59c6fe2da442e3.ogg",
+   3.489
+  ],
+  "Check in with your body.": [
+   "c0b7c4942b69b600.ogg",
+   1.499
+  ],
+  "If your shoulders have crept up, let them soften again.": [
+   "387c3efb8da184e2.ogg",
+   5.149
+  ],
+  "Let your jaw relax.": [
+   "0e81a89993522744.ogg",
+   1.818
+  ],
+  "Let your forehead be smooth.": [
+   "b0ddcf145d78c44e.ogg",
+   2.015
+  ],
+  "And back to the breath.": [
+   "b73b457794de50e9.ogg",
+   1.373
+  ],
+  "Each breath is a chance to arrive again.": [
+   "f2abd0bd2ed1dd96.ogg",
+   3.288
+  ],
+  "Breathing in, you are here.": [
+   "6d6aad0e9c55a79c.ogg",
+   2.824
+  ],
+  "Breathing out, you let go a little.": [
+   "472a6dbdd1005609.ogg",
+   2.894
+  ],
+  "Notice any calm that's here, even a little.": [
+   "36a9e5f983473d64.ogg",
+   4.022
+  ],
+  "Let it grow on its own.": [
+   "efeff96cc58325d7.ogg",
+   1.858
+  ],
+  "If thoughts keep coming, let them come and go, like cars passing on a street.": [
+   "0641743fd185e03a.ogg",
+   7.543
+  ],
+  "You don't need to ride in any of them.": [
+   "63dcefcd6ae1756a.ogg",
+   2.63
+  ],
+  "Just come back to the feeling of breathing.": [
+   "d8399775257f89b1.ogg",
+   2.911
+  ],
+  "You've been sitting for a while now.": [
+   "37fdebfe6add877a.ogg",
+   2.181
+  ],
+  "Notice the stillness that has built up in the body.": [
+   "1c43f386585bf318.ogg",
+   4.035
+  ],
+  "Rest in that stillness, with the breath moving on its own.": [
+   "8ca4156ec95c7be5.ogg",
+   5.288
+  ],
+  "Today we practise focus.": [
+   "6246c7117ed857d5.ogg",
+   2.249
+  ],
+  "Focus is a skill, a bit like a muscle.": [
+   "f9c4a71e1140a66f.ogg",
+   4.142
+  ],
+  "Every time your mind drifts and you bring it back, that muscle gets a little stronger.": [
+   "cc9fadef6030c55a.ogg",
+   8.07
+  ],
+  "So drifting is not a problem today.": [
+   "23390c1548651a68.ogg",
+   2.875
+  ],
+  "Coming back is the training.": [
+   "7fbe5edec6aa2d4c.ogg",
+   1.893
+  ],
+  "Let the tasks and tabs waiting for you wait a little longer.": [
+   "9c53819e79ecabd6.ogg",
+   4.885
+  ],
+  "They'll still be there when we finish.": [
+   "0d52f35892cff600.ogg",
+   1.997
+  ],
+  "Let your attention rest on one thing at a time, fully, before moving on.": [
+   "a979552967513393.ogg",
+   7.431
+  ],
+  "Give this moment your full attention, the way you'd hold something fragile.": [
+   "1f06362bdfd3cee2.ogg",
+   6.869
+  ],
+  "Every time you came back today, you trained your attention.": [
+   "763685a85c79da29.ogg",
+   5.246
+  ],
+  "That's what focus is made of.": [
+   "1f04339aa7098ffc.ogg",
+   1.936
+  ],
+  "When you return to your work, try doing one thing at a time, the way you followed one breath at a time.": [
+   "23f4d9b89aa99187.ogg",
+   10.877
+  ],
+  "Gently move your fingers, stretch if you like, and open your eyes when you're ready.": [
+   "2f12e7fc20a11df5.ogg",
+   8.692
+  ],
+  "Each return is the training.": [
+   "d4158e4ac20065a3.ogg",
+   2.317
+  ],
+  "Wandering and coming back is how focus grows.": [
+   "db7e9f08611fd243.ogg",
+   4.316
+  ],
+  "Let's put work down for a few minutes.": [
+   "ba7917e5d25b8063.ogg",
+   2.664
+  ],
+  "If your head is still full of messages, deadlines or conversations, that's completely normal.": [
+   "5efbff793a75cc3d.ogg",
+   11.093
+  ],
+  "You don't have to solve any of it now.": [
+   "e806a25b42901120.ogg",
+   2.887
+  ],
+  "Imagine placing your work on a shelf beside you.": [
+   "09a62c6b3485ea48.ogg",
+   3.929
+  ],
+  "It's safe there, and you can pick it up again later.": [
+   "761435a8f138d942.ogg",
+   4.044
+  ],
+  "For the next few minutes, your only job is to rest here.": [
+   "ead678bbdb45f35b.ogg",
+   5.466
+  ],
+  "Let the shoulders drop a little more.": [
+   "bde030a0eb5afb4d.ogg",
+   2.613
+  ],
+  "Soften the jaw.": [
+   "fbfd7e76224b5ecc.ogg",
+   1.328
+  ],
+  "If a work thought arrives, you can note it: later.": [
+   "76064bd3f61f88fd.ogg",
+   5.599
+  ],
+  "And come back.": [
+   "d6469e91464bd988.ogg",
+   1.069
+  ],
+  "Notice your shoulders, your jaw, your hands.": [
+   "fd739105778233d9.ogg",
+   5.164
+  ],
+  "Is there a little more space than when you started?": [
+   "48ec9860c7719a27.ogg",
+   3.106
+  ],
+  "The work will be the same when you return.": [
+   "ee0402aa84d89d37.ogg",
+   3.245
+  ],
+  "But you can meet it from a steadier place.": [
+   "fe8eae747c15cc7b.ogg",
+   2.815
+  ],
+  "If stress builds up later, stop for three slow breaths, just like this one.": [
+   "fc79654642f929d1.ogg",
+   6.964
+  ],
+  "When you're ready, open your eyes, and take your work down from the shelf, one task at a time.": [
+   "19b7eee9c1c3f2db.ogg",
+   10.205
+  ],
+  "Nothing needs answering right now.": [
+   "989bc71fe40dd454.ogg",
+   2.203
+  ],
+  "This time is yours.": [
+   "9d283e015b827103.ogg",
+   1.68
+  ],
+  "If your mind feels busy or restless today, you're in the right place.": [
+   "e337fd306a0d67ef.ogg",
+   6.144
+  ],
+  "A restless mind is not a broken mind.": [
+   "19d83303dcc51249.ogg",
+   4.053
+  ],
+  "Thoughts will come, and that's fine.": [
+   "60c562a05914a626.ogg",
+   3.131
+  ],
+  "We won't fight them.": [
+   "2956cddd83dd1f6d.ogg",
+   1.642
+  ],
+  "We'll simply give the mind something gentle to rest on, again and again.": [
+   "be760896eeae6c1c.ogg",
+   7.658
+  ],
+  "Thoughts are passing through.": [
+   "a55f76450f79693a.ogg",
+   1.682
+  ],
+  "Let them pass, like traffic you don't need to follow.": [
+   "20183ca57e6007db.ogg",
+   5.324
+  ],
+  "You don't have to stop the thoughts.": [
+   "0650df8f99082b1b.ogg",
+   2.473
+  ],
+  "Just keep coming back, gently.": [
+   "4a4a2619a79ef1d0.ogg",
+   2.225
+  ],
+  "Your mind may have wandered many times.": [
+   "39837aefed892a99.ogg",
+   2.614
+  ],
+  "Each time you came back counts.": [
+   "53b894f6fa37c2ac.ogg",
+   2.544
+  ],
+  "That is the practice working.": [
+   "f01a5519a7c82cf2.ogg",
+   2.723
+  ],
+  "A restless mind settles the way muddy water clears.": [
+   "e3ccae9c6a893600.ogg",
+   4.859
+  ],
+  "Not by stirring it, but by letting it be still.": [
+   "c135240f0bebdb6a.ogg",
+   4.248
+  ],
+  "Gently come back to the room.": [
+   "bff06f05080e33ee.ogg",
+   2.261
+  ],
+  "Move your body a little, and open your eyes when you're ready.": [
+   "9c5c7ae3859dbf74.ogg",
+   4.605
+  ],
+  "If the restlessness is in the body, let it be there, and breathe around it.": [
+   "68851db87f8812ec.ogg",
+   8.161
+  ],
+  "Today is Day 2, and the skill is counting breaths.": [
+   "5c46ad0714712f4c.ogg",
+   5.424
+  ],
+  "Counting gives the mind something simple to hold on to.": [
+   "b8f4305086ae4f14.ogg",
+   4.236
+  ],
+  "First, settle into your posture.": [
+   "539db8311a5975ca.ogg",
+   3.043
+  ],
+  "Back upright but not stiff, shoulders soft, hands resting.": [
+   "b783746758f2d468.ogg",
+   6.841
+  ],
+  "Let your eyes close, or lower your gaze to the floor.": [
+   "a35ed651f86301a1.ogg",
+   4.788
+  ],
+  "Here is how it works.": [
+   "890c31b885080455.ogg",
+   1.911
+  ],
+  "Breathe normally.": [
+   "6f8b6aef65901260.ogg",
+   1.635
+  ],
+  "Each time you breathe out, count one number silently.": [
+   "235563ffd135f673.ogg",
+   6.298
+  ],
+  "The first out-breath is one.": [
+   "6831120a521a89dd.ogg",
+   2.299
+  ],
+  "The next is two.": [
+   "cd070a352f6fe85d.ogg",
+   1.426
+  ],
+  "And so on, up to ten.": [
+   "ac9da26cefdeb0c4.ogg",
+   1.965
+  ],
+  "Then start again at one.": [
+   "557b41075313c00d.ogg",
+   1.552
+  ],
+  "If you lose count, or find you've gone past ten, that's fine.": [
+   "882f9a6a86f58e24.ogg",
+   6.151
+  ],
+  "It happens to everyone.": [
+   "c37f645df89a9e67.ogg",
+   1.868
+  ],
+  "Simply start again at one.": [
+   "49f5c81fc17a9671.ogg",
+   2.16
+  ],
+  "Starting again isn't failing.": [
+   "e2b40862fb1f2996.ogg",
+   2.591
+  ],
+  "It is the practice: noticing that you drifted, and coming back.": [
+   "c79707e1c2de1a32.ogg",
+   6.457
+  ],
+  "Let's count a few together.": [
+   "6b0f0c0e4c6f2d6e.ogg",
+   1.82
+  ],
+  "…and out.": [
+   "6f1ef0d55d56a5ef.ogg",
+   1.074
+  ],
+  "One.": [
+   "5cc1d249216a9c7f.ogg",
+   0.478
+  ],
+  "Two.": [
+   "e8f37f1ae8c40d20.ogg",
+   0.501
+  ],
+  "Three.": [
+   "4c08461804d7cc80.ogg",
+   0.672
+  ],
+  "Now carry on by yourself, at your own pace.": [
+   "789e2c3ae628af14.ogg",
+   4.461
+  ],
+  "Four…": [
+   "3d2036fd5b2acf64.ogg",
+   0.727
+  ],
+  "five…": [
+   "8a2ca85689b70290.ogg",
+   0.892
+  ],
+  "and on to ten.": [
+   "05205654ec63698d.ogg",
+   1.216
+  ],
+  "Counting each out-breath, from one to ten.": [
+   "b1170819b1463317.ogg",
+   4.128
+  ],
+  "If you've lost count, there's no need to work out where you were.": [
+   "d7e0557408b3e98c.ogg",
+   5.723
+  ],
+  "Just begin again at one.": [
+   "4d38fc0a2253d044.ogg",
+   1.524
+  ],
+  "Notice the moment the out-breath ends.": [
+   "1d2c886ff3c6561c.ogg",
+   3.396
+  ],
+  "That is where the number goes.": [
+   "406f2018c96c2e6c.ogg",
+   1.765
+  ],
+  "If a thought has carried you away, notice where it went.": [
+   "cd776e51fe51f887.ogg",
+   4.843
+  ],
+  "Then back to one.": [
+   "4f793d5d92b4ff0b.ogg",
+   1.273
+  ],
+  "Let the counting be light, like a whisper in the mind.": [
+   "599bc53dba7be7db.ogg",
+   5.234
+  ],
+  "No need to grip it.": [
+   "bbd03a45e121241e.ogg",
+   1.475
+  ],
+  "Let your shoulders and jaw soften too.": [
+   "6a962672759869c5.ogg",
+   3.065
+  ],
+  "And on with the count.": [
+   "9a19c143ac29a021.ogg",
+   1.421
+  ],
+  "If you've drifted, back to one.": [
+   "577c5fc9fed4f3ce.ogg",
+   2.733
+  ],
+  "Counting each out-breath.": [
+   "a83e7ea3f5e03a97.ogg",
+   1.865
+  ],
+  "If you've lost count, begin again at one.": [
+   "e30bb77e33464dcc.ogg",
+   4.25
+  ],
+  "and count.": [
+   "cb446e5048d1e3ea.ogg",
+   1.063
+  ],
+  "Just the next number.": [
+   "ca7f520b158aad4a.ogg",
+   1.675
+  ],
+  "Gently, start again at one.": [
+   "6a27f58a25f203e8.ogg",
+   3.499
+  ],
+  "Some people reach ten easily.": [
+   "46d2ce2ebad97d25.ogg",
+   3.245
+  ],
+  "Others rarely get past three.": [
+   "ae49b39abaeb1227.ogg",
+   2.234
+  ],
+  "Both are fine.": [
+   "2076829857e9f9e5.ogg",
+   1.151
+  ],
+  "Every return to one is a moment of awareness.": [
+   "0c7119e4c1a553ba.ogg",
+   5.096
+  ],
+  "If you hear a sound while counting, let it stay in the background, and carry on with the next number.": [
+   "3ec38c5e4d37f8a2.ogg",
+   8.662
+  ],
+  "Let the breath stay natural.": [
+   "8e2cdbef96b6e660.ogg",
+   2.01
+  ],
+  "There's no need to slow it down to make counting easier.": [
+   "4851aa80eeab704c.ogg",
+   3.729
+  ],
+  "Just count the breath that's here.": [
+   "cf80372fed3650eb.ogg",
+   2.425
+  ],
+  "For these last minutes, you can let the numbers go if you like, and simply rest with the breath.": [
+   "cd18b2f84b25f562.ogg",
+   7.706
+  ],
+  "Or keep counting, whichever feels steadier.": [
+   "537733b9f82173b4.ogg",
+   4.856
+  ],
+  "Today is Day 3, and the skill is slow breathing.": [
+   "8b8f8d04137e2e6f.ogg",
+   5.209
+  ],
+  "When the out-breath is longer than the in-breath, the body gets a signal that it's safe to slow down.": [
+   "3d553e7257b0273c.ogg",
+   7.935
+  ],
+  "The heart eases, and the mind often follows.": [
+   "c42a58a4c1db82d8.ogg",
+   4.424
+  ],
+  "Settle into your posture, and let your eyes close or your gaze soften.": [
+   "6f29b5c873fb8d67.ogg",
+   8.259
+  ],
+  "We'll breathe in for a count of four, and out for a count of six.": [
+   "c9635c944d65b36d.ogg",
+   4.86
+  ],
+  "Through the nose, if that's comfortable.": [
+   "34a542f3118518cd.ogg",
+   2.674
+  ],
+  "The orb shows the rhythm.": [
+   "08e5b8b1d889fdc5.ogg",
+   2.017
+  ],
+  "It grows as you breathe in and shrinks as you breathe out, with the count inside it.": [
+   "da7d7478348d475d.ogg",
+   9.008
+  ],
+  "You can glance at it, or just count in your mind.": [
+   "4cf0f987b19892b6.ogg",
+   5.037
+  ],
+  "Keep it gentle.": [
+   "b402860c8ea48f1a.ogg",
+   1.208
+  ],
+  "This isn't deep breathing.": [
+   "2c1bdcfd41a7ef5c.ogg",
+   1.609
+  ],
+  "If six feels too long, breathe out for as long as is comfortable.": [
+   "17b6b039125b6aa7.ogg",
+   5.433
+  ],
+  "If you feel light-headed at any point, let your breath return to its natural rhythm.": [
+   "2182b618407fdf9a.ogg",
+   6.755
+  ],
+  "Let's try three breaths together.": [
+   "fa8bac315f4ff60e.ogg",
+   2.289
+  ],
+  "Now the orb will keep the rhythm going, and you can follow it in your own time.": [
+   "b68774b6eff4baac.ogg",
+   7.785
+  ],
+  "In for four…": [
+   "efeb19a094d9b4cb.ogg",
+   1.177
+  ],
+  "out for six.": [
+   "13a443c2d2ed4eaf.ogg",
+   1.219
+  ],
+  "Let the out-breath be soft and unhurried, like a long, quiet sigh.": [
+   "5d5bc4df865ceaa9.ogg",
+   7.45
+  ],
+  "If you lose the rhythm, that's fine.": [
+   "cbba5564725d546c.ogg",
+   3.263
+  ],
+  "Wait for the next in-breath, and join in again.": [
+   "1f847f98f09fc065.ogg",
+   4.237
+  ],
+  "Let's take two breaths together.": [
+   "b786a26271ab09e5.ogg",
+   2.282
+  ],
+  "And carry on with the orb.": [
+   "39986931c8236e38.ogg",
+   1.728
+  ],
+  "Now let the counting go.": [
+   "00f1ae20170acbdd.ogg",
+   1.674
+  ],
+  "Let your breath find its own rhythm again.": [
+   "6f19f609d960c8c4.ogg",
+   3.576
+  ],
+  "Notice how the breath feels now, after slowing down.": [
+   "8149d0d2cc9d5260.ogg",
+   4.637
+  ],
+  "A long, soft out-breath.": [
+   "75c5b388de76150c.ogg",
+   2.51
+  ],
+  "Follow the orb, if it helps.": [
+   "d0a8e5ee424cb3da.ogg",
+   2.493
+  ],
+  "If you've drifted, join the rhythm on the next in-breath.": [
+   "9e9800369958af07.ogg",
+   5.05
+  ],
+  "Gentle, never forced.": [
+   "706bc818cedc6dce.ogg",
+   2.604
+  ],
+  "and slowly out.": [
+   "07a0202452cd2494.ogg",
+   1.505
+  ],
+  "Notice what happens in the body as you breathe out.": [
+   "e9a369c448fd8fe0.ogg",
+   4.162
+  ],
+  "The shoulders lower.": [
+   "2236519faabe392c.ogg",
+   1.339
+  ],
+  "The belly softens.": [
+   "dcbc185d792e3e8d.ogg",
+   1.501
+  ],
+  "If your mind wanders, notice that, and come back to the count.": [
+   "dd58170a659a1a73.ogg",
+   6.687
+  ],
+  "If the rhythm feels like effort, let it be a little shorter.": [
+   "9585fbd01edde4df.ogg",
+   5.613
+  ],
+  "The longer out-breath matters more than the exact numbers.": [
+   "3921184bdd45b7d7.ogg",
+   5.649
+  ],
+  "Two more breaths together.": [
+   "a78e8dce35164ee2.ogg",
+   1.769
+  ],
+  "Today is Day 4, and the skill is the body scan.": [
+   "b31c976a402de33a.ogg",
+   5.598
+  ],
+  "We'll move our attention slowly through the body, from the top of the head down to the toes.": [
+   "686899f6608cf0ac.ogg",
+   8.941
+  ],
+  "At each place, simply notice what's there.": [
+   "b10e2b0594fa5436.ogg",
+   4.091
+  ],
+  "Warmth or coolness, tightness or ease, tingling, or nothing at all.": [
+   "4ea512be82bdedfe.ogg",
+   9.163
+  ],
+  "Nothing at all is fine too.": [
+   "d849e34ed1ab8d63.ogg",
+   1.956
+  ],
+  "If you find a tense spot, imagine breathing into it.": [
+   "3dbfc13405952e5a.ogg",
+   5.595
+  ],
+  "Let the breath reach that place, and as you breathe out, let it soften a little.": [
+   "b309923e46909c30.ogg",
+   7.994
+  ],
+  "If it doesn't soften, that's okay.": [
+   "171cec5618294be4.ogg",
+   2.489
+  ],
+  "Noticing is enough.": [
+   "3d6306aacd6e2222.ogg",
+   1.817
+  ],
+  "Settle into your posture, upright and relaxed, and let your eyes close or your gaze soften.": [
+   "a14e534ce516ab9d.ogg",
+   10.632
+  ],
+  "Bring your attention to the top of your head, and notice any sensation there.": [
+   "46e76318a43e659c.ogg",
+   7.212
+  ],
+  "Then down to your face.": [
+   "3838a5e0fd4b46ca.ogg",
+   1.486
+  ],
+  "Let the forehead be smooth, the eyes heavy, and the jaw loose, with the teeth slightly apart.": [
+   "fe85308311859138.ogg",
+   10.26
+  ],
+  "Move down to your neck and shoulders.": [
+   "56ad22b5c6fa64ba.ogg",
+   2.514
+  ],
+  "Breathe into them, and as you breathe out, let them drop.": [
+   "61833067ac71cc5b.ogg",
+   6.15
+  ],
+  "Let your attention flow down your arms, into your hands and fingertips.": [
+   "598448c578b09f6e.ogg",
+   6.397
+  ],
+  "Now your chest and back.": [
+   "b30bc0550832cfad.ogg",
+   1.675
+  ],
+  "Feel them move with each breath.": [
+   "60c63993d5d718ee.ogg",
+   2.958
+  ],
+  "And your belly.": [
+   "d81a6d46ad04e5fe.ogg",
+   0.983
+  ],
+  "Let it be soft.": [
+   "6ea89df3bfdf02b0.ogg",
+   1.506
+  ],
+  "Breathe into any tightness in the belly or the lower back.": [
+   "02a6570fc52968fd.ogg",
+   5.08
+  ],
+  "Move down to your hips, your thighs, your knees and calves.": [
+   "d11a1ca16b3ef7b3.ogg",
+   6.648
+  ],
+  "And finally your feet, all the way to the toes.": [
+   "896ab148e5df92b0.ogg",
+   4.445
+  ],
+  "Feel them resting on the floor.": [
+   "302f71af84b4d3aa.ogg",
+   2.258
+  ],
+  "Now widen your attention to hold the whole body at once, from head to toes.": [
+   "629fab46fd9316b5.ogg",
+   7.944
+  ],
+  "The whole body, sitting and breathing.": [
+   "9d3477a1f473f3ac.ogg",
+   4.062
+  ],
+  "If any place still feels tight, let the breath go there.": [
+   "8d392f4daf2f6309.ogg",
+   4.852
+  ],
+  "If your mind has wandered, come back to where you were in the body.": [
+   "384f2cc4499a7c88.ogg",
+   5.112
+  ],
+  "Just noticing.": [
+   "0db656193311035d.ogg",
+   1.421
+  ],
+  "Nothing to change.": [
+   "a030a61d9bb3a062.ogg",
+   1.531
+  ],
+  "If there's tension, let the out-breath soften it.": [
+   "3acd16741432ef8d.ogg",
+   4.749
+  ],
+  "Gently, back to the body.": [
+   "3a83de963f2ad0d9.ogg",
+   2.839
+  ],
+  "Whatever you feel, or don't feel, is fine.": [
+   "b2c5ab4ae5c32d9a.ogg",
+   4.573
+  ],
+  "Breathing into this part of the body.": [
+   "eb942222abc5210f.ogg",
+   2.403
+  ],
+  "Move down to your neck and throat.": [
+   "dfacc73f780857ea.ogg",
+   3.443
+  ],
+  "And your shoulders.": [
+   "9b0874e5912c6698.ogg",
+   1.438
+  ],
+  "Breathe into them, and as you breathe out, let them drop, even a little.": [
+   "b1ac632ecde129c8.ogg",
+   8.833
+  ],
+  "Let your attention flow down your arms.": [
+   "50b3e183a3ab52be.ogg",
+   3.156
+  ],
+  "The upper arms…": [
+   "bb65985c018c5274.ogg",
+   1.36
+  ],
+  "the elbows…": [
+   "e16a1015fbc386dd.ogg",
+   1.061
+  ],
+  "the forearms.": [
+   "4561d8cb4ebf1114.ogg",
+   1.22
+  ],
+  "And into your hands.": [
+   "c99539fc9e1acb80.ogg",
+   1.595
+  ],
+  "The palms, the fingers, the fingertips.": [
+   "b0062e8fad465372.ogg",
+   5.549
+  ],
+  "Perhaps you can feel your pulse there.": [
+   "5e7f960344af8e07.ogg",
+   2.643
+  ],
+  "Now your chest.": [
+   "823fa5e832fd4c71.ogg",
+   1.346
+  ],
+  "Feel it rise and fall with each breath.": [
+   "409486512aaf6dfd.ogg",
+   3.467
+  ],
+  "And your back.": [
+   "11cca588c9c535c1.ogg",
+   1.102
+  ],
+  "The upper back, between the shoulder blades, and down the spine.": [
+   "c9866fbf74c55cba.ogg",
+   6.985
+  ],
+  "Breathe into any tightness you find.": [
+   "1b9cd0f1e771936a.ogg",
+   3.19
+  ],
+  "Bring your attention to your belly.": [
+   "a7eaa708a9aa1a9d.ogg",
+   2.674
+  ],
+  "There's no need to hold it in.": [
+   "1753424dcea8747d.ogg",
+   1.838
+  ],
+  "And the lower back.": [
+   "4936fe6389a1e1c6.ogg",
+   1.385
+  ],
+  "If there's any ache or tightness, breathe into it, and let the out-breath soften it.": [
+   "e95e1a685deafe21.ogg",
+   8.704
+  ],
+  "Move down to your hips, and the weight of your body on the seat.": [
+   "e590a63550be88d1.ogg",
+   5.134
+  ],
+  "Then the thighs…": [
+   "1c02578e81926053.ogg",
+   1.289
+  ],
+  "the knees…": [
+   "708f004378a531fb.ogg",
+   1.052
+  ],
+  "the calves.": [
+   "d19bf3ef10af0edc.ogg",
+   1.09
+  ],
+  "Notice whatever is there.": [
+   "4700adff96968832.ogg",
+   1.908
+  ],
+  "And now your feet.": [
+   "5efc89d9d4cc7086.ogg",
+   1.537
+  ],
+  "The ankles, the soles, the toes.": [
+   "1bd3bd46916301f9.ogg",
+   3.166
+  ],
+  "Feel the contact with the floor.": [
+   "f66d38434c4a3a4c.ogg",
+   2.537
+  ],
+  "Let your feet be heavy and grounded.": [
+   "321d059b7fe84f92.ogg",
+   3.009
+  ],
+  "Bring your attention to the top of your head.": [
+   "61190e6198a5030e.ogg",
+   3.794
+  ],
+  "Notice any sensation there.": [
+   "a1be2f391b822e23.ogg",
+   2.227
+  ],
+  "Perhaps warmth, tingling, or just the feeling of air.": [
+   "a3ffa3ebe1488efd.ogg",
+   5.87
+  ],
+  "Let that awareness spread to the back of the head, and the sides, around the ears.": [
+   "18112f264d910a21.ogg",
+   7.458
+  ],
+  "Now your face.": [
+   "080c5f738fc6b964.ogg",
+   1.31
+  ],
+  "The forehead…": [
+   "a91d4c9370da80d9.ogg",
+   1.145
+  ],
+  "let it be smooth.": [
+   "03684f14aad1f4b3.ogg",
+   1.648
+  ],
+  "The eyes, resting heavy.": [
+   "bd8c588d8fbdcecc.ogg",
+   2.219
+  ],
+  "The cheeks.": [
+   "d70f8e30b6512df9.ogg",
+   1.045
+  ],
+  "And the jaw.": [
+   "9449d69b5ad58765.ogg",
+   1.025
+  ],
+  "Many of us hold tension here.": [
+   "0a53d1781f859444.ogg",
+   2.424
+  ],
+  "Let the teeth part slightly, and the tongue rest.": [
+   "f71bdf5bb0baaf95.ogg",
+   4.268
+  ],
+  "Today is Day 5, and the skill is using sounds as part of the practice.": [
+   "420432bf92e7778c.ogg",
+   7.463
+  ],
+  "Until now, sounds have been something to let pass in the background.": [
+   "420f1b3da9c1f1cc.ogg",
+   5.626
+  ],
+  "Today, they become the practice itself.": [
+   "4cb1083cc8fa6690.ogg",
+   4.522
+  ],
+  "Here's how it works.": [
+   "bc84ce3fe38916a2.ogg",
+   1.402
+  ],
+  "Rest your attention on the breath.": [
+   "66629a93ee836b90.ogg",
+   2.106
+  ],
+  "When a sound catches your attention, notice it, and silently label it: hearing.": [
+   "2bc0782820429e7a.ogg",
+   9.574
+  ],
+  "Not dog, or car, or that annoying noise.": [
+   "b4df65300e18b0bd.ogg",
+   5.037
+  ],
+  "Just: hearing.": [
+   "25853e162e850d86.ogg",
+   1.819
+  ],
+  "Then let it go, and come back to the breath.": [
+   "fc5c52daea577395.ogg",
+   4.099
+  ],
+  "The label is like a gentle tap on the shoulder.": [
+   "621856aa04d75f41.ogg",
+   3.157
+  ],
+  "It stops you following the sound into a story about it.": [
+   "6fe0118ed5cdf4c8.ogg",
+   5.025
+  ],
+  "When I hear a sound in the room, I'll name it, and we'll label it together.": [
+   "47350cfe80a7a75f.ogg",
+   6.947
+  ],
+  "This is the skill at the heart of the next level, Flow, where the guidance becomes lighter and you do more of the noticing yourself.": [
+   "6d6b95c2f1348046.ogg",
+   12.865
+  ],
+  "Begin with the breath.": [
+   "472bb66958408dfe.ogg",
+   1.491
+  ],
+  "Feel it moving in, and out.": [
+   "bf298824d4646d3a.ogg",
+   3.774
+  ],
+  "Now let your hearing open too.": [
+   "3979cf9ac1fddd45.ogg",
+   1.992
+  ],
+  "When a sound comes, label it: hearing.": [
+   "66db16ae16d059fd.ogg",
+   4.952
+  ],
+  "And return to the breath.": [
+   "b8abe6ffd6e64d3e.ogg",
+   1.608
+  ],
+  "Some sounds are loud, some are faint.": [
+   "cd3eb4f629513111.ogg",
+   3.852
+  ],
+  "Some come and go, some stay.": [
+   "c37628080db31b9f.ogg",
+   2.783
+  ],
+  "Each one is just: hearing.": [
+   "c3dae38e7ff1bbaa.ogg",
+   3.301
+  ],
+  "If a sound pulls you into thinking about it, where it came from or how long it will last, notice that too.": [
+   "cded8aa5692cc0d2.ogg",
+   10.091
+  ],
+  "Label it: thinking.": [
+   "dfe4844e8c92dcaf.ogg",
+   2.358
+  ],
+  "Notice the quiet between sounds as well.": [
+   "9ab7115ef9ea5188.ogg",
+   3.235
+  ],
+  "Sounds rise out of it, and fall back into it.": [
+   "9ee880ff405a2155.ogg",
+   4.389
+  ],
+  "Hearing…": [
+   "a23f6dd21dcf042f.ogg",
+   0.982
+  ],
+  "and back to the breath.": [
+   "7cdaaf28dbe462fe.ogg",
+   1.44
+  ],
+  "If a sound comes, just: hearing.": [
+   "f22a1c9a8c0d639c.ogg",
+   5.626
+  ],
+  "Label it, and let it go.": [
+   "0b97aac736da8d23.ogg",
+   2.256
+  ],
+  "Just hearing.": [
+   "8070e9ffdc6b4d23.ogg",
+   1.294
+  ],
+  "Nothing to do about it.": [
+   "a324a02bfbab4059.ogg",
+   1.552
+  ],
+  "Breath…": [
+   "71f3316879fe9d63.ogg",
+   0.747
+  ],
+  "sounds…": [
+   "ad0a641372f600c6.ogg",
+   1.065
+  ],
+  "You may notice the mind likes some sounds and dislikes others.": [
+   "9dcca04ab7b11780.ogg",
+   6.337
+  ],
+  "That's natural.": [
+   "ee406e57490b990e.ogg",
+   1.135
+  ],
+  "Let them all be just: hearing.": [
+   "172a82e74c41e3b4.ogg",
+   3.443
+  ],
+  "If no sounds are coming right now, rest with the breath.": [
+   "10afcfc97590215f.ogg",
+   3.794
+  ],
+  "The breath is always here to come back to.": [
+   "04bbd00893edeff8.ogg",
+   3.302
+  ],
+  "Even your own body makes sounds.": [
+   "c2367e6570389df4.ogg",
+   2.651
+  ],
+  "The breath, a swallow.": [
+   "1809295dc2120d7a.ogg",
+   2.4
+  ],
+  "These are hearing too.": [
+   "c22e737b35da5cba.ogg",
+   1.551
+  ],
+  "For these last minutes, let the breath and the sounds be held together in one wide awareness.": [
+   "0ec5a59de8ab48e3.ogg",
+   9.731
+  ],
+  "Nothing to push away.": [
+   "26e1d9305539b635.ogg",
+   1.456
+  ],
+  "Welcome back.": [
+   "32eb1113e4141612.ogg",
+   0.996
+  ],
+  "Let them be.": [
+   "2ddcf83af75bfe6a.ogg",
+   0.937
+  ],
+  "And find the breath.": [
+   "36e2719e78407654.ogg",
+   1.409
+  ],
+  "This is Flow.": [
+   "fbf95c31dd946f5c.ogg",
+   1.18
+  ],
+  "I'll speak less, and leave you more space.": [
+   "c3fd9953c7185671.ogg",
+   3.443
+  ],
+  "Rest with the breath.": [
+   "722b1917c579321f.ogg",
+   1.648
+  ],
+  "When a sound comes, notice it: hearing.": [
+   "56507d80882828cb.ogg",
+   4.951
+  ],
+  "And return.": [
+   "67ef6220fc3bdd63.ogg",
+   0.97
+  ],
+  "Find the breath.": [
+   "4c7f1d0953f91569.ogg",
+   1.571
+  ],
+  "Let the body be still and soft.": [
+   "19f7325b44220909.ogg",
+   3.605
+  ],
+  "Sounds come and go.": [
+   "d7c88612e1dd29be.ogg",
+   1.672
+  ],
+  "Let them.": [
+   "39175d6a73941483.ogg",
+   0.835
+  ],
+  "Soft out-breath.": [
+   "250d9c0b4843bb8d.ogg",
+   1.597
+  ],
+  "Let calm grow by itself.": [
+   "8bee3f583026422d.ogg",
+   2.592
+  ],
+  "If you've drifted, simply return.": [
+   "3fed57c2728cddf1.ogg",
+   3.686
+  ],
+  "Soften the shoulders.": [
+   "1601d395f1c5d786.ogg",
+   1.541
+  ],
+  "Slowly, begin to come back.": [
+   "1566880c6ab83367.ogg",
+   2.913
+  ],
+  "Notice the calm you've found.": [
+   "fa9d5c55acf27d08.ogg",
+   2.044
+  ],
+  "It's yours to keep.": [
+   "f7ad7e2c80d11459.ogg",
+   1.718
+  ],
+  "One deeper breath.": [
+   "9b07cc18e4dee52e.ogg",
+   1.678
+  ],
+  "When you're ready, open your eyes.": [
+   "a68a5aa6d340beb1.ogg",
+   2.819
+  ],
+  "Back to the breath.": [
+   "e7c1a07ae52590a8.ogg",
+   1.37
+  ],
+  "Let it be.": [
+   "b634229399bdbe16.ogg",
+   0.956
+  ],
+  "Gently, return.": [
+   "9104ca817c6a3e5d.ogg",
+   2.08
+  ],
+  "Feeling unsettled?": [
+   "3fdc2e2c47ebe142.ogg",
+   1.637
+  ],
+  "Three slow breaths first.": [
+   "693c094da39b6f61.ogg",
+   2.121
+  ],
+  "You're arriving settled.": [
+   "880060d00fa202d4.ogg",
+   1.754
+  ],
+  "Let it deepen.": [
+   "32613fb8d4d275aa.ogg",
+   1.307
+  ],
+  "Nothing to get right.": [
+   "221f712a12dc8b03.ogg",
+   1.457
+  ],
+  "Just rest.": [
+   "80df0f4d5e19041b.ogg",
+   1.172
+  ],
+  "Let thoughts pass, like clouds.": [
+   "18390d5935f416d5.ogg",
+   3.858
+  ],
+  "Rest in stillness.": [
+   "5a95925bfab24151.ogg",
+   1.707
+  ],
+  "Breath, body, sounds.": [
+   "46bca06f15b6db19.ogg",
+   2.517
+  ],
+  "All held in awareness.": [
+   "79aae957e1d4b144.ogg",
+   1.957
+  ],
+  "One breath at a time, attention grows steady.": [
+   "4ef15ec36ffa3b12.ogg",
+   5.19
+  ],
+  "Wandered?": [
+   "3856e394d53680b5.ogg",
+   0.8
+  ],
+  "Notice, and return.": [
+   "0f996f21d5d93edd.ogg",
+   2.278
+  ],
+  "One more rep.": [
+   "b322ffe3f4b497d1.ogg",
+   1.323
+  ],
+  "Notice the clarity in the mind.": [
+   "939bdf0d295799f0.ogg",
+   2.76
+  ],
+  "Carry it into what comes next.": [
+   "effcc3f3891e2d5d.ogg",
+   2.43
+  ],
+  "Full attention, gently held.": [
+   "7436b37499fdf5d4.ogg",
+   3.228
+  ],
+  "Work can wait for these few minutes.": [
+   "fa8c708e205b956b.ogg",
+   3.258
+  ],
+  "Set it down.": [
+   "e249d3651e0d45e6.ogg",
+   1.446
+  ],
+  "Shoulders down.": [
+   "58cec781666f5b0c.ogg",
+   1.4
+  ],
+  "Jaw soft.": [
+   "f26faa5092ab0995.ogg",
+   1.29
+  ],
+  "Before you return to work, remember: one slow breath can bring you back here, anytime.": [
+   "176c240d498bd43c.ogg",
+   10.293
+  ],
+  "Work thoughts can wait.": [
+   "6b3220aa822c4bfd.ogg",
+   1.731
+  ],
+  "Later.": [
+   "18a44304c5dd1706.ogg",
+   0.672
+  ],
+  "If the mind is busy, that's fine.": [
+   "7353ce6e746e4601.ogg",
+   2.926
+  ],
+  "Let the breath be its resting place.": [
+   "a47f13bffd1baad8.ogg",
+   2.975
+  ],
+  "Busy mind?": [
+   "8ec6302b025e7866.ogg",
+   1.059
+  ],
+  "No need to quiet it.": [
+   "7108ce7610a86dbf.ogg",
+   1.606
+  ],
+  "Just return.": [
+   "dbc2e5b5a8983ab5.ogg",
+   1.069
+  ],
+  "Thoughts may still come.": [
+   "e8841ca2e1cd33b4.ogg",
+   1.703
+  ],
+  "The breath is always here.": [
+   "972d898f1db2fd38.ogg",
+   1.987
+  ],
+  "Restless?": [
+   "46b0ced588921bdd.ogg",
+   1.019
+  ],
+  "Breathe around it.": [
+   "01c6983b7e2e3143.ogg",
+   1.496
+  ],
+  "A dog barking in the distance…": [
+   "76a2b6447cbd9e7a.ogg",
+   2.427
+  ],
+  "let it be part of the background.": [
+   "0078ef89d561d82d.ogg",
+   2.909
+  ],
+  "nothing to do about it.": [
+   "eba19990d427f070.ogg",
+   1.447
+  ],
+  "Just let it be.": [
+   "cf56e2cf91fdcba0.ogg",
+   1.235
+  ],
+  "notice it, and gently come back to your breath.": [
+   "5cbc2a472709f463.ogg",
+   5.339
+  ],
+  "label it: hearing.": [
+   "14e04d0d47e6edca.ogg",
+   2.375
+  ],
+  "just hearing…": [
+   "ae0210d48c3c5496.ogg",
+   1.4
+  ],
+  "and return to the breath.": [
+   "b471946ac157f8cf.ogg",
+   1.681
+  ],
+  "notice it, label it hearing, and let it go.": [
+   "ffed9ca5dbe93573.ogg",
+   5.45
+  ],
+  "Barking…": [
+   "6b2cc8a398828f17.ogg",
+   0.888
+  ],
+  "let it be.": [
+   "a252b2cbd382f740.ogg",
+   0.863
+  ],
+  "Barking again…": [
+   "2450f25faa082b28.ogg",
+   1.281
+  ],
+  "A cat nearby…": [
+   "4c48db543ae05bb8.ogg",
+   1.367
+  ],
+  "A cat…": [
+   "a7098987ebf26558.ogg",
+   0.861
+  ],
+  "A cat again…": [
+   "31cb687dc8d1ea99.ogg",
+   1.177
+  ],
+  "Birds outside…": [
+   "a387ed58caf4a946.ogg",
+   1.508
+  ],
+  "let them be part of the background.": [
+   "27b10ff75a50bf8c.ogg",
+   2.508
+  ],
+  "nothing to do about them.": [
+   "b37cdabeb05dfdbc.ogg",
+   1.483
+  ],
+  "Just let them be.": [
+   "253a6e57b726086d.ogg",
+   1.678
+  ],
+  "notice them, and gently come back to your breath.": [
+   "7538afb0ddf9f45a.ogg",
+   4.952
+  ],
+  "label them: hearing.": [
+   "1133205e607a1313.ogg",
+   2.513
+  ],
+  "notice them, label them hearing, and let them go.": [
+   "4c043f9ca466190b.ogg",
+   5.284
+  ],
+  "Birds…": [
+   "6d37c7993e5ba8a1.ogg",
+   0.923
+  ],
+  "let them be.": [
+   "0ef3c263b325d772.ogg",
+   1.002
+  ],
+  "Birds again…": [
+   "14ae296c0cca42d4.ogg",
+   1.246
+  ],
+  "A crow calling…": [
+   "b3550767449173ec.ogg",
+   1.817
+  ],
+  "A crow…": [
+   "612878476126d97d.ogg",
+   0.905
+  ],
+  "A crow again…": [
+   "876ab8d1ff8f0b3a.ogg",
+   1.395
+  ],
+  "A rooster calling…": [
+   "e664aa60cd7420d0.ogg",
+   1.579
+  ],
+  "A rooster…": [
+   "9fca5963c532fe0c.ogg",
+   1.092
+  ],
+  "A rooster again…": [
+   "644d161890ec35a5.ogg",
+   1.328
+  ],
+  "An animal nearby…": [
+   "4437ce87189291e5.ogg",
+   1.549
+  ],
+  "An animal…": [
+   "96d9e7a2d4ce10b4.ogg",
+   1.075
+  ],
+  "An animal again…": [
+   "56d53e947a197fbe.ogg",
+   1.342
+  ],
+  "Insects buzzing…": [
+   "3112a3477f26f2d8.ogg",
+   1.819
+  ],
+  "Buzzing…": [
+   "3dc8d16a9608bddf.ogg",
+   0.874
+  ],
+  "Buzzing again…": [
+   "1e94db9041eb3666.ogg",
+   1.295
+  ],
+  "A horn outside…": [
+   "31faf1f1a4fa4aa1.ogg",
+   1.753
+  ],
+  "notice it, and let it pass.": [
+   "d1413450fa3efeb8.ogg",
+   2.975
+  ],
+  "let it come and go, like a wave.": [
+   "571c66d5cc312033.ogg",
+   3.999
+  ],
+  "let it pass by, and return to the breath.": [
+   "87a1e1412286143c.ogg",
+   4.398
+  ],
+  "A horn…": [
+   "c973ec100f44aacc.ogg",
+   0.833
+  ],
+  "let it pass.": [
+   "f960c9ba38385ea4.ogg",
+   1.295
+  ],
+  "A horn again…": [
+   "0b734364a92d992f.ogg",
+   1.356
+  ],
+  "A motorbike passing…": [
+   "3046af8e0baa1d4b.ogg",
+   1.763
+  ],
+  "A motorbike…": [
+   "e1fe1f95087f841a.ogg",
+   1.165
+  ],
+  "A motorbike again…": [
+   "3702b28efde583e0.ogg",
+   1.563
+  ],
+  "Traffic outside…": [
+   "832c6dd7e0284d2c.ogg",
+   1.583
+  ],
+  "Traffic…": [
+   "97c87676d68ed25c.ogg",
+   0.984
+  ],
+  "Traffic again…": [
+   "89b76e9752713cf8.ogg",
+   1.328
+  ],
+  "A train in the distance…": [
+   "737666f8ccc6fb5e.ogg",
+   1.861
+  ],
+  "A train…": [
+   "f04d029ea5c12191.ogg",
+   1.063
+  ],
+  "A train again…": [
+   "23e8417f1e725288.ogg",
+   1.23
+  ],
+  "A plane overhead…": [
+   "1afd72dc2cea92f8.ogg",
+   1.63
+  ],
+  "A plane…": [
+   "7ddf211b58cec3c7.ogg",
+   1
+  ],
+  "A plane again…": [
+   "c9ef89bdbd1796b0.ogg",
+   1.309
+  ],
+  "A helicopter overhead…": [
+   "c99ffc696bfd2c59.ogg",
+   1.882
+  ],
+  "A helicopter…": [
+   "b28423cef48891bf.ogg",
+   1.249
+  ],
+  "A helicopter again…": [
+   "aeea51e8914d389e.ogg",
+   1.686
+  ],
+  "A door somewhere in the house…": [
+   "de947d3d66f329e5.ogg",
+   2.535
+  ],
+  "you don't need to follow it.": [
+   "0ddede6298f13bd7.ogg",
+   1.614
+  ],
+  "let it be, and stay right here.": [
+   "89211c5bd5189d1d.ogg",
+   3.678
+  ],
+  "notice it, and come back to your breath.": [
+   "53d97c2cda3e83a7.ogg",
+   3.725
+  ],
+  "A door…": [
+   "9b443e4fb711ae14.ogg",
+   0.803
+  ],
+  "back to the breath.": [
+   "de4e8dbf246f8cfa.ogg",
+   1.335
+  ],
+  "A door again…": [
+   "70e4a985f0da48fe.ogg",
+   1.237
+  ],
+  "Footsteps nearby…": [
+   "8fe0c3ecc9912d17.ogg",
+   1.712
+  ],
+  "you don't need to follow them.": [
+   "6036da89853e473c.ogg",
+   1.619
+  ],
+  "let them be, and stay right here.": [
+   "4810e509723b3efc.ogg",
+   3.307
+  ],
+  "notice them, and come back to your breath.": [
+   "f28eba9c5501cfbe.ogg",
+   3.419
+  ],
+  "Footsteps…": [
+   "8e3115c81785a531.ogg",
+   1.199
+  ],
+  "Footsteps again…": [
+   "e3fd29b095bda7c3.ogg",
+   1.586
+  ],
+  "Dishes in the kitchen…": [
+   "46c4a8235506b96c.ogg",
+   1.641
+  ],
+  "Dishes…": [
+   "93c4ac11874413b2.ogg",
+   1.007
+  ],
+  "Dishes again…": [
+   "8911300dd3ee616a.ogg",
+   1.258
+  ],
+  "Running water…": [
+   "935830dbb796eb6b.ogg",
+   1.299
+  ],
+  "Water…": [
+   "6938e3ea64147741.ogg",
+   0.81
+  ],
+  "The water again…": [
+   "35f1d0ef4a0dc66a.ogg",
+   1.493
+  ],
+  "Someone typing…": [
+   "bfcaa64f68a7dd15.ogg",
+   1.911
+  ],
+  "Typing…": [
+   "17ed62255fb3e79d.ogg",
+   0.945
+  ],
+  "Typing again…": [
+   "eb541a76fbc27954.ogg",
+   1.151
+  ],
+  "A TV or radio nearby…": [
+   "11d4d267398335fb.ogg",
+   2.053
+  ],
+  "A TV…": [
+   "ac276e4dee4b02bb.ogg",
+   0.855
+  ],
+  "The TV again…": [
+   "eadc325a19e0e136.ogg",
+   1.393
+  ],
+  "Music nearby…": [
+   "a2935aa3a47dc470.ogg",
+   1.471
+  ],
+  "Music…": [
+   "5111c0ce09a262e1.ogg",
+   1.003
+  ],
+  "Music again…": [
+   "ae108e091512ae23.ogg",
+   1.301
+  ],
+  "A machine humming…": [
+   "4bfb7abe3409b464.ogg",
+   1.499
+  ],
+  "Humming…": [
+   "09d8c66d4c8a4827.ogg",
+   0.889
+  ],
+  "Humming again…": [
+   "e59cd7442ae56d6e.ogg",
+   1.208
+  ],
+  "A clock ticking…": [
+   "d92c3b574dc547fc.ogg",
+   1.375
+  ],
+  "Ticking…": [
+   "58091516629f7b98.ogg",
+   0.906
+  ],
+  "Ticking again…": [
+   "f3ec36bb170e05ec.ogg",
+   1.215
+  ],
+  "Construction work outside…": [
+   "6b44d81ec394cc78.ogg",
+   2.045
+  ],
+  "Construction…": [
+   "626fd1613e7d1b0b.ogg",
+   1.296
+  ],
+  "Construction again…": [
+   "83edfbd36b838196.ogg",
+   1.6
+  ],
+  "A sudden bang…": [
+   "47fef1dd8296023a.ogg",
+   1.4
+  ],
+  "A bang…": [
+   "fe54bf8bb0c9b86f.ogg",
+   0.935
+  ],
+  "A bang again…": [
+   "acaab9e1da16ff8d.ogg",
+   1.193
+  ],
+  "A whistle, maybe the pressure cooker…": [
+   "ffcfb581d5f9113a.ogg",
+   3.074
+  ],
+  "A whistle…": [
+   "c549c395b8527435.ogg",
+   0.894
+  ],
+  "A whistle again…": [
+   "f67acc6b8bd1f849.ogg",
+   1.335
+  ],
+  "Bells ringing somewhere…": [
+   "5ba70474adab7f76.ogg",
+   2.123
+  ],
+  "Bells…": [
+   "30a842dbf70c371d.ogg",
+   0.851
+  ],
+  "Bells again…": [
+   "5eba180d5406ff07.ogg",
+   1.213
+  ],
+  "Crackers or fireworks outside…": [
+   "9615fe5c47e2deb2.ogg",
+   3.601
+  ],
+  "Crackers…": [
+   "0a1a8e341914c881.ogg",
+   1.072
+  ],
+  "Crackers again…": [
+   "5db7d33afdd3d25e.ogg",
+   1.51
+  ],
+  "A beep somewhere nearby…": [
+   "6febd008687bcbad.ogg",
+   1.971
+  ],
+  "A beep…": [
+   "de41495c9bbd5944.ogg",
+   0.984
+  ],
+  "A beep again…": [
+   "f4911eef1b214a67.ogg",
+   1.139
+  ],
+  "Voices nearby…": [
+   "c50f7a66b36257b1.ogg",
+   1.348
+  ],
+  "let them drift past like clouds.": [
+   "5de22ca1486c93db.ogg",
+   2.844
+  ],
+  "let them come and go.": [
+   "21046daf90c1b4ad.ogg",
+   1.415
+  ],
+  "Voices…": [
+   "0bce029e84db7078.ogg",
+   1.034
+  ],
+  "let them drift.": [
+   "7fa43472608d936c.ogg",
+   1.336
+  ],
+  "Voices again…": [
+   "1776d9e873c31ef7.ogg",
+   1.447
+  ],
+  "Someone calling out…": [
+   "b0b830daa7bc8cba.ogg",
+   1.898
+  ],
+  "let it drift past like clouds.": [
+   "be722019013d8237.ogg",
+   2.986
+  ],
+  "let it come and go.": [
+   "a820ddc499b4f4c8.ogg",
+   1.398
+  ],
+  "A call…": [
+   "9555bf2b9c112ab9.ogg",
+   0.867
+  ],
+  "let it drift.": [
+   "ad183066dee9fe34.ogg",
+   1.242
+  ],
+  "Someone calling again…": [
+   "3a9efd71801c41e1.ogg",
+   1.799
+  ],
+  "Laughter nearby…": [
+   "41691d476e17a09b.ogg",
+   1.525
+  ],
+  "Laughter…": [
+   "f1094d4114898689.ogg",
+   1.028
+  ],
+  "Laughter again…": [
+   "467f9bc25f59b218.ogg",
+   1.197
+  ],
+  "Singing nearby…": [
+   "64d7e6ff2e0a932e.ogg",
+   1.552
+  ],
+  "Singing…": [
+   "87145a16ab8f1ede.ogg",
+   1.045
+  ],
+  "Singing again…": [
+   "366ecc2405baec84.ogg",
+   1.22
+  ],
+  "A cough…": [
+   "5360cc6522a0231c.ogg",
+   0.921
+  ],
+  "A cough again…": [
+   "fc4e98e80fe95f96.ogg",
+   1.193
+  ],
+  "Clapping or cheering nearby…": [
+   "1083bd9b6cac811a.ogg",
+   2.327
+  ],
+  "Clapping…": [
+   "dd5b7e0fc04cb9b2.ogg",
+   1.146
+  ],
+  "Clapping again…": [
+   "f4a2ccc5dceacfaa.ogg",
+   1.43
+  ],
+  "Someone snoring nearby…": [
+   "155fc34860859ba4.ogg",
+   1.924
+  ],
+  "Snoring…": [
+   "19c827b0efc3d017.ogg",
+   0.987
+  ],
+  "Snoring again…": [
+   "438831cf8550b328.ogg",
+   1.429
+  ],
+  "Rain falling outside…": [
+   "b15f89355ed25742.ogg",
+   2.096
+  ],
+  "let it wash over you, and stay with the breath.": [
+   "a33878de5ffdb74e.ogg",
+   3.684
+  ],
+  "Rain…": [
+   "c932558093b00a1e.ogg",
+   0.888
+  ],
+  "Rain again…": [
+   "81fc8d7695afcc48.ogg",
+   1.113
+  ],
+  "Thunder in the distance…": [
+   "f28b5cba7a2aa579.ogg",
+   1.911
+  ],
+  "Thunder…": [
+   "9e839f2390c20bac.ogg",
+   0.901
+  ],
+  "Thunder again…": [
+   "529c476ada8c945f.ogg",
+   1.446
+  ],
+  "The wind outside…": [
+   "cc09ee1e5ec88f55.ogg",
+   1.816
+  ],
+  "Wind…": [
+   "2ea59e8a85a195e4.ogg",
+   0.852
+  ],
+  "Wind again…": [
+   "0801fdc626e3b519.ogg",
+   1.232
+  ],
+  "That's the doorbell.": [
+   "b00f2fc0ca098125.ogg",
+   1.18
+  ],
+  "If you need to answer it, press \"I need to go\".": [
+   "01f09b9de98356b4.ogg",
+   5.181
+  ],
+  "If not, let it pass, and stay with your breath.": [
+   "11423e86b684d8d9.ogg",
+   5.482
+  ],
+  "The doorbell again.": [
+   "6b0dcfb1e34c68b8.ogg",
+   1.211
+  ],
+  "If not, let it pass.": [
+   "8b09928eb97bb22c.ogg",
+   2.498
+  ],
+  "That's the doorbell a third time.": [
+   "368e1fbbd1477380.ogg",
+   1.894
+  ],
+  "Let's stop here, so you can answer it.": [
+   "fe57775a70889a6d.ogg",
+   3.76
+  ],
+  "This session won't count.": [
+   "9b68f3ca11ea5fc6.ogg",
+   1.606
+  ],
+  "Start again when you're ready.": [
+   "789ea7bdfddc05eb.ogg",
+   1.981
+  ],
+  "Someone is knocking.": [
+   "992af5596a10f4f4.ogg",
+   2.003
+  ],
+  "If you need to answer the door, press \"I need to go\".": [
+   "c56cd0913b0f22ca.ogg",
+   4.546
+  ],
+  "Another knock.": [
+   "6817cdac4a4ab758.ogg",
+   1.1
+  ],
+  "That's a third knock.": [
+   "4e5065e4635d7f87.ogg",
+   1.302
+  ],
+  "Let's stop here, so you can answer the door.": [
+   "10d97ac987889458.ogg",
+   4.002
+  ],
+  "A phone is ringing.": [
+   "c24d09e207abde44.ogg",
+   1.454
+  ],
+  "If you need to take the call, press \"I need to go\".": [
+   "9c5c66d937a163b7.ogg",
+   4.251
+  ],
+  "If not, let it ring, and stay with your breath.": [
+   "3809e992c60e9bbf.ogg",
+   5.43
+  ],
+  "The phone again.": [
+   "f4acd778cc0650a9.ogg",
+   1.497
+  ],
+  "If not, let it ring.": [
+   "35b633ea9ed2dfde.ogg",
+   2.384
+  ],
+  "The phone has rung a third time.": [
+   "668642192e153aeb.ogg",
+   2.529
+  ],
+  "Let's stop here, so you can take the call.": [
+   "b0cb0e4665b4922e.ogg",
+   3.781
+  ],
+  "I can hear a baby crying.": [
+   "ba2872589da55b4d.ogg",
+   1.958
+  ],
+  "If the baby needs you, press \"I need to go\".": [
+   "b43c0b845e756830.ogg",
+   4.261
+  ],
+  "If someone is with them, let the sound pass, and stay here.": [
+   "63f4b456f4d0050f.ogg",
+   6.517
+  ],
+  "The baby is crying again.": [
+   "ceeb9787d033248b.ogg",
+   1.812
+  ],
+  "If you're needed, press \"I need to go\".": [
+   "fde75f27dce6ecdd.ogg",
+   3.855
+  ],
+  "If not, stay with your breath.": [
+   "22cafeb4ae267f66.ogg",
+   3.236
+  ],
+  "The baby has cried a third time.": [
+   "029f50bf30a5320c.ogg",
+   2.429
+  ],
+  "Let's stop here, so you can go to them.": [
+   "25a04f0d919fb346.ogg",
+   3.145
+  ],
+  "Start again when things are settled.": [
+   "4c8d32727f4e136c.ogg",
+   2.928
+  ],
+  "A siren nearby.": [
+   "eeeaa41fc2aa083c.ogg",
+   1.614
+  ],
+  "If you need to check on it, press \"I need to go\".": [
+   "c89cdd9baf3e1456.ogg",
+   4.348
+  ],
+  "If not, let it pass, and come back to your breath.": [
+   "0c5254b3c1ab24a9.ogg",
+   5.431
+  ],
+  "The siren again.": [
+   "da32af6ab85794a4.ogg",
+   1.312
+  ],
+  "The siren has come back a third time.": [
+   "a0796ee3098876e5.ogg",
+   2.579
+  ],
+  "Let's stop here.": [
+   "64bb47fcccbf6db8.ogg",
+   1.218
+  ],
+  "Start again when it's calmer.": [
+   "41e28c510782b57d.ogg",
+   2.53
+  ],
+  "An alarm is sounding.": [
+   "0d1619613e610b22.ogg",
+   1.54
+  ],
+  "If you need to check it, press \"I need to go\".": [
+   "3c9235b5c2003351.ogg",
+   4.515
+  ],
+  "The alarm again.": [
+   "8ddfdbdbe6da116c.ogg",
+   1.246
+  ],
+  "The alarm has sounded a third time.": [
+   "9e58edab0c7fdf89.ogg",
+   2.652
+  ],
+  "Let's stop here, so you can check it.": [
+   "6163a26e6204848f.ogg",
+   3.105
+  ],
+  "That sounds like a smoke or fire alarm.": [
+   "31cc505ac296ffd3.ogg",
+   2.983
+  ],
+  "Please check that you're safe.": [
+   "ec1aa8ecf7ee1ee4.ogg",
+   1.999
+  ],
+  "The alarm is still sounding.": [
+   "defd7bf820f3ce01.ogg",
+   1.957
+  ],
+  "Let's stop here, so you can make sure everything is safe.": [
+   "1dadef6eae2b91d0.ogg",
+   6.303
+  ],
+  "The doorbell…": [
+   "9b83eca2c3eb4618.ogg",
+   1.135
+  ],
+  "A knock at the door…": [
+   "44e6a046f898749f.ogg",
+   1.143
+  ],
+  "A phone ringing…": [
+   "03fef203e28f6723.ogg",
+   1.34
+  ],
+  "A baby crying…": [
+   "bd539eb33d7c5770.ogg",
+   1.396
+  ],
+  "A siren…": [
+   "42e010b87d8ce428.ogg",
+   1.067
+  ],
+  "An alarm…": [
+   "3b0988ed28a216b5.ogg",
+   1.072
+  ],
+  "It's quiet around you right now.": [
+   "b0d0aee1bfa55fbd.ogg",
+   2.115
+  ],
+  "It's quite noisy right now.": [
+   "5bd63556eb576453.ogg",
+   1.991
+  ],
+  "Let's stop here, and begin again when it's quieter.": [
+   "667f8075b47bee4b.ogg",
+   5.795
+  ],
+  "This session won't count today.": [
+   "2b3bf79ff62937ee.ogg",
+   1.909
+  ],
+  "Welcome to Shhanti.": [
+   "2a8bc1c2a891e70c.ogg",
+   1.477
+  ],
+  "Let's take a few quiet minutes, just for you.": [
+   "fd04376a4e92ef11.ogg",
+   3.502
+  ]
+ }
+}

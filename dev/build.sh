@@ -13,12 +13,14 @@ trap 'rm -rf "$TMP"' EXIT
 
 grep -q "TEST_SWITCH = false;" "$SRC/js/config.js" || { echo "js/config.js must have TEST_SWITCH = false;" >&2; exit 1; }
 
-# Leaves only the extension: no git files, and no docs/ (the GitHub page's screenshots and videos).
+# Leaves only the extension: no git files, no zips kept in the repository, and no docs/ (the GitHub
+# page's screenshots and videos).
 # In the GitHub layout, README.md is the repository's front page and docs/GUIDE.md is the user
 # guide, so the zip gets the guide as its README.
 tidy() {
   if [ -f "$1/docs/GUIDE.md" ]; then cp "$1/docs/GUIDE.md" "$1/README.md"; fi
   rm -rf "$1/.git" "$1/.github" "$1/.gitignore" "$1/.gitattributes" "$1/docs"
+  rm -f "$1"/*.zip
   find "$1" -name .DS_Store -delete
 }
 

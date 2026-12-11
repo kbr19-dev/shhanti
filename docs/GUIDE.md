@@ -4,15 +4,6 @@ Version 1.2.0 · **Shhanti's own voice (Monika), more sounds recognised, and the
 
 Shhanti is a Chrome extension with a spoken meditation tutor that listens to the room. It recognises everyday sounds on your computer, such as a dog, traffic, rain or a knock at the door, and the tutor weaves them into the practice instead of asking for a silence you don't have.
 
-## Two zips
-
-| Zip | For | Unzips to |
-|---|---|---|
-| `shhanti.zip` | **The released version.** The test switch is off, and the dev files are left out. | `shhanti/` |
-| `shhanti-test.zip` | **Development only.** The same extension with the hidden test switch on, so the 5-day unlock can be checked in a few minutes. It shows as "Shhanti (test build)" in `chrome://extensions`. | `shhanti-test/` |
-
-The two can be installed side by side. Each has its own history and settings, so testing never touches your real streak.
-
 ## Install (load unpacked)
 
 1. Unzip `shhanti.zip`. You get a folder called `shhanti`.
@@ -73,7 +64,7 @@ Chrome 116 or newer is required. The extension is about 21 MB (a 15 MB zip), bec
 
 ### The new name
 
-TaPause is now **Shhanti**: the extension name, popup, tour, certificates (`Shhanti-…-Certified.png`) and zips (`shhanti.zip`, `shhanti-test.zip`). Your saved history and settings carry over if you update the old folder in place (see *Install*).
+TaPause is now **Shhanti**: the extension name, popup, tour, certificates (`Shhanti-…-Certified.png`) and zip (`shhanti.zip`). Your saved history and settings carry over if you update the old folder in place (see *Install*).
 
 ## New in Milestone 7
 
@@ -102,30 +93,7 @@ The popup tells a new user *"New here? A one-minute welcome tour comes first."*
   ```js
   export const HELP_VIDEO_URL = 'https://www.youtube.com/watch?v=XXXXXXXXXXX';
   ```
-  Then reload the extension (or send me the link and I'll rebuild both zips). Until it's set, the links say *"video coming soon"*.
-
-### The hidden test switch (development only)
-
-The released version has no test tools: `TEST_SWITCH` is `false` in `js/config.js`, and adding `?dev` to the room's address does nothing.
-
-In the **test build** (`shhanti-test.zip`):
-
-- The popup shows a **Test room** link (and *"Version 1.2.0 · test build"*). It opens the room with the test tools and silences ×20 shorter. The voice still speaks at its real pace, so a 10-minute session takes about 4 minutes (a Flow session, with less speech, about 2).
-- The check-in screen has a **Test switch** row:
-  - **Complete a day instantly:** adds one completed day at the current level, as if today's session was finished and a day then passed. Each press adds one day to the streak.
-  - **Pretend a day has passed:** moves every saved session one day back.
-  - **Miss a day:** the same, but two days, so the streak resets.
-  - **Reset progress:** deletes all sessions and certificates (settings and the tour are kept).
-- **Developer: play day 1 2 3 4 5** jumps to any course day. The **Sounds heard** panel has **Simulate** buttons (Dog, Horn, Rain, Crackers, Doorbell, Knock, Smoke alarm, Loud 70 s…), so every response can be tried without real noise.
-
-**Checking the 5-day unlock in about 5 minutes:**
-
-1. Open the test build's **Test room**.
-2. Press **Complete a day instantly** 4 times. The check-in shows *"Streak: 4 of 5 days. Complete today's session to earn Foundation Certified."*
-3. Press **Begin** and let the session finish (about 4 minutes). The complete screen shows **Foundation Certified** with **View your certificate**.
-4. Press **Practise again**. The check-in now offers **Foundation | Flow**, with Flow selected.
-
-Sessions made in test mode are tagged `dev` in the history, and simulated days are tagged `simulated`.
+  Then reload the extension. Until it's set, the links say *"video coming soon"*.
 
 ### The goal and mood now change the session
 
@@ -171,7 +139,6 @@ Every session still ends on time; the silences absorb the extra lines (`node dev
 
 - **Settings** heading on the check-in screen, grouping **Voice and captions** and the new **Tour and help** section (replay the tour, the help video, and a one-line privacy note).
 - The check-in's "Before you begin" box now includes the streak rule.
-- The **Sounds heard** panel is no longer marked *testing* (the tag shows only in test mode).
 - The popup shows the version number. The welcome tour works at phone width too, and its Next button stays in reach on short screens.
 
 ## Everything Shhanti does
@@ -258,42 +225,19 @@ Open **Settings → Voice and captions** on the check-in screen to choose a voic
   - **Windows:** Settings → Time & language → Speech → Add voices → *English (India)*. This adds Heera and Ravi.
   - **Mac:** System Settings → Accessibility → Spoken Content → System voice → Manage Voices → *English (India)*. Download Isha (the Enhanced version sounds best) or Rishi.
   - **Restart Chrome** after adding a voice, so it appears in the list.
-- **Microsoft Edge:** Edge has very natural online Indian voices, *Microsoft Neerja* and *Prabhat (Natural)*, and Shhanti should load there the same way (edge://extensions → Developer mode → Load unpacked). It uses only standard features, but hasn't been tested in Edge. These voices are marked "(online)", so you pick them yourself; Shhanti won't choose them for you.
+- **Microsoft Edge:** Edge has very natural online Indian voices, *Microsoft Neerja* and *Prabhat (Natural)*, and Shhanti should load there the same way (edge://extensions → Developer mode → Load unpacked). It uses only standard features, but hasn't been tried in Edge yet. These voices are marked "(online)", so you pick them yourself; Shhanti won't choose them for you.
 - **Mac:** Samantha, Daniel, Karen and Moira are on-device voices. You can download better ones in System Settings → Accessibility → Spoken Content.
 - **Windows:** Microsoft voices (Zira, David, Hazel…) are on-device. You can add more in Settings → Time & language → Speech.
 - **"(online)" voices:** these include Chrome's "Google UK English Female". They often sound more natural, but the script text is sent to the voice provider to be spoken.
 - **No English voice installed:** Monika still speaks. (If the computer's voice were needed and there were none, the session would run with captions only.)
 
-## What to check while testing (1.2.0)
-
-1. **Monika:** open the room. In **Settings → Voice and captions**, is **Monika** selected under *Shhanti voices*? Press **Hear this voice**: two sentences with a short breath between them. Try it on Windows and Mac if you can; it should sound identical.
-2. **Upgrade:** in a Chrome profile where you had chosen another voice, update the folder in place and reload. Monika is selected once; pick another voice, reload, and your choice stays.
-3. **A full session:** Day 1, 10 minutes, *Unsettled*. Listen for anything mispronounced or oddly paced, and note the sentence (the captions show it). A single sentence can be remade without redoing the rest (see *Building the zips*).
-4. **Speed:** move the slider to 1.0× and back. The voice gets quicker without sounding higher.
-5. **Sound check:** start a session and, in the first 15 seconds after *"let's listen to the sounds around you"*, talk, play a phone ringtone, or play bird sounds from your phone. Each should be named once, and the phone shouldn't show **I need to go**. In a quiet room you should hear *"It's quiet around you right now."* The orb counts down from 15 while it listens.
-6. **New sounds:** during a session, knock on a door or desk near the microphone three times, a few seconds apart, with 10 s or more between knocks: the first two offer **I need to go**, the third stops the session. Then try clapping, a bell, or a video of rain, thunder or crackers played near the computer, and see what the **Sounds heard** panel shows. In the test room, the **Knock**, **Rain** and **Crackers** buttons do the same without noise.
-7. **Background choices:** the check-in offers Off, Rain, Ocean waves, Brown noise and Singing bowl, with no YouTube link or My file. In a profile that had chosen YouTube or a file, Foundation shows Off and Flow shows Rain.
-8. **Cutting in and "again":** in the test room, press **Dog** while the tutor is in the middle of a sentence: the sentence fades, the dog line is said, then the same sentence again from the start. Between 30 and 45 s later, press **Dog** again: *"Barking again… let it be."* Press **Rain** mid-sentence: it waits for the sentence to end. A real dog, or something dropped with a bang near the microphone, should do the same.
-
-## What to check while testing (Milestone 7)
-
-1. **First use:** install the release zip into a fresh Chrome profile (or remove and re-add Shhanti). Open the room. Does the tour appear before the check-in? Is the streak rule clear on steps 3 and 4?
-2. **Microphone step:** press **Allow the microphone**. Does Chrome ask, and does the tour then say "Microphone allowed"? On the check-in screen, does the microphone show as allowed?
-3. **Replay:** Settings → Tour and help → **Replay the tour**. Does **Close tour** (or Esc) bring you back to the check-in?
-4. **Help link:** the popup's **How to use this app** says "video coming soon" until you add the link to `js/config.js`.
-5. **Test build:** follow *Checking the 5-day unlock* above. Does Foundation Certified appear on the 5th day, and does Flow unlock?
-6. **Release build:** confirm that `room.html?dev` shows no test tools.
-7. **Goal and mood:** pick *Unsettled* and *Focus* and start a session. Do you hear the three slow breaths, and two Focus lines during the practice? After three sessions where you answer both mood questions, does the summary show the trend line?
-8. **Voice:** see *What to check while testing (1.2.0)* above.
-9. **Wording:** every tour line is in `room.html` (the `tour-step` sections), and the session scripts, including the new goal and mood lines, are in `SCRIPTS.md` (included in the test zip).
-
-## Building the zips
+## Building the zip
 
 ```bash
 bash dev/build.sh
 ```
 
-This writes `shhanti.zip` and `shhanti-test.zip` next to the source folder. The script checks that `TEST_SWITCH` is `false` in the source, leaves `dev/` and `SCRIPTS.md` out of the release, and turns the switch on (and renames the extension) only in the test copy. It runs on macOS and Linux and needs `zip`.
+This writes `shhanti.zip` next to the source folder, leaving out `dev/`, `docs/` and `SCRIPTS.md`. It runs on macOS and Linux and needs `zip`.
 
 The other dev scripts: `node dev/check-scripts.mjs` checks the timing of every script combination (with the default voice's real clip lengths), `node dev/export-scripts.mjs` rewrites `SCRIPTS.md`, and `dev/make-ambient.py` remakes the background sounds.
 
@@ -322,9 +266,9 @@ popup.html            toolbar launcher
 room.html             meditation room: welcome tour, check-in, session, results
 certificate.html      certificates: drawn on a canvas, optional name, save as PNG
 css/                  styles
-js/config.js          help-video URL, test switch, tour version, helpline, mood labels
+js/config.js          help-video URL, tour version, helpline, mood labels
 js/tour.js            the welcome tour, and the help-video links
-js/room.js            room screens and session lifecycle (and the test tools, when the switch is on)
+js/room.js            room screens and session lifecycle
 js/player.js          plays a script: speech, pauses, flexible rests, breath cues
 js/library.js         parses script markers and builds a session from parts (in order, or a per-length block plan)
 js/background.js      background sound: bundled loops, dipping under the voice, sounds to ignore while each plays
@@ -359,7 +303,7 @@ dev/                  build.sh (the two zips), check-scripts.mjs, export-scripts
 | 4 | Foundation Days 2–5 | Done |
 | 5 | Streaks, certificates and the Flow level | Done |
 | 6 | Background sound: bundled (YouTube and own file removed in 1.2.0) | Done |
-| 7 | Welcome tour, help video link, test switch, polish | Done |
+| 7 | Welcome tour, help video link, polish | Done |
 | 1.2 | Shhanti's own voice (Monika; Viraj to follow), more sounds recognised, and the new name | Done |
 
 Shhanti is a wellbeing practice, not therapy or medical care. Need support? Tele-MANAS (India): 14416.

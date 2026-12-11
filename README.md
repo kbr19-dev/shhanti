@@ -16,6 +16,7 @@ Chrome 116+ · Manifest V3 · Version 1.2.0 · Sound recognition runs on your co
 
 ![A session in progress. A dog barks, and the guide says: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
 
+
 ## YOUTUBE VIDEO 
 ### https://www.youtube.com/watch?v=QToNinfXrlU
 
@@ -149,9 +150,9 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 ## Install
 
-**From the release zip**
+**From the zip**
 
-1. Download `shhanti.zip` from the [Releases](../../releases) page and unzip it. You get a folder called `shhanti`.
+1. Download [`shhanti.zip`](shhanti.zip) from this repository (on the file's page, click the download button) and unzip it. You get a folder called `shhanti`.
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the `shhanti` folder (the one containing `manifest.json`).
 4. Pin **Shhanti** from the puzzle-piece menu, click its icon, then **Go to the meditation room**.
@@ -160,8 +161,6 @@ A day counts when you complete one full session. A missed day resets the streak 
 **From this repository:** clone it and load the repository folder itself with **Load unpacked**. It has `manifest.json` at the top.
 
 The extension is about 21 MB, because the sound model, the background sounds and the voice clips are all bundled, so it also works offline.
-
-**Test build.** `shhanti-test.zip` is the same extension with a hidden test switch turned on. It installs alongside the release as "Shhanti (test build)", with its own history. It has buttons to simulate sounds (dog, horn, doorbell, smoke alarm…) and to add practice days, and silences run 20 times shorter, so the 5-day certificate can be checked in about 5 minutes. See [the full guide](docs/GUIDE.md#the-hidden-test-switch-development-only).
 
 ## Voices
 
@@ -197,7 +196,7 @@ data/                 the Foundation and Flow scripts, and the noise lines
 sounds/               the four background sounds (Ogg Vorbis)
 voice/                built-in voices: voice/monika/ holds the clips and clips.json
 vendor/, models/      MediaPipe runtime and yamnet.tflite
-dev/                  build and maintenance scripts (not shipped in the release zip)
+dev/                  build and maintenance scripts (not included in shhanti.zip)
 docs/                 the full guide, and this page's screenshots and videos
 ```
 
@@ -207,7 +206,7 @@ docs/                 the full guide, and this page's screenshots and videos
 bash dev/build.sh
 ```
 
-This writes `shhanti.zip` (the release: test switch off, no `dev/`, `docs/` or `SCRIPTS.md`) and `shhanti-test.zip` (test switch on) next to the repository folder. It needs `zip` and runs on macOS and Linux.
+This packages the extension as `shhanti.zip` next to the repository folder, leaving out `dev/`, `docs/` and `SCRIPTS.md`. It needs `zip` and runs on macOS and Linux.
 
 Other scripts:
 
@@ -216,7 +215,7 @@ Other scripts:
 - `node dev/make-voice.mjs` makes the voice clips. It needs `ELEVENLABS_API_KEY`, which is never written into the extension.
 - `python3 dev/make-ambient.py` remakes the background sounds.
 
-The [full guide](docs/GUIDE.md) covers every feature in detail, microphone troubleshooting, voices, and a testing checklist.
+The [full guide](docs/GUIDE.md) covers every feature in detail, microphone troubleshooting and voices.
 
 ## A note on wellbeing
 
