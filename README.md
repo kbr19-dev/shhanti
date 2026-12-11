@@ -16,6 +16,9 @@ Chrome 116+ · Manifest V3 · Version 1.2.0 · Sound recognition runs on your co
 
 ![A session in progress. A dog barks, and the guide says: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
 
+## YOUTUBE VIDEO 
+### https://www.youtube.com/watch?v=QToNinfXrlU
+
 ## Why Shhanti?
 
 Most meditation apps assume a quiet room. Real rooms have traffic, neighbours, pressure cookers, doorbells and phones. Usually a noise breaks the practice: you get annoyed, lose the thread, or give up.
