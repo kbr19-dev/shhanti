@@ -1,0 +1,84 @@
+:root {
+  --bg-0: #080b17;
+  --bg-1: #111733;
+  --bg-2: #1b2250;
+  --ink: #eaedf7;
+  --ink-soft: #c3c9dc;
+  --muted: #8e97b3;
+  --faint: #59617f;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --card: rgba(255, 255, 255, 0.035);
+  --card-hover: rgba(255, 255, 255, 0.06);
+  --accent: #8fd8cb;
+  --accent-2: #9aa8ff;
+  --accent-ink: #0b1a1c;
+  --warn: #f2c48d;
+  --radius: 14px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; }
+body {
+  background: var(--bg-0);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { font-weight: 500; margin: 0; }
+h1 { font-family: var(--serif); letter-spacing: -0.01em; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+  border-radius: 999px;
+  padding: 0.7em 1.4em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s, opacity 0.2s;
+}
+.btn:hover { background: var(--card-hover); border-color: rgba(255, 255, 255, 0.28); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary {
+  border: none;
+  color: var(--accent-ink);
+  background: linear-gradient(135deg, #a6e9dc 0%, var(--accent) 45%, #8fb0ff 100%);
+  box-shadow: 0 6px 28px rgba(143, 216, 203, 0.22);
+}
+.btn.primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #a6e9dc 0%, var(--accent) 45%, #8fb0ff 100%); }
+.btn.ghost { color: var(--ink-soft); }
+.btn.small { font-size: 0.875rem; padding: 0.5em 1.1em; }
+.btn.big { font-size: 1.1rem; padding: 0.95em 2.2em; }
+.btn.block { display: block; width: 100%; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--accent);
+  border: 1px solid rgba(143, 216, 203, 0.35);
+  border-radius: 999px;
+  padding: 0.2em 0.7em;
+}

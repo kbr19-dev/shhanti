@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "note": "Embrace responses. A Foundation line is the sound's 'say' + '… ' + a tail for its group; Flow uses 'short' + a short tail. {it} becomes 'them' for plural sounds. The first tail in each group is the line from the spec; the others rotate so repeats sound fresh. On Foundation Day 5 (Sounds as practice), 'labelTails' replace the group tails, to practise labelling sounds 'hearing'. When the same sound comes back while its group is still in its cooldown, the tutor says one short 'again' line instead: 'again' with the sound's 'short' and the first short tail of its group ('Barking again… let it be.'). 'againShort', where given, replaces 'short' there ('The TV again…').",
+  "sounds": {
+    "a dog barking": {
+      "say": "A dog barking in the distance",
+      "short": "Barking"
+    },
+    "a cat": {
+      "say": "A cat nearby",
+      "short": "A cat"
+    },
+    "birds": {
+      "say": "Birds outside",
+      "short": "Birds",
+      "plural": true
+    },
+    "a crow": {
+      "say": "A crow calling",
+      "short": "A crow"
+    },
+    "a rooster": {
+      "say": "A rooster calling",
+      "short": "A rooster"
+    },
+    "animals nearby": {
+      "say": "An animal nearby",
+      "short": "An animal"
+    },
+    "insects": {
+      "say": "Insects buzzing",
+      "short": "Buzzing",
+      "plural": true
+    },
+    "a horn": {
+      "say": "A horn outside",
+      "short": "A horn"
+    },
+    "a motorbike": {
+      "say": "A motorbike passing",
+      "short": "A motorbike"
+    },
+    "traffic": {
+      "say": "Traffic outside",
+      "short": "Traffic"
+    },
+    "a train": {
+      "say": "A train in the distance",
+      "short": "A train"
+    },
+    "a plane overhead": {
+      "say": "A plane overhead",
+      "short": "A plane"
+    },
+    "a helicopter": {
+      "say": "A helicopter overhead",
+      "short": "A helicopter"
+    },
+    "a door": {
+      "say": "A door somewhere in the house",
+      "short": "A door"
+    },
+    "footsteps": {
+      "say": "Footsteps nearby",
+      "short": "Footsteps",
+      "plural": true
+    },
+    "dishes in the kitchen": {
+      "say": "Dishes in the kitchen",
+      "short": "Dishes",
+      "plural": true
+    },
+    "running water": {
+      "say": "Running water",
+      "short": "Water",
+      "againShort": "The water"
+    },
+    "typing": {
+      "say": "Someone typing",
+      "short": "Typing"
+    },
+    "a TV or radio": {
+      "say": "A TV or radio nearby",
+      "short": "A TV",
+      "againShort": "The TV"
+    },
+    "music nearby": {
+      "say": "Music nearby",
+      "short": "Music"
+    },
+    "an appliance": {
+      "say": "A machine humming",
+      "short": "Humming"
+    },
+    "a clock ticking": {
+      "say": "A clock ticking",
+      "short": "Ticking"
+    },
+    "construction work": {
+      "say": "Construction work outside",
+      "short": "Construction"
+    },
+    "a bang": {
+      "say": "A sudden bang",
+      "short": "A bang"
+    },
+    "a whistle": {
+      "say": "A whistle, maybe the pressure cooker",
+      "short": "A whistle"
+    },
+    "bells": {
+      "say": "Bells ringing somewhere",
+      "short": "Bells",
+      "plural": true
+    },
+    "fireworks": {
+      "say": "Crackers or fireworks outside",
+      "short": "Crackers",
+      "plural": true
+    },
+    "a beep": {
+      "say": "A beep somewhere nearby",
+      "short": "A beep"
+    },
+    "voices": {
+      "say": "Voices nearby",
+      "short": "Voices",
+      "plural": true
+    },
+    "someone calling out": {
+      "say": "Someone calling out",
+      "short": "A call",
+      "againShort": "Someone calling"
+    },
+    "laughter": {
+      "say": "Laughter nearby",
+      "short": "Laughter"
+    },
+    "singing": {
+      "say": "Singing nearby",
+      "short": "Singing"
+    },
+    "a cough": {
+      "say": "A cough",
+      "short": "A cough"
+    },
+    "clapping or cheering": {
+      "say": "Clapping or cheering nearby",
+      "short": "Clapping"
+    },
+    "someone snoring": {
+      "say": "Someone snoring nearby",
+      "short": "Snoring"
+    },
+    "rain": {
+      "say": "Rain falling outside",
+      "short": "Rain"
+    },
+    "thunder": {
+      "say": "Thunder in the distance",
+      "short": "Thunder"
+    },
+    "wind": {
+      "say": "The wind outside",
+      "short": "Wind"
+    }
+  },
+  "tails": {
+    "animals": [
+      "let {it} be part of the background.",
+      "nothing to do about {it}. Just let {it} be.",
+      "notice {it}, and gently come back to your breath."
+    ],
+    "traffic": [
+      "notice {it}, and let {it} pass.",
+      "let {it} come and go, like a wave.",
+      "let {it} pass by, and return to the breath."
+    ],
+    "household": [
+      "you don't need to follow {it}.",
+      "let {it} be, and stay right here.",
+      "notice {it}, and come back to your breath."
+    ],
+    "voices": [
+      "let {it} drift past like clouds.",
+      "let {it} be part of the background.",
+      "let {it} come and go."
+    ],
+    "weather": [
+      "let {it} be part of the background.",
+      "let {it} wash over you, and stay with the breath.",
+      "notice {it}, and gently come back to your breath."
+    ]
+  },
+  "shortTails": {
+    "animals": [
+      "let {it} be."
+    ],
+    "traffic": [
+      "let {it} pass."
+    ],
+    "household": [
+      "back to the breath."
+    ],
+    "voices": [
+      "let {it} drift."
+    ],
+    "weather": [
+      "let {it} be."
+    ]
+  },
+  "again": "{short} again… {tail}",
+  "labelTails": [
+    "label {it}: hearing. And back to the breath.",
+    "just hearing… and return to the breath.",
+    "notice {it}, label {it} hearing, and let {it} go."
+  ],
+  "interruptions": {
+    "the doorbell": {
+      "name": "The doorbell",
+      "first": "That's the doorbell. If you need to answer it, press \"I need to go\". If not, let it pass, and stay with your breath.",
+      "again": "The doorbell again. If you need to answer it, press \"I need to go\". If not, let it pass.",
+      "stop": "That's the doorbell a third time. Let's stop here, so you can answer it. This session won't count. Start again when you're ready."
+    },
+    "a knock at the door": {
+      "name": "A knock at the door",
+      "first": "Someone is knocking. If you need to answer the door, press \"I need to go\". If not, let it pass, and stay with your breath.",
+      "again": "Another knock. If you need to answer the door, press \"I need to go\". If not, let it pass.",
+      "stop": "That's a third knock. Let's stop here, so you can answer the door. This session won't count. Start again when you're ready."
+    },
+    "a phone ringing": {
+      "name": "A phone ringing",
+      "first": "A phone is ringing. If you need to take the call, press \"I need to go\". If not, let it ring, and stay with your breath.",
+      "again": "The phone again. If you need to take the call, press \"I need to go\". If not, let it ring.",
+      "stop": "The phone has rung a third time. Let's stop here, so you can take the call. This session won't count. Start again when you're ready."
+    },
+    "a baby crying": {
+      "name": "A baby crying",
+      "first": "I can hear a baby crying. If the baby needs you, press \"I need to go\". If someone is with them, let the sound pass, and stay here.",
+      "again": "The baby is crying again. If you're needed, press \"I need to go\". If not, stay with your breath.",
+      "stop": "The baby has cried a third time. Let's stop here, so you can go to them. This session won't count. Start again when things are settled."
+    },
+    "a siren": {
+      "name": "A siren",
+      "first": "A siren nearby. If you need to check on it, press \"I need to go\". If not, let it pass, and come back to your breath.",
+      "again": "The siren again. If you need to check on it, press \"I need to go\". If not, let it pass.",
+      "stop": "The siren has come back a third time. Let's stop here. This session won't count. Start again when it's calmer."
+    },
+    "an alarm": {
+      "name": "An alarm",
+      "urgent": true,
+      "first": "An alarm is sounding. If you need to check it, press \"I need to go\". If not, let it pass.",
+      "again": "The alarm again. If you need to check it, press \"I need to go\".",
+      "stop": "The alarm has sounded a third time. Let's stop here, so you can check it. This session won't count. Start again when you're ready."
+    },
+    "a smoke or fire alarm": {
+      "urgent": true,
+      "everyDetection": true,
+      "stopReason": "alarm",
+      "first": "That sounds like a smoke or fire alarm. Please check that you're safe.",
+      "stop": "The alarm is still sounding. Let's stop here, so you can make sure everything is safe."
+    }
+  },
+  "tooNoisy": "It's quite noisy right now. Let's stop here, and begin again when it's quieter. This session won't count today.",
+  "soundCheck": {
+    "note": "At the start of every session the tutor listens for 15 s and names each new sound once: a sound's 'say' (or an interruption's 'name') + '…'.",
+    "quiet": "It's quiet around you right now."
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shhanti · Certificates</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/certificate.css">
+  <script type="module" src="js/certificate.js"></script>
+</head>
+<body>
+  <main class="cert-page">
+    <header class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28">
+      <span>Shhanti</span>
+    </header>
+
+    <h1>Your certificates</h1>
+    <p class="lede" id="lede">Certificates are earned with consecutive days of practice, and they're never taken away.</p>
+
+    <div class="segmented" id="levelTabs" role="radiogroup" aria-label="Certificate" hidden></div>
+
+    <figure class="cert-frame" id="frame" hidden>
+      <canvas id="cert" width="1600" height="1130" role="img" aria-label="Certificate"></canvas>
+    </figure>
+
+    <section class="cert-controls" id="controls" hidden>
+      <label for="certName">Name on the certificate <span class="optional">Optional, saved only on this computer</span></label>
+      <div class="row">
+        <input id="certName" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+        <button class="btn primary" id="saveBtn" type="button">Save as image</button>
+      </div>
+    </section>
+
+    <section class="empty" id="empty" hidden>
+      <h2>No certificates yet</h2>
+      <p>Complete a full Foundation session on 5 days in a row to earn <strong>Foundation Certified</strong> and unlock Flow. Then 7 days of Flow in a row earn <strong>Flow Certified</strong>.</p>
+    </section>
+
+    <footer class="foot">Shhanti is a wellbeing practice, not therapy or medical care. Need support? Tele-MANAS (India): <strong>14416</strong></footer>
+  </main>
+</body>
+</html>

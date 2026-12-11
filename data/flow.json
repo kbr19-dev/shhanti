@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "level": "flow",
+  "levelName": "Flow",
+  "note": "Flow: short cues and long silences (background sound arrives in Milestone 6). Same markers as foundation.json. There are no course days: every Flow session is start → listening (the sound check) → goal opening → 'session.teaching' → practice blocks in order → goal closing. The orb shows in/out without counting. Goals add 'practice' lines between blocks ('goalLines' per length); 'moods' as in Foundation.",
+  "lengths": {
+    "15": {
+      "blocks": 6,
+      "goalLines": 1
+    },
+    "20": {
+      "blocks": 8,
+      "goalLines": 2
+    },
+    "25": {
+      "blocks": 10,
+      "goalLines": 2
+    }
+  },
+  "maxSilence": 150,
+  "start": [
+    "[orb still]",
+    "[focus Settling in]",
+    "[bell]",
+    "[pause 5]"
+  ],
+  "listen": [
+    "[focus Listening]",
+    "Welcome back. Before we begin, let's listen to the sounds around you.",
+    "[soundcheck 15]",
+    "I won't mention every sound straight away, so the practice can flow. If something needs your attention, like the doorbell, I'll let you know.",
+    "[pause 3]",
+    "Let them be. And find the breath.",
+    "[pause 4]"
+  ],
+  "moods": {
+    "unsettled": [
+      "Feeling unsettled? That's alright. Three slow breaths first.",
+      "[breathe 4 6 x3 say]",
+      "[pause 4]"
+    ],
+    "settled": [
+      "You're arriving settled. Let it deepen.",
+      "[pause 4]"
+    ]
+  },
+  "goals": {
+    "calm": {
+      "name": "Calm",
+      "blurb": "Settle the body and quiet the mind",
+      "effect": "short cues to soften and rest, and a closing that leaves you calm.",
+      "opening": [
+        "This is your time to be calm.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Soft out-breath. Let calm grow by itself.",
+        "Nothing to get right. Just rest."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "Slowly, begin to come back.",
+        "[pause 3]",
+        "Notice the calm you've found. It's yours to keep.",
+        "[pause 4]",
+        "One deeper breath.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "When you're ready, open your eyes.",
+        "[pause 3]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "focus": {
+      "name": "Focus",
+      "blurb": "Train your attention, one breath at a time",
+      "effect": "short cues to hold attention steady; each return counts as training.",
+      "opening": [
+        "One breath at a time, attention grows steady.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Wandered? Notice, and return. One more rep.",
+        "Full attention, gently held."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "Slowly, begin to come back.",
+        "[pause 3]",
+        "Notice the clarity in the mind. Carry it into what comes next.",
+        "[pause 4]",
+        "One deeper breath.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "When you're ready, open your eyes.",
+        "[pause 3]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "work-stress": {
+      "name": "Work stress",
+      "blurb": "Put work down for a little while",
+      "effect": "short cues to set work down and soften the shoulders.",
+      "opening": [
+        "Work can wait for these few minutes. Set it down.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Shoulders down. Jaw soft.",
+        "Work thoughts can wait. Later."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "Slowly, begin to come back.",
+        "[pause 3]",
+        "Before you return to work, remember: one slow breath can bring you back here, anytime.",
+        "[pause 4]",
+        "One deeper breath.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "When you're ready, open your eyes.",
+        "[pause 3]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "restless-mind": {
+      "name": "Restless mind",
+      "blurb": "Give busy thoughts somewhere to rest",
+      "effect": "short cues to let thoughts pass and return to the breath.",
+      "opening": [
+        "If the mind is busy, that's fine. Let the breath be its resting place.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Busy mind? No need to quiet it. Just return.",
+        "Restless? Breathe around it."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "Slowly, begin to come back.",
+        "[pause 3]",
+        "Thoughts may still come. Let them. The breath is always here.",
+        "[pause 4]",
+        "One deeper breath.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "When you're ready, open your eyes.",
+        "[pause 3]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    }
+  },
+  "session": {
+    "teaching": [
+      "[focus Flow]",
+      "This is Flow. I'll speak less, and leave you more space.",
+      "[pause 3]",
+      "Rest with the breath. When a sound comes, notice it: hearing. And return.",
+      "[pause 4]",
+      "[orb natural]"
+    ],
+    "practice": [
+      [
+        "[focus Breath]",
+        "Find the breath.",
+        "[rest 60]"
+      ],
+      [
+        "Let the body be still and soft.",
+        "[rest 70]"
+      ],
+      [
+        "Sounds come and go. Let them.",
+        "[rest 75]"
+      ],
+      [
+        "If you've drifted, simply return.",
+        "[rest 75]"
+      ],
+      [
+        "[focus Softening]",
+        "Soften the shoulders. Soften the jaw.",
+        "[rest 70]"
+      ],
+      [
+        "[focus Breath]",
+        "Just this breath.",
+        "[rest 80]"
+      ],
+      [
+        "Hearing… and back to the breath.",
+        "[rest 80]"
+      ],
+      [
+        "Let thoughts pass, like clouds.",
+        "[rest 80]"
+      ],
+      [
+        "[focus Stillness]",
+        "Rest in stillness.",
+        "[rest 85]"
+      ],
+      [
+        "[focus Open awareness]",
+        "Breath, body, sounds. All held in awareness.",
+        "[rest 85]"
+      ]
+    ],
+    "reminders": [
+      "Back to the breath.",
+      "Just this breath.",
+      "Let it be.",
+      "Gently, return."
+    ]
+  }
+}

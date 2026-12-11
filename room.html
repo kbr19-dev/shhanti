@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shhanti · Meditation room</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/room.css">
+  <script type="module" src="js/room.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <p class="loading" id="loading">Preparing the room…</p>
+
+  <!-- 0. First-time tour (runs before the first session; replay it from Settings) -->
+  <main id="tour" class="screen tour" hidden aria-label="Welcome tour">
+    <header class="tour-top">
+      <span class="brand"><img src="icons/icon48.png" alt="" width="28" height="28"><span>Shhanti</span></span>
+      <span class="tour-count" id="tourCount" aria-live="polite">1 of 7</span>
+      <button class="btn ghost small" id="tourClose" type="button" hidden>Close tour</button>
+    </header>
+    <ol class="tour-progress" id="tourDots" aria-hidden="true"></ol>
+
+    <section class="tour-step">
+      <div class="tour-orb" aria-hidden="true"><div class="halo"></div><div class="orb"></div></div>
+      <p class="eyebrow">Welcome</p>
+      <h1 tabindex="-1">Welcome to Shhanti</h1>
+      <p class="lede">Meditation that works with the noise around you.</p>
+      <p>A calm voice guides a short practice each day. When a dog barks, a horn sounds or the doorbell rings, the tutor notices it too, and helps you meet the sound calmly. You don't need a silent room.</p>
+      <p>Each session starts with a short sound check: the tutor listens for 15 seconds and names what it hears. After that it won't mention every sound straight away, so the practice can flow. Anything that needs your attention, like the doorbell, it always tells you.</p>
+      <p class="tour-small">This tour takes about a minute. You can replay it any time from Settings on the check-in screen.</p>
+    </section>
+
+    <section class="tour-step" hidden>
+      <p class="eyebrow">Two levels</p>
+      <h1 tabindex="-1">Foundation first, then Flow</h1>
+      <div class="tour-levels">
+        <article class="tour-level">
+          <h2>Foundation</h2>
+          <p class="tour-meta">5 lessons · 10 to 20 minutes</p>
+          <p>One lesson a day: arriving, counting breaths, slow breathing, a body scan, and sounds as practice.</p>
+          <p class="tour-cert"><i aria-hidden="true"></i><span><b>5 days in a row</b> earn the Foundation certificate and unlock Flow.</span></p>
+        </article>
+        <article class="tour-level">
+          <h2>Flow</h2>
+          <p class="tour-meta">Unlocks after Foundation · 15 to 25 minutes</p>
+          <p>Shorter cues and longer silences, once the skills come easily.</p>
+          <p class="tour-cert"><i aria-hidden="true"></i><span><b>7 days in a row</b> earn the Flow certificate.</span></p>
+        </article>
+      </div>
+      <p class="tour-small">Certificates are yours to keep. You can add your name and save them as an image.</p>
+    </section>
+
+    <section class="tour-step" hidden>
+      <p class="eyebrow">Please read</p>
+      <h1 tabindex="-1">The streak rule</h1>
+      <ol class="tour-rules">
+        <li><span><b>One full session a day.</b> Only a session you finish counts. Practising again the same day is welcome, but it doesn't add a day.</span></li>
+        <li><span><b>No pauses.</b> There's no pause button. A session you end early, or stop for an interruption, doesn't count. You can start it again from the beginning.</span></li>
+        <li><span><b>A missed day resets the streak.</b> If a calendar day passes without a full session, your streak goes back to zero.</span></li>
+      </ol>
+    </section>
+
+    <section class="tour-step" hidden>
+      <p class="eyebrow">The streak rule</p>
+      <h1 tabindex="-1">If you miss a day</h1>
+      <p>Your streak starts again from zero. Your lessons don't: the course carries on from where you left off, and certificates you've already earned are never taken away.</p>
+      <div class="tour-reset">
+        <p class="tour-reset-title">For example</p>
+        <ol class="tour-week" aria-label="An example week">
+          <li><span class="wd">Mon</span><span class="mark" aria-hidden="true">✓</span><span>Day 1</span><span class="st">Streak 1</span></li>
+          <li><span class="wd">Tue</span><span class="mark" aria-hidden="true">✓</span><span>Day 2</span><span class="st">Streak 2</span></li>
+          <li class="missed"><span class="wd">Wed</span><span class="mark" aria-hidden="true">✕</span><span>Missed</span><span class="st">Streak 0</span></li>
+          <li class="again"><span class="wd">Thu</span><span class="mark" aria-hidden="true">✓</span><span>Day 3</span><span class="st">Streak 1</span></li>
+        </ol>
+        <p>On Thursday the streak is back to 1, and the course carries on with Day 3. Five days in a row from Thursday earn the Foundation certificate.</p>
+      </div>
+      <p class="tour-small">When a streak restarts, Shhanti says so clearly, on the check-in screen and in the toolbar popup.</p>
+    </section>
+
+    <section class="tour-step" hidden>
+      <div class="tour-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></svg></div>
+      <p class="eyebrow">Before you start</p>
+      <h1 tabindex="-1">Headphones help</h1>
+      <p>With headphones, the tutor's voice goes to your ears and the microphone hears only the room. Shhanti can then pick out the real sounds around you, and the guidance stays clear even when it's noisy.</p>
+      <p>Laptop speakers work too. The microphone then also hears the tutor and any background sound you choose, so Shhanti may notice fewer of the room's sounds.</p>
+    </section>
+
+    <section class="tour-step" hidden>
+      <div class="tour-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></div>
+      <p class="eyebrow">Your privacy</p>
+      <h1 tabindex="-1">The audio never leaves this laptop</h1>
+      <p>Shhanti asks for the microphone so it can recognise sounds like a dog, traffic or the doorbell. A small sound model runs inside Chrome, on this computer. The audio is never recorded, saved or sent anywhere. Only the names of the sounds it noticed are kept, in your session history on this computer.</p>
+      <p>The microphone is on only during a session, or while you test it.</p>
+      <div class="tour-mic">
+        <button class="btn small" id="tourMicBtn" type="button">Allow the microphone</button>
+        <span class="tour-mic-status" id="tourMicStatus" aria-live="polite"></span>
+      </div>
+      <p class="tour-small">Rather not? Sessions still run, without listening. You can change this later on the check-in screen.</p>
+    </section>
+
+    <section class="tour-step" hidden>
+      <div class="tour-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+      <p class="eyebrow">Looking after yourself</p>
+      <h1 tabindex="-1">A practice, not therapy</h1>
+      <p>Shhanti is a wellbeing practice. It isn't a substitute for therapy or medical care. If you're struggling or feel unsafe, please reach out to someone you trust, or to a professional.</p>
+      <div class="tour-help">
+        <div class="tour-card">
+          <div><b id="tourHelplineName">Tele-MANAS (India)</b><span>Free mental health support, any time of day</span></div>
+          <span class="num" id="tourHelplineNumber">14416</span>
+        </div>
+        <div class="tour-card">
+          <div><b>How to use this app</b><span id="tourVideoNote">A short video walk-through on YouTube</span></div>
+          <a class="btn ghost small" id="tourVideo" href="#" target="_blank" rel="noopener">Watch the video</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tour-nav">
+      <button class="btn ghost" id="tourBack" type="button">Back</button>
+      <button class="btn primary" id="tourNext" type="button">Next</button>
+    </nav>
+  </main>
+
+  <!-- 1. Check-in -->
+  <main id="checkin" class="screen checkin" hidden>
+    <header class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28">
+      <span>Shhanti</span>
+      <span class="dev-badge" id="devBadge" hidden></span>
+    </header>
+
+    <section class="intro">
+      <div class="segmented level-pick" id="levelPick" role="radiogroup" aria-label="Level" hidden></div>
+      <p class="eyebrow" id="levelLine">Foundation · Day 1 of 5</p>
+      <h1 id="dayTitle">Arriving</h1>
+      <p class="lede" id="daySkill"></p>
+      <div class="streak" id="streak">
+        <span class="streak-dots" id="streakDots" aria-hidden="true"></span>
+        <span class="streak-text" id="streakText"></span>
+      </div>
+      <p class="day-note" id="dayNote" hidden></p>
+      <div class="dev-days" id="devDays" hidden><span>Developer: play day</span></div>
+      <div class="dev-days" id="devTools" hidden><span>Test switch:</span></div>
+    </section>
+
+    <section class="field">
+      <h2 id="goalLabel"><span class="step-num" aria-hidden="true">1</span>What would you like from today's practice?</h2>
+      <div class="goals" id="goals" role="radiogroup" aria-labelledby="goalLabel"></div>
+      <p class="note choice-note" id="goalHint" aria-live="polite"></p>
+    </section>
+
+    <section class="field">
+      <h2 id="lengthLabel"><span class="step-num" aria-hidden="true">2</span>How long?</h2>
+      <div class="segmented" id="lengths" role="radiogroup" aria-labelledby="lengthLabel"></div>
+    </section>
+
+    <section class="field bg-box" id="bgBox">
+      <h2 id="bgLabel"><span class="step-num" aria-hidden="true">3</span>Background sound</h2>
+      <div class="chips" id="bgSources" role="radiogroup" aria-labelledby="bgLabel"></div>
+      <div class="bg-row bg-volume" id="bgVolumeRow" hidden>
+        <label for="bgVolume">Volume</label>
+        <input type="range" id="bgVolume" min="0.05" max="1" step="0.05">
+        <button class="btn ghost small" id="bgPreview" type="button">Preview</button>
+      </div>
+      <p class="note" id="bgNote"></p>
+    </section>
+
+    <section class="field">
+      <h2 id="moodLabel"><span class="step-num" aria-hidden="true">4</span>How settled do you feel right now?</h2>
+      <div class="mood" id="moodBefore" role="radiogroup" aria-labelledby="moodLabel"></div>
+      <p class="note choice-note" id="moodHint" aria-live="polite"></p>
+    </section>
+
+    <section class="field mic-box" id="micBox">
+      <h2><span class="step-num" aria-hidden="true">5</span>Listening to the room</h2>
+      <p class="mic-explain">Shhanti listens so the tutor can help you meet sounds calmly. The sound is analysed on this computer. It is never recorded, saved or sent anywhere.</p>
+      <div class="mic-row">
+        <button class="btn small" id="micBtn" type="button">Allow microphone</button>
+        <span class="mic-status" id="micStatus"><i class="dot"></i><span id="micStatusText">Checking…</span></span>
+      </div>
+      <div class="mic-test" id="micTest" hidden>
+        <div class="meter" aria-hidden="true"><span id="micMeter"></span></div>
+        <p class="hearing">Hearing now: <span id="micHearing">listening…</span></p>
+      </div>
+      <div class="note warn" id="micHelp" hidden></div>
+    </section>
+
+    <section class="settings" aria-labelledby="settingsLabel">
+      <h2 class="settings-title" id="settingsLabel">Settings</h2>
+      <details class="field voice-box" id="voiceBox">
+        <summary><span>Voice and captions</span><span class="summary-value" id="voiceSummary"></span></summary>
+        <div class="voice-grid">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect"></select>
+          <label for="rate">Speed</label>
+          <div class="rate-row"><input type="range" id="rate" min="0.7" max="1" step="0.05"><output id="rateOut" for="rate"></output></div>
+          <span class="grid-label">Captions</span>
+          <label class="check"><input type="checkbox" id="captions"> Show the words on screen</label>
+          <span class="grid-label">Full screen</span>
+          <label class="check"><input type="checkbox" id="fsAsk"> Offer full screen when a session starts</label>
+        </div>
+        <button class="btn ghost small" id="previewVoice" type="button">Hear this voice</button>
+        <p class="note" id="voiceNote"></p>
+        <p class="note voice-tip" id="voiceTip" hidden></p>
+      </details>
+      <details class="voice-box" id="helpBox">
+        <summary><span>Tour and help</span></summary>
+        <div class="help-rows">
+          <div class="help-row">
+            <div><b>Welcome tour</b><span>The two levels, the streak rule, headphones, the microphone, and support.</span></div>
+            <button class="btn ghost small" id="replayTour" type="button">Replay the tour</button>
+          </div>
+          <div class="help-row">
+            <div><b>How to use this app</b><span id="helpVideoNote">A short video walk-through on YouTube.</span></div>
+            <a class="btn ghost small" id="helpVideo" href="#" target="_blank" rel="noopener">Watch the video</a>
+          </div>
+          <div class="help-row">
+            <div><b>Privacy</b><span>The microphone audio is analysed on this computer, and never recorded or sent anywhere. Your sessions and settings stay in this browser.</span></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <aside class="rules">
+      <strong>Before you begin</strong>
+      <ul>
+        <li>There is no pause button. Stay until the closing bell. A session that ends early doesn't count, and you start again from the beginning.</li>
+        <li>One full session a day keeps your streak going. A missed day resets the streak, but your lessons carry on.</li>
+        <li>Headphones help: the microphone hears the room, not the tutor.</li>
+        <li>If the microphone is off, the session still runs, without listening.</li>
+      </ul>
+    </aside>
+
+    <button class="btn primary big" id="beginBtn" type="button">Begin</button>
+
+    <footer class="foot">Shhanti is a wellbeing practice, not therapy or medical care. Need support? Tele-MANAS (India): <strong>14416</strong></footer>
+  </main>
+
+  <!-- 2. Session -->
+  <main id="session" class="screen session" hidden>
+    <header class="topbar">
+      <span class="brand small"><img src="icons/icon32.png" alt="" width="20" height="20">Shhanti</span>
+      <span class="meta" id="sessionMeta"></span>
+      <span class="top-right">
+        <span class="mic-ind" id="micInd" title="Microphone"><i class="dot"></i><span id="micIndText">Listening</span></span>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Session settings" aria-haspopup="true" aria-expanded="false" aria-controls="sessionMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <span class="timer" id="timer">10:00</span>
+      </span>
+    </header>
+    <div class="session-menu" id="sessionMenu" role="group" aria-label="Session settings" hidden>
+      <button class="menu-row" id="ccBtn" type="button" aria-pressed="true"><span>Captions</span><i class="switch" aria-hidden="true"></i></button>
+      <button class="menu-row" id="soundsBtn" type="button" aria-pressed="true"><span>Sounds heard panel</span><i class="switch" aria-hidden="true"></i></button>
+      <button class="menu-row" id="bgBtn" type="button" aria-pressed="true" hidden><span>Background sound</span><i class="switch" aria-hidden="true"></i></button>
+      <label class="menu-row menu-range" id="bgVolRow" hidden><span>Background volume</span><input type="range" id="bgVol" min="0.05" max="1" step="0.05"></label>
+      <button class="menu-row" id="fsBtn" type="button" aria-pressed="false"><span>Full screen</span><i class="switch" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="stage">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-bg" cx="100" cy="100" r="97"></circle>
+        <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="97"></circle>
+        <g class="ring-dot" id="ringDot"><circle class="dot-glow" cx="197" cy="100" r="7"></circle><circle class="dot-core" cx="197" cy="100" r="2.6"></circle></g>
+      </svg>
+      <div class="ripples" id="ripples" aria-hidden="true"></div>
+      <div class="breath-ring" id="breathRing" aria-hidden="true"></div>
+      <!-- The sound check's countdown: this ring sweeps away over the 15 seconds. -->
+      <svg class="check-ring" id="checkRing" viewBox="0 0 100 100" aria-hidden="true"><circle class="check-bg" cx="50" cy="50" r="48"></circle><circle class="check-fg" id="checkArc" cx="50" cy="50" r="48" pathLength="100"></circle></svg>
+      <div class="orb-wrap" id="orb"><div class="halo"></div><div class="orb"></div></div>
+      <div class="orb-text" id="orbText" aria-hidden="true"><span class="orb-word" id="orbWord"></span><span class="orb-count" id="orbCount"></span></div>
+    </div>
+
+    <p class="focus" id="focusLabel"></p>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <!-- Offered when an interruption is heard: at the top, above the circle and clear of the captions. -->
+    <div class="need" id="needBox" role="group" aria-label="Interruption" hidden>
+      <button class="btn primary small" id="needBtn" type="button" aria-describedby="needHint">I need to go</button>
+      <p class="need-hint" id="needHint"></p>
+    </div>
+    <div class="session-notices">
+      <p class="bg-notice" id="bgNotice" role="status" hidden></p>
+      <div class="fs-prompt" id="fsPrompt" role="group" aria-label="Full screen" hidden>
+        <p>Full screen can help you settle: no tabs, no notifications.</p>
+        <div class="fs-actions">
+          <button class="btn primary small" id="fsYes" type="button">Go full screen</button>
+          <button class="btn ghost small" id="fsNo" type="button">Not now</button>
+          <button class="link-btn" id="fsNever" type="button">Don't ask again</button>
+        </div>
+      </div>
+    </div>
+    <p class="voice-warning" id="voiceWarning" hidden>The voice isn't responding, so the guidance continues as captions.</p>
+
+    <aside class="heard" id="heardPanel" aria-label="Sounds heard">
+      <header><strong>Sounds heard</strong><span class="tag" id="heardTag" hidden>test</span></header>
+      <p class="heard-now">Now: <span id="heardNow">—</span></p>
+      <ol class="heard-list" id="heardList"></ol>
+      <p class="heard-base" id="heardBase"></p>
+      <div class="sim" id="simBox" hidden><span>Simulate:</span></div>
+    </aside>
+
+    <footer class="session-foot">
+      <button class="btn ghost small" id="endBtn" type="button">End session</button>
+    </footer>
+  </main>
+
+  <dialog id="endDialog" aria-labelledby="endTitle">
+    <h2 id="endTitle">End this session?</h2>
+    <p>It won't count today, and next time you start again from the beginning. The guidance keeps playing while you decide.</p>
+    <div class="actions">
+      <button class="btn primary" id="keepBtn" type="button" autofocus>Keep going</button>
+      <button class="btn ghost" id="confirmEndBtn" type="button">End session</button>
+    </div>
+  </dialog>
+
+  <!-- 3. Complete -->
+  <main id="complete" class="screen result" hidden>
+    <div class="done-mark" aria-hidden="true"></div>
+    <p class="eyebrow">Session complete</p>
+    <h1>Well done.</h1>
+    <p class="lede" id="completeLede"></p>
+    <p class="next-day" id="nextDay"></p>
+
+    <section class="award" id="award" hidden>
+      <div class="award-seal" aria-hidden="true"></div>
+      <div class="award-body">
+        <p class="eyebrow">Certificate earned</p>
+        <h2 id="awardTitle">Foundation Certified</h2>
+        <p id="awardText"></p>
+        <a class="btn primary small" id="awardView" href="certificate.html" target="_blank" rel="noopener">View your certificate</a>
+      </div>
+    </section>
+
+    <section class="field">
+      <h2 id="moodAfterLabel">How settled do you feel now?</h2>
+      <div class="mood" id="moodAfter" role="radiogroup" aria-labelledby="moodAfterLabel"></div>
+    </section>
+
+    <section class="field">
+      <h2>What helped? <span class="optional">Optional</span></h2>
+      <div class="chips" id="helped"></div>
+    </section>
+
+    <section class="summary" id="summary" aria-live="polite"></section>
+
+    <div class="actions">
+      <button class="btn primary" id="doneBtn" type="button">Done</button>
+      <button class="btn ghost" id="againBtn" type="button">Practise again</button>
+    </div>
+  </main>
+
+  <!-- 4. Ended early -->
+  <main id="ended" class="screen result" hidden>
+    <p class="eyebrow">Session ended</p>
+    <h1 id="endedTitle">This one doesn't count.</h1>
+    <p class="lede" id="endedLede">Staying until the bell is part of the practice. Begin again whenever you're ready: the session starts from the beginning.</p>
+    <div class="actions">
+      <button class="btn primary" id="restartBtn" type="button">Start again</button>
+      <button class="btn ghost" id="closeBtn" type="button">Close</button>
+    </div>
+  </main>
+</body>
+</html>

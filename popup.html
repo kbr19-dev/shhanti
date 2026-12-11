@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shhanti</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/popup.css">
+  <script type="module" src="js/popup.js"></script>
+</head>
+<body>
+  <header class="p-head">
+    <img src="icons/icon48.png" alt="" width="40" height="40">
+    <div>
+      <h1>Shhanti</h1>
+      <p>Meditate with the noise, not against it.</p>
+    </div>
+  </header>
+
+  <section class="p-card">
+    <div class="p-level"><span class="pill" id="pLevel">Foundation</span><span class="p-day" id="pDay">Day 1 · Arriving</span></div>
+    <ol class="course" id="course" aria-label="Foundation course"></ol>
+    <p class="p-stat" id="pStat">No sessions yet. Your first one starts here.</p>
+    <div class="p-badges" id="pBadges" hidden></div>
+  </section>
+
+  <button class="btn primary block" id="startBtn" type="button">Start meditation</button>
+
+  <nav class="p-links">
+    <a href="#" id="helpLink">How to use this app</a>
+    <a href="#" id="testLink" hidden>Test room</a>
+  </nav>
+
+  <footer class="p-foot">
+    Not therapy or medical care. Need support? Tele-MANAS (India): <strong>14416</strong>
+    <span class="build" id="build"></span>
+  </footer>
+</body>
+</html>

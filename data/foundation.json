@@ -1,0 +1,728 @@
+{
+  "version": 1,
+  "level": "foundation",
+  "levelName": "Foundation",
+  "note": "Script markers: [pause N] fixed silence in seconds; [rest N] flexible silence that stretches to fit the chosen length; [orb still|natural|paced IN OUT] (paced keeps a counted rhythm going in the orb); [breathe IN OUT xN say] paced breaths that drive the orb; [focus TEXT] small label under the orb; [bell]; [soundcheck N] listens for N s and names each new sound once (the 'listen' part, played right after 'start', before the goal opening). A day either lists 'practice' blocks (taken in order, as many as the length needs) or named 'blocks' plus a 'plan' per length. Each goal adds 'practice' lines, spoken between practice blocks ('goalLines' per length says how many). 'moods' adds lines after the goal opening when the check-in mood is unsettled (1-2) or settled (4-5).",
+  "lengths": {
+    "10": {
+      "blocks": 4,
+      "goalLines": 2
+    },
+    "15": {
+      "blocks": 6,
+      "goalLines": 2
+    },
+    "20": {
+      "blocks": 8,
+      "goalLines": 3
+    }
+  },
+  "maxSilence": 75,
+  "start": [
+    "[orb still]",
+    "[focus Settling in]",
+    "[bell]",
+    "[pause 6]"
+  ],
+  "listen": [
+    "[focus Listening]",
+    "Welcome. Before we begin, let's listen to the sounds around you.",
+    "[soundcheck 15]",
+    "I won't mention every sound straight away, so the practice can flow. If something needs your attention, like the doorbell, I'll let you know.",
+    "[pause 3]",
+    "Whatever you hear is welcome. The room doesn't need to be silent for you to practise.",
+    "[pause 4]"
+  ],
+  "moods": {
+    "unsettled": [
+      "You said you're feeling unsettled. That's alright. You don't need to change it.",
+      "[pause 2]",
+      "Let's take three slow breaths first.",
+      "[breathe 4 6 x3 say]",
+      "[pause 1]",
+      "Good. Now let the breath find its own pace again.",
+      "[pause 3]"
+    ],
+    "settled": [
+      "You're arriving fairly settled. Let's use that, and let it deepen.",
+      "[pause 4]"
+    ]
+  },
+  "goals": {
+    "calm": {
+      "name": "Calm",
+      "blurb": "Settle the body and quiet the mind",
+      "effect": "gentle cues to soften and rest, and a closing that carries the calm into your day.",
+      "opening": [
+        "This is your time to be calm.",
+        "[pause 3]",
+        "Whatever today has been like, you don't need to fix anything right now.",
+        "[pause 3]",
+        "For the next few minutes, there is nowhere else to be, and nothing else to do.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Let each out-breath be a little softer than the last.",
+        "There's nothing to get right here. Just rest with what you're doing.",
+        "Notice any calm that's here, even a little. Let it grow on its own."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "We're coming to the end of this practice.",
+        "[pause 2]",
+        "Notice how you feel now. Not how you think you should feel. Just how you are.",
+        "[pause 6]",
+        "This calm is always one slow breath away. You can come back to it anytime today.",
+        "[pause 3]",
+        "Let's take one deeper breath together.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "Gently move your fingers and toes. And when you're ready, open your eyes.",
+        "[pause 4]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "focus": {
+      "name": "Focus",
+      "blurb": "Train your attention, one breath at a time",
+      "effect": "cues to rest attention on one thing at a time; every wander and return counts as training.",
+      "opening": [
+        "Today we practise focus.",
+        "[pause 2]",
+        "Focus is a skill, a bit like a muscle. Every time your mind drifts and you bring it back, that muscle gets a little stronger.",
+        "[pause 3]",
+        "So drifting is not a problem today. Coming back is the training.",
+        "[pause 3]",
+        "Let the tasks and tabs waiting for you wait a little longer. They'll still be there when we finish.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Let your attention rest on one thing at a time, fully, before moving on.",
+        "Give this moment your full attention, the way you'd hold something fragile.",
+        "Each return is the training. Wandering and coming back is how focus grows."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "We're coming to the end of this practice.",
+        "[pause 2]",
+        "Every time you came back today, you trained your attention. That's what focus is made of.",
+        "[pause 4]",
+        "When you return to your work, try doing one thing at a time, the way you followed one breath at a time.",
+        "[pause 3]",
+        "Let's take one deeper breath together.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "Gently move your fingers, stretch if you like, and open your eyes when you're ready.",
+        "[pause 4]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "work-stress": {
+      "name": "Work stress",
+      "blurb": "Put work down for a little while",
+      "effect": "help to set work aside, cues to drop the shoulders, and a steadier return to work.",
+      "opening": [
+        "Let's put work down for a few minutes.",
+        "[pause 2]",
+        "If your head is still full of messages, deadlines or conversations, that's completely normal.",
+        "[pause 3]",
+        "You don't have to solve any of it now. Imagine placing your work on a shelf beside you. It's safe there, and you can pick it up again later.",
+        "[pause 4]",
+        "For the next few minutes, your only job is to rest here.",
+        "[pause 3]"
+      ],
+      "practice": [
+        "Let the shoulders drop a little more. Soften the jaw.",
+        "If a work thought arrives, you can note it: later. And come back.",
+        "Nothing needs answering right now. This time is yours."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "We're coming to the end of this practice.",
+        "[pause 2]",
+        "Notice your shoulders, your jaw, your hands. Is there a little more space than when you started?",
+        "[pause 6]",
+        "The work will be the same when you return. But you can meet it from a steadier place.",
+        "[pause 2]",
+        "If stress builds up later, stop for three slow breaths, just like this one.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "When you're ready, open your eyes, and take your work down from the shelf, one task at a time.",
+        "[pause 4]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    },
+    "restless-mind": {
+      "name": "Restless mind",
+      "blurb": "Give busy thoughts somewhere to rest",
+      "effect": "no need to stop your thoughts; cues help you let them pass and keep coming back.",
+      "opening": [
+        "If your mind feels busy or restless today, you're in the right place.",
+        "[pause 3]",
+        "A restless mind is not a broken mind. Thoughts will come, and that's fine.",
+        "[pause 3]",
+        "We won't fight them. We'll simply give the mind something gentle to rest on, again and again.",
+        "[pause 4]"
+      ],
+      "practice": [
+        "Thoughts are passing through. Let them pass, like traffic you don't need to follow.",
+        "You don't have to stop the thoughts. Just keep coming back, gently.",
+        "If the restlessness is in the body, let it be there, and breathe around it."
+      ],
+      "closing": [
+        "[focus Closing]",
+        "[orb still]",
+        "We're coming to the end of this practice.",
+        "[pause 2]",
+        "Your mind may have wandered many times. Each time you came back counts. That is the practice working.",
+        "[pause 4]",
+        "A restless mind settles the way muddy water clears. Not by stirring it, but by letting it be still.",
+        "[pause 4]",
+        "Let's take one deeper breath together.",
+        "[breathe 4 6 x1 say]",
+        "[pause 2]",
+        "Gently come back to the room. Move your body a little, and open your eyes when you're ready.",
+        "[pause 4]",
+        "[bell]",
+        "[pause 7]"
+      ]
+    }
+  },
+  "course": [
+    {
+      "day": 1,
+      "title": "Arriving",
+      "skill": "Posture, closing the eyes, and noticing the natural breath without changing it."
+    },
+    {
+      "day": 2,
+      "title": "Counting breaths",
+      "skill": "Count each out-breath from 1 to 10, and start again at 1 when the mind wanders."
+    },
+    {
+      "day": 3,
+      "title": "Slow breathing",
+      "skill": "A longer out-breath (in 4, out 6) to calm the body."
+    },
+    {
+      "day": 4,
+      "title": "Body scan",
+      "skill": "Move attention from head to toe, breathing into tense spots."
+    },
+    {
+      "day": 5,
+      "title": "Sounds as practice",
+      "skill": "Notice a sound, label it \"hearing\", and return to the breath."
+    }
+  ],
+  "days": {
+    "1": {
+      "teaching": [
+        "[focus Day 1 · Arriving]",
+        "Today is Day 1, and the skill is arriving.",
+        "Arriving means bringing your body and your attention to the same place. Here.",
+        "[pause 4]",
+        "Let's start with your posture.",
+        "Sit on a chair or a cushion, with your back upright but not stiff. Imagine a thread gently lifting the top of your head.",
+        "[pause 5]",
+        "Let your shoulders drop away from your ears.",
+        "[pause 4]",
+        "Rest your hands on your thighs or in your lap, wherever they feel heavy and easy.",
+        "[pause 4]",
+        "If you're sitting on a chair, place both feet flat on the floor.",
+        "[pause 4]",
+        "Now, let your eyes close. Or, if you prefer, lower your gaze to a spot on the floor in front of you.",
+        "[pause 6]",
+        "Here is the most important thing to know today.",
+        "[pause 2]",
+        "Your mind will wander. To plans, to memories, to sounds around you. That is what minds do.",
+        "[pause 3]",
+        "When you notice it has wandered, that moment of noticing is the practice. Simply come back. There's no need to scold yourself.",
+        "[pause 5]",
+        "If a sound catches your attention, I may name it for you. Let it be part of the background, like weather passing.",
+        "[pause 5]"
+      ],
+      "practice": [
+        [
+          "[focus Feeling the body]",
+          "Begin by feeling where your body touches the ground.",
+          "The weight of your body on the seat… the floor under your feet… your hands resting.",
+          "[rest 25]",
+          "Let the body be heavy. Let the ground hold you.",
+          "[rest 30]"
+        ],
+        [
+          "[focus Noticing the breath]",
+          "[orb natural]",
+          "Now bring your attention to your breathing.",
+          "You don't need to change it. Just notice the air moving in… and moving out.",
+          "[rest 20]",
+          "Find the place where you feel the breath most clearly. The nostrils, the chest, or the belly rising and falling.",
+          "[rest 40]"
+        ],
+        [
+          "If your mind has wandered, that's okay. Notice where it went… and come back to the next breath.",
+          "[rest 45]"
+        ],
+        [
+          "Notice the start of each in-breath… and the end of each out-breath.",
+          "Is the breath long or short? Smooth or uneven? There's no right answer. Just notice.",
+          "[rest 50]"
+        ],
+        [
+          "[focus Softening]",
+          "Check in with your body. If your shoulders have crept up, let them soften again.",
+          "Let your jaw relax. Let your forehead be smooth.",
+          "[rest 20]",
+          "[focus Noticing the breath]",
+          "And back to the breath.",
+          "[rest 40]"
+        ],
+        [
+          "Each breath is a chance to arrive again. Breathing in, you are here. Breathing out, you let go a little.",
+          "[rest 55]"
+        ],
+        [
+          "If thoughts keep coming, let them come and go, like cars passing on a street. You don't need to ride in any of them.",
+          "Just come back to the feeling of breathing.",
+          "[rest 55]"
+        ],
+        [
+          "[focus Resting in stillness]",
+          "You've been sitting for a while now. Notice the stillness that has built up in the body.",
+          "[rest 20]",
+          "Rest in that stillness, with the breath moving on its own.",
+          "[rest 50]"
+        ]
+      ],
+      "reminders": [
+        "Gently, back to the breath.",
+        "Just this breath.",
+        "If you've drifted, notice where you went, and come back.",
+        "Let the body stay soft and still.",
+        "Breathing in… and breathing out.",
+        "Nothing to do. Just breathe, and be here."
+      ]
+    },
+    "2": {
+      "teaching": [
+        "[focus Day 2 · Counting breaths]",
+        "Today is Day 2, and the skill is counting breaths.",
+        "Counting gives the mind something simple to hold on to.",
+        "[pause 3]",
+        "First, settle into your posture. Back upright but not stiff, shoulders soft, hands resting.",
+        "[pause 5]",
+        "Let your eyes close, or lower your gaze to the floor.",
+        "[pause 5]",
+        "Here is how it works. Breathe normally. Each time you breathe out, count one number silently.",
+        "[pause 2]",
+        "The first out-breath is one. The next is two. And so on, up to ten. Then start again at one.",
+        "[pause 3]",
+        "If you lose count, or find you've gone past ten, that's fine. It happens to everyone. Simply start again at one.",
+        "[pause 3]",
+        "Starting again isn't failing. It is the practice: noticing that you drifted, and coming back.",
+        "[pause 4]",
+        "[orb natural]",
+        "Let's count a few together.",
+        "[pause 2]",
+        "Breathe in…",
+        "[pause 3]",
+        "…and out. One.",
+        "[pause 3]",
+        "In…",
+        "[pause 3]",
+        "…and out. Two.",
+        "[pause 3]",
+        "In…",
+        "[pause 3]",
+        "…and out. Three.",
+        "[pause 4]",
+        "Now carry on by yourself, at your own pace. Four… five… and on to ten.",
+        "[pause 4]"
+      ],
+      "practice": [
+        [
+          "[focus Counting breaths]",
+          "Counting each out-breath, from one to ten.",
+          "[rest 30]",
+          "If you've lost count, there's no need to work out where you were. Just begin again at one.",
+          "[rest 35]"
+        ],
+        [
+          "Notice the moment the out-breath ends. That is where the number goes.",
+          "[rest 50]"
+        ],
+        [
+          "If a thought has carried you away, notice where it went. Then back to one.",
+          "[rest 50]"
+        ],
+        [
+          "[focus Softening]",
+          "Let the counting be light, like a whisper in the mind. No need to grip it.",
+          "Let your shoulders and jaw soften too.",
+          "[rest 15]",
+          "[focus Counting breaths]",
+          "And on with the count.",
+          "[rest 40]"
+        ],
+        [
+          "Some people reach ten easily. Others rarely get past three. Both are fine. Every return to one is a moment of awareness.",
+          "[rest 55]"
+        ],
+        [
+          "If you hear a sound while counting, let it stay in the background, and carry on with the next number.",
+          "[rest 55]"
+        ],
+        [
+          "Let the breath stay natural. There's no need to slow it down to make counting easier. Just count the breath that's here.",
+          "[rest 55]"
+        ],
+        [
+          "[focus Resting in stillness]",
+          "For these last minutes, you can let the numbers go if you like, and simply rest with the breath.",
+          "[rest 20]",
+          "Or keep counting, whichever feels steadier.",
+          "[rest 45]"
+        ]
+      ],
+      "reminders": [
+        "If you've drifted, back to one.",
+        "Counting each out-breath.",
+        "If you've lost count, begin again at one.",
+        "In… and out… and count.",
+        "Just the next number.",
+        "Gently, start again at one."
+      ]
+    },
+    "3": {
+      "teaching": [
+        "[focus Day 3 · Slow breathing]",
+        "Today is Day 3, and the skill is slow breathing.",
+        "When the out-breath is longer than the in-breath, the body gets a signal that it's safe to slow down. The heart eases, and the mind often follows.",
+        "[pause 4]",
+        "Settle into your posture, and let your eyes close or your gaze soften.",
+        "[pause 5]",
+        "We'll breathe in for a count of four, and out for a count of six. Through the nose, if that's comfortable.",
+        "[pause 3]",
+        "The orb shows the rhythm. It grows as you breathe in and shrinks as you breathe out, with the count inside it. You can glance at it, or just count in your mind.",
+        "[pause 3]",
+        "Keep it gentle. This isn't deep breathing. If six feels too long, breathe out for as long as is comfortable.",
+        "[pause 2]",
+        "If you feel light-headed at any point, let your breath return to its natural rhythm.",
+        "[pause 4]",
+        "Let's try three breaths together.",
+        "[pause 1]",
+        "[breathe 4 6 x3 say]",
+        "[pause 2]",
+        "Good. Now the orb will keep the rhythm going, and you can follow it in your own time.",
+        "[pause 2]"
+      ],
+      "blocks": {
+        "follow": [
+          "[focus In 4 · out 6]",
+          "[orb paced 4 6]",
+          "In for four… out for six.",
+          "[rest 30]",
+          "Let the out-breath be soft and unhurried, like a long, quiet sigh.",
+          "[rest 30]"
+        ],
+        "rhythm": [
+          "If you lose the rhythm, that's fine. Wait for the next in-breath, and join in again.",
+          "[rest 45]"
+        ],
+        "together": [
+          "Let's take two breaths together.",
+          "[breathe 4 6 x2 say]",
+          "And carry on with the orb.",
+          "[rest 40]"
+        ],
+        "body": [
+          "Notice what happens in the body as you breathe out. The shoulders lower. The belly softens.",
+          "[rest 50]"
+        ],
+        "wander": [
+          "If your mind wanders, notice that, and come back to the count. In for four… out for six.",
+          "[rest 55]"
+        ],
+        "effort": [
+          "If the rhythm feels like effort, let it be a little shorter. The longer out-breath matters more than the exact numbers.",
+          "[rest 50]"
+        ],
+        "together2": [
+          "Two more breaths together.",
+          "[breathe 4 6 x2 say]",
+          "[rest 50]"
+        ],
+        "natural": [
+          "[focus Natural breath]",
+          "[orb natural]",
+          "Now let the counting go. Let your breath find its own rhythm again.",
+          "[rest 20]",
+          "Notice how the breath feels now, after slowing down.",
+          "[rest 45]"
+        ]
+      },
+      "plan": {
+        "10": [
+          "follow",
+          "rhythm",
+          "together",
+          "natural"
+        ],
+        "15": [
+          "follow",
+          "rhythm",
+          "together",
+          "body",
+          "wander",
+          "natural"
+        ],
+        "20": [
+          "follow",
+          "rhythm",
+          "together",
+          "body",
+          "wander",
+          "effort",
+          "together2",
+          "natural"
+        ]
+      },
+      "reminders": [
+        "In for four… out for six.",
+        "A long, soft out-breath.",
+        "Follow the orb, if it helps.",
+        "If you've drifted, join the rhythm on the next in-breath.",
+        "Gentle, never forced.",
+        "Breathing in… and slowly out."
+      ]
+    },
+    "4": {
+      "teaching": [
+        "[focus Day 4 · Body scan]",
+        "Today is Day 4, and the skill is the body scan.",
+        "We'll move our attention slowly through the body, from the top of the head down to the toes.",
+        "[pause 3]",
+        "At each place, simply notice what's there. Warmth or coolness, tightness or ease, tingling, or nothing at all. Nothing at all is fine too.",
+        "[pause 4]",
+        "If you find a tense spot, imagine breathing into it. Let the breath reach that place, and as you breathe out, let it soften a little.",
+        "[pause 2]",
+        "If it doesn't soften, that's okay. Noticing is enough.",
+        "[pause 4]",
+        "Settle into your posture, upright and relaxed, and let your eyes close or your gaze soften.",
+        "[pause 5]",
+        "[orb natural]"
+      ],
+      "blocks": {
+        "head": [
+          "[focus Head]",
+          "Bring your attention to the top of your head.",
+          "Notice any sensation there. Perhaps warmth, tingling, or just the feeling of air.",
+          "[rest 25]",
+          "Let that awareness spread to the back of the head, and the sides, around the ears.",
+          "[rest 25]"
+        ],
+        "face": [
+          "[focus Face and jaw]",
+          "Now your face. The forehead… let it be smooth.",
+          "[rest 10]",
+          "The eyes, resting heavy. The cheeks.",
+          "[rest 10]",
+          "And the jaw. Many of us hold tension here. Let the teeth part slightly, and the tongue rest.",
+          "[rest 30]"
+        ],
+        "neck": [
+          "[focus Neck and shoulders]",
+          "Move down to your neck and throat.",
+          "[rest 15]",
+          "And your shoulders. Breathe into them, and as you breathe out, let them drop, even a little.",
+          "[rest 35]"
+        ],
+        "arms": [
+          "[focus Arms and hands]",
+          "Let your attention flow down your arms. The upper arms… the elbows… the forearms.",
+          "[rest 15]",
+          "And into your hands. The palms, the fingers, the fingertips. Perhaps you can feel your pulse there.",
+          "[rest 35]"
+        ],
+        "chest": [
+          "[focus Chest and back]",
+          "Now your chest. Feel it rise and fall with each breath.",
+          "[rest 20]",
+          "And your back. The upper back, between the shoulder blades, and down the spine. Breathe into any tightness you find.",
+          "[rest 35]"
+        ],
+        "belly": [
+          "[focus Belly and lower back]",
+          "Bring your attention to your belly. Let it be soft. There's no need to hold it in.",
+          "[rest 20]",
+          "And the lower back. If there's any ache or tightness, breathe into it, and let the out-breath soften it.",
+          "[rest 35]"
+        ],
+        "legs": [
+          "[focus Hips and legs]",
+          "Move down to your hips, and the weight of your body on the seat.",
+          "[rest 15]",
+          "Then the thighs… the knees… the calves. Notice whatever is there.",
+          "[rest 35]"
+        ],
+        "feet": [
+          "[focus Feet]",
+          "And now your feet. The ankles, the soles, the toes.",
+          "[rest 15]",
+          "Feel the contact with the floor. Let your feet be heavy and grounded.",
+          "[rest 35]"
+        ],
+        "headFace": [
+          "[focus Head and face]",
+          "Bring your attention to the top of your head, and notice any sensation there.",
+          "[rest 15]",
+          "Then down to your face. Let the forehead be smooth, the eyes heavy, and the jaw loose, with the teeth slightly apart.",
+          "[rest 25]"
+        ],
+        "upper": [
+          "[focus Shoulders and arms]",
+          "Move down to your neck and shoulders. Breathe into them, and as you breathe out, let them drop.",
+          "[rest 20]",
+          "Let your attention flow down your arms, into your hands and fingertips.",
+          "[rest 25]"
+        ],
+        "torso": [
+          "[focus Chest and belly]",
+          "Now your chest and back. Feel them move with each breath.",
+          "[rest 20]",
+          "And your belly. Let it be soft. Breathe into any tightness in the belly or the lower back.",
+          "[rest 25]"
+        ],
+        "lower": [
+          "[focus Legs and feet]",
+          "Move down to your hips, your thighs, your knees and calves.",
+          "[rest 20]",
+          "And finally your feet, all the way to the toes. Feel them resting on the floor.",
+          "[rest 25]"
+        ],
+        "whole": [
+          "[focus Whole body]",
+          "Now widen your attention to hold the whole body at once, from head to toes.",
+          "[rest 20]",
+          "The whole body, sitting and breathing. If any place still feels tight, let the breath go there.",
+          "[rest 45]"
+        ]
+      },
+      "plan": {
+        "10": [
+          "headFace",
+          "upper",
+          "torso",
+          "lower",
+          "whole"
+        ],
+        "15": [
+          "headFace",
+          "neck",
+          "arms",
+          "chest",
+          "belly",
+          "legs",
+          "feet",
+          "whole"
+        ],
+        "20": [
+          "head",
+          "face",
+          "neck",
+          "arms",
+          "chest",
+          "belly",
+          "legs",
+          "feet",
+          "whole"
+        ]
+      },
+      "reminders": [
+        "If your mind has wandered, come back to where you were in the body.",
+        "Just noticing. Nothing to change.",
+        "If there's tension, let the out-breath soften it.",
+        "Gently, back to the body.",
+        "Whatever you feel, or don't feel, is fine.",
+        "Breathing into this part of the body."
+      ]
+    },
+    "5": {
+      "noiseStyle": "label",
+      "teaching": [
+        "[focus Day 5 · Sounds as practice]",
+        "Today is Day 5, and the skill is using sounds as part of the practice.",
+        "Until now, sounds have been something to let pass in the background. Today, they become the practice itself.",
+        "[pause 4]",
+        "Settle into your posture, and let your eyes close or your gaze soften.",
+        "[pause 5]",
+        "Here's how it works. Rest your attention on the breath. When a sound catches your attention, notice it, and silently label it: hearing.",
+        "[pause 3]",
+        "Not dog, or car, or that annoying noise. Just: hearing. Then let it go, and come back to the breath.",
+        "[pause 4]",
+        "The label is like a gentle tap on the shoulder. It stops you following the sound into a story about it.",
+        "[pause 4]",
+        "When I hear a sound in the room, I'll name it, and we'll label it together.",
+        "[pause 3]",
+        "This is the skill at the heart of the next level, Flow, where the guidance becomes lighter and you do more of the noticing yourself.",
+        "[pause 4]",
+        "[orb natural]"
+      ],
+      "practice": [
+        [
+          "[focus Breath and sounds]",
+          "Begin with the breath. Feel it moving in, and out.",
+          "[rest 25]",
+          "Now let your hearing open too. When a sound comes, label it: hearing. And return to the breath.",
+          "[rest 35]"
+        ],
+        [
+          "Some sounds are loud, some are faint. Some come and go, some stay. Each one is just: hearing.",
+          "[rest 50]"
+        ],
+        [
+          "If a sound pulls you into thinking about it, where it came from or how long it will last, notice that too. Label it: thinking. And back to the breath.",
+          "[rest 50]"
+        ],
+        [
+          "[focus The quiet between]",
+          "Notice the quiet between sounds as well. Sounds rise out of it, and fall back into it.",
+          "[rest 50]"
+        ],
+        [
+          "[focus Breath and sounds]",
+          "You may notice the mind likes some sounds and dislikes others. That's natural. Let them all be just: hearing.",
+          "[rest 55]"
+        ],
+        [
+          "If no sounds are coming right now, rest with the breath. The breath is always here to come back to.",
+          "[rest 55]"
+        ],
+        [
+          "Even your own body makes sounds. The breath, a swallow. These are hearing too.",
+          "[rest 55]"
+        ],
+        [
+          "[focus Resting in awareness]",
+          "For these last minutes, let the breath and the sounds be held together in one wide awareness. Nothing to push away.",
+          "[rest 65]"
+        ]
+      ],
+      "reminders": [
+        "Hearing… and back to the breath.",
+        "If a sound comes, just: hearing.",
+        "Label it, and let it go.",
+        "Gently, back to the breath.",
+        "Just hearing. Nothing to do about it.",
+        "Breath… sounds… and back to the breath."
+      ]
+    }
+  }
+}
