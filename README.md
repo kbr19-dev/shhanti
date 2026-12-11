@@ -152,7 +152,7 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 **From the zip**
 
-1. Download [`shhanti.zip`](shhanti.zip) from this repository (on the file's page, click the download button) and unzip it. You get a folder called `shhanti`.
+1. Download [`shhanti.zip`](https://github.com/kbr19-dev/shhanti/releases/) from this repository (on the file's page, click the download button) and unzip it. You get a folder called `shhanti`.
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the `shhanti` folder (the one containing `manifest.json`).
 4. Pin **Shhanti** from the puzzle-piece menu, click its icon, then **Go to the meditation room**.
