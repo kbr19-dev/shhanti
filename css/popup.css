@@ -2,7 +2,7 @@ body {
   width: 340px;
   padding: 18px 18px 14px;
   background:
-    radial-gradient(320px 220px at 50% 0%, rgba(64, 80, 170, 0.35), transparent 70%),
+    radial-gradient(320px 220px at 50% 0%, rgba(var(--glow-page-rgb), 0.35), transparent 70%),
     linear-gradient(180deg, var(--bg-1), var(--bg-0));
   font-size: 14px;
 }
@@ -40,22 +40,24 @@ body {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--overlay-rgb), 0.08);
   margin-bottom: 6px;
 }
 .course li.current { color: var(--ink-soft); }
 .course li.current::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-.course li.done::before { background: rgba(143, 216, 203, 0.55); }
+.course li.done::before { background: rgba(var(--accent-rgb), 0.55); }
 .course.flow { grid-template-columns: repeat(7, 1fr); }
 .p-stat .warn { color: var(--warn); font-weight: 600; }
 .p-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.p-badges a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600; color: var(--accent); border: 1px solid rgba(143, 216, 203, 0.35); border-radius: 999px; padding: 2px 9px; text-decoration: none; }
-.p-badges a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9fff6, var(--accent) 60%, #6f86e8); }
-.p-badges a:hover { background: rgba(143, 216, 203, 0.08); }
+.p-badges a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600; color: var(--accent); border: 1px solid rgba(var(--accent-rgb), 0.35); border-radius: 999px; padding: 2px 9px; text-decoration: none; }
+.p-badges a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--gem-light), var(--accent) 60%, var(--gem-deep)); }
+.p-badges a:hover { background: rgba(var(--accent-rgb), 0.08); }
 
 .p-stat { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
 .p-stat .ok { color: var(--accent); font-weight: 600; }
 
+.p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.p-actions .btn { width: 100%; }
 .p-links { margin: 12px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; }
 .p-links a { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
 .p-links a:hover { text-decoration: underline; }

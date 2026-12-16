@@ -1,7 +1,7 @@
 body {
   min-height: 100vh;
   background:
-    radial-gradient(900px 520px at 50% -10%, rgba(64, 80, 170, 0.35), transparent 70%),
+    radial-gradient(900px 520px at 50% -10%, rgba(var(--glow-page-rgb), 0.35), transparent 70%),
     linear-gradient(180deg, var(--bg-1), var(--bg-0));
 }
 .cert-page { max-width: 980px; margin: 0 auto; padding: 32px 16px 48px; }
@@ -12,7 +12,7 @@ body {
 .segmented { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); margin-bottom: 18px; }
 .segmented button { appearance: none; border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 550; padding: 0.5em 1.2em; border-radius: 999px; cursor: pointer; }
 .segmented button[aria-checked="true"] { background: var(--ink); color: var(--bg-0); }
-.cert-frame { margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); border: 1px solid var(--line); }
+.cert-frame { margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(var(--shadow-rgb), 0.45); border: 1px solid var(--line); }
 .cert-frame canvas { display: block; width: 100%; height: auto; }
 .cert-controls { margin-top: 22px; }
 .cert-controls label { display: block; font-weight: 600; margin-bottom: 8px; }
