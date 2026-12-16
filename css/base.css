@@ -1,58 +1,119 @@
+/* Fonts are bundled (fonts/, SIL Open Font License): nothing is loaded from the web. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-wght.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --bg-0: #080b17;
-  --bg-1: #111733;
-  --bg-2: #1b2250;
-  --ink: #eaedf7;
-  --ink-soft: #c3c9dc;
-  --muted: #8e97b3;
-  --faint: #59617f;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --card: rgba(255, 255, 255, 0.035);
-  --card-hover: rgba(255, 255, 255, 0.06);
-  --accent: #8fd8cb;
-  --accent-2: #9aa8ff;
-  --accent-ink: #0b1a1c;
-  --warn: #f2c48d;
+  /* Dawn Courtyard: warm paper, ink, sage and clay. The session screen switches to dusk (below). */
+  --bg-0: #F7F4EE;          /* paper: the page */
+  --bg-1: #FFFDF9;          /* surface: cards, fields, the top of the page glow */
+  --bg-2: #EFEAE1;          /* sunken */
+  --ink: #2E3230;
+  --ink-soft: #4F5551;
+  --muted: #656A66;
+  --faint: #6B6F6B;
+  --line: #E2DCD0;          /* hairlines */
+  --line-strong: #948D80;   /* the outline of things you type into or press (3:1) */
+  --card: #FFFDF9;
+  --card-hover: #F3EFE7;
+  --accent: #4F6D5C;        /* deep sage */
+  --accent-2: #46637A;      /* deep mist */
+  --accent-ink: #FFFFFF;    /* text on the primary button */
+  --warn: #7A4D0E;
 
   /* Colour channels, for the same colour at different strengths: rgba(var(--accent-rgb), 0.35). */
-  --accent-rgb: 143, 216, 203;
-  --accent-2-rgb: 154, 168, 255;
-  --warn-rgb: 242, 196, 141;
-  --ink-rgb: 234, 237, 247;
-  --overlay-rgb: 255, 255, 255;
+  --accent-rgb: 79, 109, 92;
+  --accent-2-rgb: 70, 99, 122;
+  --warn-rgb: 168, 121, 42;
+  --ink-rgb: 46, 50, 48;
+  --overlay-rgb: 46, 50, 48;      /* tracks and tints: ink at low strength */
   --neutral-rgb: 127, 127, 127;
-  --shadow-rgb: 0, 0, 0;
+  --shadow-rgb: 60, 48, 30;       /* warm shadows */
 
   /* Surfaces that float over the page: notices, menus, panels, dialogs. */
-  --surface-floating-rgb: 14, 18, 40;
-  --surface-menu-rgb: 12, 15, 32;
-  --surface-panel-rgb: 10, 14, 32;
-  --surface-raised-rgb: 30, 38, 70;
-  --surface-nav-rgb: 9, 12, 27;
-  --surface-dialog: #121836;
-  --backdrop: rgba(4, 6, 14, 0.6);
-  --bg-session: #03040a;
-  --glow-page-rgb: 64, 80, 170;
-  --glow-page-2: rgba(60, 140, 130, 0.12);
+  --surface-floating-rgb: 255, 253, 249;
+  --surface-menu-rgb: 255, 253, 249;
+  --surface-panel-rgb: 255, 253, 249;
+  --surface-raised-rgb: 239, 234, 225;
+  --surface-nav-rgb: 247, 244, 238;
+  --surface-dialog: #FFFDF9;
+  --backdrop: rgba(46, 50, 48, 0.32);
+  --bg-session: #211D1B;
+  --glow-page-rgb: 226, 184, 150;
+  --glow-page-2: rgba(169, 191, 168, 0.25);
 
-  /* The orb, the seals and the primary button. */
-  --orb-light: #e6fffa;
-  --orb-mint: #a9e8dc;
-  --orb-blue: #7ea3e6;
-  --orb-deep: #5560b8;
-  --orb-shade: rgba(30, 30, 90, 0.35);
-  --orb-ink: rgba(16, 24, 60, 0.78);
-  --orb-halo-2: rgba(120, 140, 240, 0.12);
-  --gem-light: #d9fff6;
-  --gem-deep: #6f86e8;
-  --dot-core: #dffaf4;
-  --primary-from: #a6e9dc;
-  --primary-to: #8fb0ff;
+  /* The orb (the pond), the seals and the primary button. */
+  --orb-light: #FFF8EE;
+  --orb-mint: #F1D9C2;
+  --orb-blue: #C9D6C3;
+  --orb-deep: #8FAA98;
+  --orb-shade: rgba(60, 48, 30, 0.12);
+  --orb-gloss: rgba(255, 255, 255, 0.25);
+  --orb-ink: rgba(33, 29, 27, 0.78);
+  --orb-halo-2: rgba(226, 184, 150, 0.22);
+  --gem-light: #FFF8EE;
+  --gem-deep: #C98B62;
+  --dot-core: #FFF8EE;
+  --primary-from: #4F6D5C;
+  --primary-to: #4F6D5C;
 
   --radius: 14px;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Dusk: the session screen, with everything that floats over it (menus, notices, the end dialog). */
+body.in-session {
+  --bg-0: #211D1B;
+  --bg-1: #2C2724;
+  --bg-2: #1A1715;
+  --ink: #EDE6DC;
+  --ink-soft: #D9D0C4;
+  --muted: #ADA294;
+  --faint: #9A8F82;
+  --line: rgba(237, 230, 220, 0.1);
+  --line-strong: rgba(237, 230, 220, 0.22);
+  --card: rgba(237, 230, 220, 0.04);
+  --card-hover: rgba(237, 230, 220, 0.07);
+  --accent: #8FB39A;
+  --accent-2: #A9BFA8;
+  --accent-ink: #1A1715;
+  --warn: #E8C9AC;
+  --accent-rgb: 143, 179, 154;
+  --accent-2-rgb: 169, 191, 168;
+  --warn-rgb: 226, 184, 150;
+  --ink-rgb: 237, 230, 220;
+  --overlay-rgb: 237, 230, 220;
+  --shadow-rgb: 0, 0, 0;
+  --surface-floating-rgb: 52, 46, 42;
+  --surface-menu-rgb: 52, 46, 42;
+  --surface-panel-rgb: 44, 39, 36;
+  --surface-raised-rgb: 52, 46, 42;
+  --surface-nav-rgb: 33, 29, 27;
+  --surface-dialog: #342E2A;
+  --backdrop: rgba(16, 13, 12, 0.6);
+  --glow-page-2: rgba(143, 179, 154, 0.08);
+  --primary-from: #8FB39A;
+  --primary-to: #8FB39A;
   color-scheme: dark;
 }
 

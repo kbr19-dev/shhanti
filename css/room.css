@@ -221,7 +221,7 @@ output { color: var(--ink-soft); font-variant-numeric: tabular-nums; min-width: 
   inset: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 36% 30%, var(--orb-light) 0%, var(--orb-mint) 18%, var(--orb-blue) 58%, var(--orb-deep) 100%);
-  box-shadow: inset -12px -18px 50px var(--orb-shade), inset 10px 12px 40px rgba(var(--overlay-rgb), 0.25);
+  box-shadow: inset -12px -18px 50px var(--orb-shade), inset 10px 12px 40px var(--orb-gloss);
 }
 .halo {
   position: absolute;
