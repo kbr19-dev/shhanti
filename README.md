@@ -14,6 +14,7 @@ Chrome 116+ · Manifest V3 · Version 1.5.1 · Sound recognition runs on your co
 
 </div>
 
+
 ![A session in progress on the dusk screen. A dog barks, and the guide says: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
 
 ## Videos
