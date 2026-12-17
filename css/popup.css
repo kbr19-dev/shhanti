@@ -1,67 +1,100 @@
+/* The toolbar popup: a launcher with one card for today's practice. */
 body {
   width: 340px;
-  padding: 18px 18px 14px;
-  background:
-    radial-gradient(320px 220px at 50% 0%, rgba(64, 80, 170, 0.35), transparent 70%),
-    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  padding: 20px;
+  background: var(--bg-0);
   font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
 .p-head { display: flex; gap: 12px; align-items: center; }
-.p-head img { border-radius: 10px; }
-.p-head h1 { font-size: 1.45rem; line-height: 1.1; }
-.p-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
+.p-head h1 { font-size: 1.25rem; line-height: 1.1; }
+.p-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.78rem; }
 
+/* The app mark: the pond inside one ring. */
+.p-icon { position: relative; flex: none; width: 34px; height: 34px; }
+.p-icon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--sage); }
+.p-icon::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--pond); }
+
+/* Today's card */
 .p-card {
-  margin: 16px 0 14px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 14px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 18px;
+  box-shadow: var(--shadow-raised);
 }
-.p-level { display: flex; align-items: center; gap: 10px; }
-.p-day { color: var(--ink); font-weight: 600; }
+.p-card > :not(.p-rings) { position: relative; }
+.p-rings { position: absolute; top: -46px; right: -46px; width: 150px; height: 150px; pointer-events: none; }
+.p-rings circle { fill: none; stroke-width: 1.5; }
+.p-rings circle:nth-child(1) { stroke: #E4ECE2; }
+.p-rings circle:nth-child(2) { stroke: #EDF1EA; }
+.p-rings circle:nth-child(3) { stroke: #F2F3EE; }
 
-.course {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  margin: 14px 0 10px;
-  padding: 0;
-}
-.course li {
-  text-align: center;
-  font-size: 0.7rem;
-  color: var(--faint);
-  line-height: 1.25;
-}
-.course li::before {
-  content: "";
-  display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  margin-bottom: 6px;
-}
-.course li.current { color: var(--ink-soft); }
-.course li.current::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-.course li.done::before { background: rgba(143, 216, 203, 0.55); }
-.course.flow { grid-template-columns: repeat(7, 1fr); }
-.p-stat .warn { color: var(--warn); font-weight: 600; }
-.p-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.p-badges a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600; color: var(--accent); border: 1px solid rgba(143, 216, 203, 0.35); border-radius: 999px; padding: 2px 9px; text-decoration: none; }
-.p-badges a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9fff6, var(--accent) 60%, #6f86e8); }
-.p-badges a:hover { background: rgba(143, 216, 203, 0.08); }
+.p-level { display: flex; align-items: center; gap: 8px; }
+.p-level .pill { border: 0; color: var(--sage-deep); background: var(--sage-wash); font-size: 11px; letter-spacing: 0.12em; font-weight: 600; padding: 4px 10px; }
+.p-meta { font-size: 12px; color: var(--muted); }
+.p-day { font-family: var(--serif); font-size: 25px; line-height: 1.15; }
+.p-skill, .p-stat { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.p-skill:empty { display: none; }
 
-.p-stat { margin: 0; color: var(--ink-soft); font-size: 0.86rem; }
-.p-stat .ok { color: var(--accent); font-weight: 600; }
+.course.flow { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 
-.p-links { margin: 12px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; }
-.p-links a { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
-.p-links a:hover { text-decoration: underline; }
-.p-links a.disabled { color: var(--faint); pointer-events: none; }
+.p-stat .ok { color: var(--sage-deep); font-weight: 700; }
+.p-stat .warn { color: var(--clay-deep); font-weight: 700; }
+
+.p-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.p-go { width: 100%; margin-top: 4px; padding: 13px; font-size: 15px; font-weight: 600; box-shadow: none; }
+
+/* Done for today: the card turns sage, the status comes first, and the button goes quiet. */
+.p-card.today-done { background: var(--sage-wash); box-shadow: none; }
+.p-card.today-done .p-rings circle:nth-child(1) { stroke: #D3DFD0; }
+.p-card.today-done .p-rings circle:nth-child(2) { stroke: #DAE4D7; }
+.p-card.today-done .p-rings circle:nth-child(3) { stroke: #DFE8DC; }
+.p-card.today-done .pill { background: var(--surface); }
+.p-card.today-done .p-meta { color: var(--ink-soft); }
+.p-card.today-done .p-skill { display: none; }
+.p-card.today-done .p-stat { order: 1; color: var(--ink); }
+.p-card.today-done .course { order: 2; }
+.p-card.today-done .course li.done.today { color: var(--ink); font-weight: 600; }
+.p-card.today-done .p-badges { order: 3; }
+.p-card.today-done .p-go { order: 4; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px #D3DFD0; }
+
+/* Flow is clay. */
+.p-card.flow .pill { color: var(--clay-deep); background: var(--clay-wash); }
+.p-card.flow .p-rings circle:nth-child(1) { stroke: #F6E8DC; }
+.p-card.flow .p-rings circle:nth-child(2) { stroke: #F8EEE5; }
+.p-card.flow .p-rings circle:nth-child(3) { stroke: #FAF2EB; }
+
+/* A quiet row under the card. */
+.p-links { display: flex; gap: 8px; }
+.p-links > * {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.p-links > *:hover { background: var(--sunken); }
+.p-links > [hidden] { display: none; }
 .p-links #testLink { color: var(--warn); }
 
-.p-foot { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.76rem; }
-.p-foot strong { color: var(--muted); }
-.build { display: block; margin-top: 4px; }
+.p-foot { margin: 0; padding-top: 12px; border-top: 1px solid var(--sunken); color: var(--muted); font-size: 12px; line-height: 1.5; }
+.build { display: block; }

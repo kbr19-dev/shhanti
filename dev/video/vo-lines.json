@@ -1,0 +1,49 @@
+{
+  "note": "The narration for the long video (long.py), one line per id, in story order. make-vo.py turns each into dev/video/vo/<id>.mp3 with the Monika voice.",
+  "lines": [
+    {
+      "id": "01-open",
+      "text": "Can't find silence? Most meditation apps ask for a quiet room. Shhanti works with the room you have."
+    },
+    {
+      "id": "02-then",
+      "text": "It started like this: a meditation guide that listens to the room, and speaks to the sounds it hears."
+    },
+    {
+      "id": "03-now",
+      "text": "Now it has a calmer, warmer look, and the same quiet idea."
+    },
+    {
+      "id": "04-checkin",
+      "text": "Choose today's practice on the check-in screen. A few settings are chosen once: the voice, listening to the room, and gentle workday bells."
+    },
+    {
+      "id": "05-soundcheck",
+      "text": "Every session begins with a short sound check. For fifteen seconds, it listens, and names what it hears."
+    },
+    {
+      "id": "06-practice",
+      "text": "Then the practice begins. When a dog barks, or someone snores in the next room, the guide notices, and helps you let it be."
+    },
+    {
+      "id": "07-chatter",
+      "text": "It never chatters. Most sounds simply pass, and the Sounds heard panel shows what it noticed, and what it did."
+    },
+    {
+      "id": "08-end",
+      "text": "At the end, a moment to notice how you feel. Your sessions and your streak stay on your laptop."
+    },
+    {
+      "id": "09-validate",
+      "text": "For the project's research, a separate page tests AI models on a fixed set of public sound clips: YAMNet on the laptop, against two Gemini models, through your own key."
+    },
+    {
+      "id": "10-checks",
+      "text": "Replies stream in as they arrive. Every one is checked against a JSON schema, and the results go into a simple table."
+    },
+    {
+      "id": "11-close",
+      "text": "Meditation itself never sends anything. Shhanti. Meditate with the noise, not against it."
+    }
+  ]
+}

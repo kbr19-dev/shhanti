@@ -1,9 +1,9 @@
 // Toolbar popup: a launcher only. Sessions run in their own tab because popups close on blur.
 import { getHistory, getCertificates, getSettings } from './store.js';
 import { loadLibrary } from './library.js';
-import { courseStatus } from './course.js';
+import { courseStatus, nextDay } from './course.js';
 import { LEVELS, LEVEL_NAMES, streakInfo, mergeCertificates, flowUnlocked, streakCourseDays, showReset } from './progress.js';
-import { HELP_VIDEO_URL, TEST_SWITCH, TOUR_VERSION } from './config.js';
+import { HELP_VIDEO_URL, TEST_SWITCH, TOUR_VERSION, FLOW_SKILL } from './config.js';
 
 const $ = (id) => document.getElementById(id);
 const ROOM_URL = chrome.runtime.getURL('room.html');
@@ -17,10 +17,13 @@ async function findRoomTab() {
   }
 }
 
-async function openRoom(url = ROOM_URL) {
+// settings: open the check-in screen at Settings. In a room tab that's already open this changes
+// only the address's #settings, which the room notices without reloading (and ignores mid-session).
+async function openRoom({ settings = false } = {}) {
+  const url = settings ? `${ROOM_URL}#settings` : ROOM_URL;
   const existing = await findRoomTab();
   if (existing && existing.tabId >= 0) {
-    await chrome.tabs.update(existing.tabId, { active: true });
+    await chrome.tabs.update(existing.tabId, settings ? { active: true, url } : { active: true });
     if (existing.windowId >= 0) await chrome.windows.update(existing.windowId, { focused: true });
   } else {
     await chrome.tabs.create({ url });
@@ -30,6 +33,7 @@ async function openRoom(url = ROOM_URL) {
 
 function badgeLink(level, label) {
   const a = document.createElement('a');
+  a.className = 'cert-badge';
   a.href = '#';
   a.textContent = label;
   a.addEventListener('click', (e) => {
@@ -50,33 +54,44 @@ async function init() {
   const name = LEVEL_NAMES[level];
 
   $('pLevel').textContent = name;
+  const card = $('pCard');
+  card.classList.toggle('today-done', st.doneToday);
   const bar = $('course');
+  let tomorrow = '';
   if (level === 'foundation') {
-    // The course bar: today's day, and the days already done in the current streak.
+    // Today's lesson and its skill, and the course bar: the days done in the current streak,
+    // and today in clay (or, once it's done, in sage like the others).
     const { day, doneToday } = courseStatus(history);
     const info = lib.course.find((c) => c.day === day);
-    $('pDay').textContent = `Day ${day} · ${info.title}`;
+    $('pMeta').textContent = `Day ${day} of ${lib.course.length}`;
+    $('pDay').textContent = info.title;
+    $('pSkill').textContent = info.skill;
+    if (doneToday) tomorrow = ` Day ${nextDay(day)} opens tomorrow.`;
     const done = streakCourseDays(day, st.count, doneToday);
     bar.setAttribute('aria-label', 'Foundation course');
     bar.replaceChildren(...lib.course.map((c) => {
       const li = document.createElement('li');
       li.textContent = c.title;
       li.title = `Day ${c.day}: ${c.skill}`;
-      if (c.day === day) li.classList.add('current');
       if (done.has(c.day)) li.classList.add('done');
+      if (c.day === day) li.classList.add(doneToday ? 'today' : 'current');
+      if (c.day === day) li.setAttribute('aria-current', 'step');
       return li;
     }));
   } else {
     // Flow: seven steps toward Flow Certified.
-    $('pDay').textContent = certified ? 'Flow Certified' : 'Short cues, more space';
+    card.classList.add('flow');
+    const filled = Math.min(st.count, st.goal);
+    $('pMeta').textContent = 'Short cues, more space';
+    $('pDay').textContent = certified ? 'Flow Certified' : `Day ${Math.min(st.doneToday ? filled : filled + 1, st.goal)} of ${st.goal}`;
+    $('pSkill').textContent = certified ? '' : FLOW_SKILL;
     bar.classList.add('flow');
     bar.setAttribute('aria-label', 'Flow streak');
-    const filled = Math.min(st.count, st.goal);
     bar.replaceChildren(...Array.from({ length: st.goal }, (_, i) => {
       const li = document.createElement('li');
       li.textContent = String(i + 1);
       if (i < filled) li.classList.add('done');
-      else if (i === filled && !st.doneToday) li.classList.add('current');
+      else if (i === filled && !st.doneToday) { li.classList.add('current'); li.setAttribute('aria-current', 'step'); }
       return li;
     }));
   }
@@ -87,8 +102,8 @@ async function init() {
     stat.innerHTML = '<span class="warn">Your streak restarts.</span> ';
     stat.append('Beginning again is part of the practice.');
   } else if (st.doneToday) {
-    stat.innerHTML = '<span class="ok">Today\'s practice is done.</span> ';
-    stat.append(`${of}.`);
+    stat.innerHTML = '<span class="ok">✓ Today\'s practice is done.</span> ';
+    stat.append(`${of}.${tomorrow}`);
   } else if (st.count) {
     stat.textContent = `${of}. Today's session keeps it going.`;
   } else if (certified) {
@@ -103,20 +118,21 @@ async function init() {
   for (const l of LEVELS) if (certs[l]) badges.append(badgeLink(l, `${LEVEL_NAMES[l]} Certified`));
   badges.hidden = !badges.children.length;
 
-  if (roomTab) $('startBtn').textContent = 'Go to the meditation room';
+  // Once today is done the button goes quiet: another sit is welcome, but it doesn't add a day.
+  if (roomTab) $('startBtn').textContent = 'Go to meditation';
+  else if (st.doneToday) $('startBtn').textContent = 'Sit again';
   $('startBtn').addEventListener('click', () => openRoom());
+  $('settingsBtn').addEventListener('click', () => openRoom({ settings: true }));
 
+  // "How to use" appears only once there's a video to show.
   const help = $('helpLink');
   if (HELP_VIDEO_URL) {
+    help.hidden = false;
     help.addEventListener('click', (e) => {
       e.preventDefault();
       chrome.tabs.create({ url: HELP_VIDEO_URL });
       window.close();
     });
-  } else {
-    help.textContent = 'How to use this app: video coming soon';
-    help.classList.add('disabled');
-    help.setAttribute('aria-disabled', 'true');
   }
 
   // Development builds only (see TEST_SWITCH in config.js): the room with the test tools.

@@ -11,12 +11,13 @@ const STALE_MS = 15000; // a noise line that couldn't be said within this is dro
 const CUT_FADE_MS = 250; // a sentence cut by a sound fades out over this long
 
 export class Player {
-  constructor({ voice, orb, bell, ui, speed = 1 }) {
+  constructor({ voice, orb, bell, ui, speed = 1, pauseScale = 1 }) {
     this.voice = voice;
     this.orb = orb;
     this.bell = bell;
     this.ui = ui;
     this.speed = speed; // developer fast-forward: shortens silences, not real speech
+    this.pauseScale = pauseScale; // the listener's pause setting: sentence gaps and fixed pauses
     this.ratio = 1; // measured speech time / estimate
     this.reminderIdx = 0;
     this.t0 = 0;
@@ -33,6 +34,7 @@ export class Player {
 
   now() { return performance.now(); }
   ms(sec) { return (sec * 1000) / this.speed; }
+  gapMs() { return this.ms(SENTENCE_GAP_SEC * this.pauseScale); } // the breath between sentences
   get running() { return this.phase !== 'idle' && this.phase !== 'done' && !this.signal?.aborted; }
 
   // The built-in voice knows each clip's exact length; other voices use the estimate.
@@ -48,7 +50,7 @@ export class Player {
   estMs(item) {
     switch (item.type) {
       case 'say': return this.speechMs(item.text);
-      case 'pause':
+      case 'pause': return this.ms(item.sec * this.pauseScale);
       case 'rest':
       case 'soundcheck': return this.ms(item.sec);
       case 'breathe': return this.ms((item.inSec + item.outSec) * item.count);
@@ -130,7 +132,7 @@ export class Player {
     let timer;
     await Promise.race([item.done, new Promise((r) => { timer = setTimeout(r, maxMs); })]);
     clearTimeout(timer);
-    await new Promise((r) => setTimeout(r, this.ms(SENTENCE_GAP_SEC)));
+    await new Promise((r) => setTimeout(r, this.gapMs()));
     return true;
   }
 
@@ -175,7 +177,7 @@ export class Player {
   // Sleep that wakes early when an interjection arrives, says it, then sleeps the remainder.
   // Waits until the voice has been quiet for a sentence gap.
   async breathAfterVoice() {
-    const left = this.ms(SENTENCE_GAP_SEC) - (this.now() - this.voice.lastEnd);
+    const left = this.gapMs() - (this.now() - this.voice.lastEnd);
     if (left > 1) await this.nap(left, 'urgent');
   }
 
@@ -267,7 +269,7 @@ export class Player {
     for (let i = 0; i < sentences.length; i++) {
       // A breath before each sentence after the first; an alarm line can still cut in. The first
       // sentence also waits if the voice has only just stopped (e.g. a noise line said in a pause).
-      if (i > 0) await this.nap(this.ms(SENTENCE_GAP_SEC), 'urgent');
+      if (i > 0) await this.nap(this.gapMs(), 'urgent');
       else if (!interjection) await this.breathAfterVoice();
       if (!interjection && this.queue.length && (await this.drain('all'))) {
         measurable = false;
@@ -321,7 +323,7 @@ export class Player {
         return this.say(it.text);
       case 'pause':
         if (it.sec >= 6) this.ui.resting(true);
-        return this.wait(this.ms(it.sec));
+        return this.wait(this.ms(it.sec * this.pauseScale));
       case 'rest':
         return this.rest(this.ms(it.sec));
       case 'orb':
@@ -329,7 +331,7 @@ export class Player {
       case 'focus':
         return this.ui.focus(it.text);
       case 'bell':
-        return this.bell.ring();
+        return this.bell.ring(it.volume); // the timer's interval bells are softer
       case 'breathe':
         return this.breathe(it);
       case 'soundcheck':

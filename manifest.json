@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Shhanti – Noise-Aware Meditation",
   "short_name": "Shhanti",
-  "version": "1.2.0",
+  "version": "1.5.1",
   "description": "A spoken meditation tutor that helps you meditate with the noise around you, not against it.",
   "minimum_chrome_version": "116",
   "action": {
@@ -22,9 +22,17 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "alarms",
+    "offscreen"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "optional_permissions": [
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "js/service-worker.js"
   }
 }

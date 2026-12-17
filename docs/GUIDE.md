@@ -1,6 +1,6 @@
 # Shhanti: Noise-Aware Meditation Guide
 
-Version 1.2.0 · **Shhanti's own voice (Monika), more sounds recognised, and the new name.** All seven milestones are complete, with the follow-up changes (goal and mood, a calmer session screen, a calmer voice).
+Version 1.5.1 · **Meditation runs entirely on this computer. AI models are tested on a separate page, Validate AI models, for testing and R&D.**
 
 Shhanti is a Chrome extension with a spoken meditation tutor that listens to the room. It recognises everyday sounds on your computer, such as a dog, traffic, rain or a knock at the door, and the tutor weaves them into the practice instead of asking for a silence you don't have.
 
@@ -13,9 +13,70 @@ Shhanti is a Chrome extension with a spoken meditation tutor that listens to the
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and select the `shhanti` folder: the one that contains `manifest.json`.
 5. Click the puzzle-piece icon in the toolbar and pin **Shhanti**.
-6. Click the Shhanti icon, then **Start meditation**.
+6. Click the Shhanti icon, then **Meditate** (or **Settings**).
 
-Chrome 116 or newer is required. The extension is about 21 MB (a 15 MB zip), because the sound model, its runtime, the background sounds and the voice are bundled: Manifest V3 doesn't allow downloading code, and a bundled voice works offline.
+Chrome 116 or newer is required. The extension is about 27 MB (a 20 MB zip), because the sound model, its runtime, the background sounds, the voice and the Validate AI models page's 68 sound clips are bundled: Manifest V3 doesn't allow downloading code, and a bundled voice works offline.
+
+## New in 1.5.1
+- **Meditation stays on this computer; AI models are tested on their own page.** Comparing sound models during sessions is gone: the Free or Live AI choice, *Comparing · N clips*, the live *Model answers* panel, *What did we hear?* and the scorecard. Sessions never send anything. Testing Gemini against the on-device model, which was for testing, R&D and the project's assignment, moved to **Validate AI models** (*Settings → Validate AI models → Open the page*), with your Gemini key. Clips kept by earlier versions are deleted from this browser the next time the room opens; past sessions stay in your history.
+- **Safety questions and support removed.** Shhanti no longer asks about health or offers support services, since it isn't qualified to: the optional safety questions (welcome tour, the check-in card, *Settings → Safety and support*), the support card and helpline numbers, *Stop and ground* and *Need support now?* in the session menu, the 2-minute grounding, and the card after an unsettled session are gone. Answers saved by earlier versions are deleted from this browser the next time the room opens. A one-line note remains: Shhanti is a wellbeing practice, not therapy or medical care.
+- **The toolbar popup has two buttons:** **Meditate** opens the meditation room (or brings back the one already open), and **Settings** opens the check-in screen at Settings. During a session, Settings only brings the tab forward; it never interrupts.
+- **A Settings page.** What stays the same for every session now has its own page: **Voice and captions** (Monika: speed, pauses, captions and full screen), **Listening to the room**, **Workday bells**, and **Tour and help**, with a **Validate AI models** card at the bottom (a link to that page; it isn't in the section list). Open it with the **Settings** button at the top right of the check-in screen, or **Settings** in the toolbar popup; **← Back** returns to the check-in, which now holds only the choices for the next session. The speed reads **Normal** at Monika's own pace, and *Slower* or *Faster* with a percentage either side.
+- **Listening to the room moved to Settings,** with the microphone test, *Mention everyday sounds* and the silent timer's *listen for doorbells, phones and alarms*. The check-in keeps one line about the microphone: *allowed*, *not allowed yet* (with **Allow microphone**), or *blocked* (with **How to fix it**, which opens Settings at the help). On the silent timer it says whether the timer will listen.
+- **The silent timer is simpler:** its tab no longer shows *Background sound* or *How settled do you feel right now?*, its closing screen no longer asks *How settled do you feel now?*, and a timer never plays a background sound.
+- **Workday bells moved to Settings,** next to *Listening to the room*, with **Try one now** and a new **Sit for one minute now** (the same 1-minute silent sit a bell opens; afterwards the check-in comes back to the tab you were on).
+- **Settings must be chosen before the first session.** Nothing is preset any more: every choice on the Settings page starts empty, and each has to be picked once. These are speed, pauses, captions, full screen, how often everyday sounds are mentioned, whether the silent timer listens, and workday bells on or off. The bell times appear only when the bells are on.
+  - **The page layout:** on the left, a progress bar ("3 of 7 chosen") and the four sections, each showing its current value or what it still needs ("2 to choose"); click one to jump to it. On the right, one card per section, with one row per setting: the name and a short explanation on the left, the choice on the right. On a narrow window the rows stack.
+  - **Save and continue** stays at the bottom of the window. If something is missing, each unanswered row gets a *Choose one* tag and the page scrolls to the first one; when nothing is missing it says **Done** and goes back to the check-in.
+  - The first welcome tour now ends in Settings (its last button says **Go to Settings**).
+  - Anyone who opens the check-in with choices still missing (from the popup's **Meditate**, ← Back, or after updating) sees *Finish your settings first*. **Begin** and *Sit for one minute now* won't start a session until the choices are made, and **Open Settings** goes straight there.
+  - People who used Shhanti before 1.5.1 choose once too; their old values aren't counted as choices.
+- **Monika is the only voice.** The voice picker, the computer's voices and *Use the defaults* are gone from *Settings → Voice and captions*. Speed is now three buttons: **Slower**, **Normal** (Monika's own pace) or **Faster**. If a sentence has no Monika clip yet, the computer's voice still says that one sentence, so nothing goes silent.
+
+## Validate AI models (testing and R&D)
+
+**Not part of the meditation.** This page tests how well AI models name a sound, for the project's research and its assignment. Sessions never use it and never send anything. Open it from *Settings → Validate AI models → Open the page* (it opens in a new tab, `validate.html`).
+
+It runs the **same 68 clips** every time, so runs can be compared across models, settings and versions. Each clip goes to YAMNet on this computer and to two Gemini models with your own key.
+
+- **Your Gemini key:** paste it and choose *Save and check* (free from [Google AI Studio](https://aistudio.google.com/apikey)). Shhanti asks Google which Gemini models the key can use to listen to a sound clip, and keeps the key only if there are at least two. It stays in this browser, shows only its last 4 characters, and is sent only to Google, in a request header. *Remove key* deletes it. Without a key, only YAMNet runs.
+- **The clips** (`benchmark/`): 34 of Shhanti's sounds, 2 clips each, cut from the public ESC-50 dataset: the loudest 3 seconds, mono, 16 kHz. Only recordings licensed CC0 or CC-BY are used; every clip's source and author are in `benchmark/CREDITS.md`. `python3 dev/benchmark/make-benchmark.py <download-folder>` rebuilds them. Sounds ESC-50 doesn't have (doorbell, phone, music, voices, chanting, TV, beep, a pressure cooker…) aren't in this set.
+- **The four assignment tasks** are shown as cards at the top, each with its state: (1) connect to Gemini, (2) streaming, (3) JSON that follows a schema, checked, with one retry that includes the errors, (4) a baseline table on two models.
+- **Choose the two models:** once the key is saved, every Gemini model it can use to listen to a sound clip is listed under *Choose the two models*. The newest Flash and Flash-Lite are marked *(suggested)* and picked at first; choose any other two, or *None* to leave one out. *Check again* on the key reloads the list if Google adds models.
+- **Run:** all 68 clips, one per sound (34) or a quick check (6), the space between clips (8 s by default, to stay under the free tier's per-minute limits), whether Gemini is asked to follow the JSON schema, and whether to play each clip aloud. The table fills in clip by clip (▶ plays a clip; ✓ right, ½ later guess or same group, ✗ wrong).
+- **Live replies:** one card each for YAMNet, model A and model B. The Gemini replies stream in as they arrive; each try shows whether it passed the check, and a reply that failed shows the exact errors sent back for the one retry. Click a row in the table to see that clip's replies again.
+- **The schema and the check:** the JSON schema, the rules every reply is checked against, the instructions sent with each clip, and a self-test of the check on sample replies.
+- **Gemini thinking:** *Low* (the default) or *the model's own default* (Gemini 3 and later think more by default, which is slower). Running both on the same clips shows what thinking adds.
+- **20 seconds per model per clip:** each Gemini model gets at most 20 s to answer a clip, everything included (the retry with the errors, and asking again after a busy or rate-limit reply). A model that hasn't answered by then counts as *no answer* for that clip, with where it stalled, and the run moves on to the next clip. Hover over a Gemini cell to see when Google replied, the first event, the first answer text, the finish reason and the thinking setting.
+- **Rate limits and busy:** if Google says a model hit its rate limit, or is busy (5xx), the page waits 3 s and asks that model once more, but only if at least 8 s of its 20 s are left; otherwise that clip counts as *no answer*. The wait isn't counted in the model's time. The space between clips (8 s by default) keeps a free key under its per-minute limit.
+- **Results:** the baseline table (success, valid JSON, latency) and the full detail: score out of 100 (1 if the first guess is right, ½ if a later guess is or the first guess is in the same group, 0 otherwise), first guess right, valid JSON first try and after one retry, no answer, time to first label and total time, and the most common mistakes. *Copy as text*, *Download CSV* and *Download JSON*; none of them holds audio or your key.
+- **Saved runs:** the last 10 stay in this browser, with each model's score; *Show* opens one again.
+- The clips each hold one clear sound, so scores are higher than they would be in a real room. *Stop* ends a run early; the clip in progress isn't counted.
+
+**What leaves this computer:** only when you press *Run the benchmark*, and only from this page: each public clip and the fixed instructions, sent to Google with your key. Nothing from your room, your sessions or your settings. On a free key, Google may use what it receives to improve its products; a key with billing turned on keeps it out of that. See Google's Gemini API terms.
+
+**History:** 1.4.0 added the Free or Live AI choice; 1.5.0 compared Gemini with YAMNet on clips of your own room during sessions, with labelling and a scorecard. 1.5.1 moved all of that to this page, on fixed public clips, so meditation never sends anything. An early build of 1.4.0 also had a spoken conversation with a Gemini voice; it was removed.
+
+## New in 1.3.0
+
+### Silent timer
+At the top of the check-in screen, choose **Silent timer** instead of **Guided session**. Pick a length (1 to 60 minutes) and, if you like, a softer bell every 2, 5, 10 or 15 minutes. There's no voice: a bell begins the sit, and a bell ends it. If you tick *Listen for doorbells, phones and alarms*, an interruption shows the **I need to go** button without a word, and a smoke or fire alarm still stops the session. Timer sits are saved in your history but don't count toward the Foundation or Flow streak, and stopping one early is fine. Since 1.5.1 the timer tab asks only for the length and the bells: no background sound and no *How settled do you feel?* question, before or after (a background chosen for the timer before then isn't played).
+
+### How often sounds are mentioned (the silence budget)
+In *Settings → Listening to the room*, choose **Often**, **Balanced** (the default) or **Rarely**. The note under it says exactly what that means for your next session (the level and length chosen on the check-in), for example "Up to 4 mentions of everyday sounds in this 10-minute session, at least 45 seconds apart." Flow says less, and Foundation Day 5 (sounds as practice) a little more. Doorbells, phones, alarms and the sound check are never limited. The Sounds heard panel shows *not mentioned · silence budget* once the budget is used.
+
+### Pause length
+*Settings → Voice and captions → Pauses*: **Shorter**, **Normal** or **Longer**. It changes the breath between the guide's sentences and its fixed pauses. The flexible silences still stretch, so the session still ends on time.
+
+### Safety and support (1.3 to 1.5.0)
+- **Safety questions (optional).** A new step in the welcome tour, also in *Settings → Safety and support*: trauma or PTSD, panic attacks, a heart or breathing condition, pregnancy, epilepsy, or a current crisis. Existing users see a one-time *Answer now / Not now* card on the check-in screen. Answers stay in this browser and only change how the practice is offered: a *Looking after yourself* note on the check-in screen, "Stop and ground" highlighted in the session menu, no ripples or moving rings, and the support card shown straight away for a current crisis.
+- **Support card.** Fixed text, never generated: Tele-MANAS (India) 14416 and Emergency (India) 112. Open it from the check-in footer (*All support options*), *Settings → Safety and support*, or the gear menu during a session (*Need support now?*), where the guidance keeps playing behind it.
+- **After an unsettled session.** If you finish *Unsettled* or *Very unsettled*, or less settled than you started, Shhanti thanks you for being honest and offers a 2-minute grounding and the support numbers.
+- **2-minute grounding.** Eyes open, on screen: a slow breathing circle (in 4, out 6) and seven short 5-4-3-2-1 steps that move on by themselves. **Stop and ground** in the session menu ends the session (it doesn't count) and starts it.
+- *All of this was removed in 1.5.1 (see above).*
+
+### Workday bells
+*Settings → Workday bells* (the Settings button at the top right of the check-in screen): a soft singing-bowl bell and a gentle Chrome notification during working hours (untick *Sound* for the notification alone), every 60 or 90 minutes or 2 hours, between the hours you choose, weekdays only if you like. Chrome asks once to allow notifications when you turn it on. The bells stay quiet while a session is running. Clicking one opens a 1-minute silent sit. *Try one now* shows one straight away.
 
 ## New in 1.2.0
 
@@ -78,11 +139,11 @@ On first use, a short tour runs before anything else; the check-in screen appear
 4. **If you miss a day:** an example week (Mon ✓, Tue ✓, Wed missed, Thu ✓). It shows that the streak goes back to zero but the lessons don't restart: on Thursday the course carries on with Day 3, and certificates are never taken away.
 5. **Headphones help,** and what happens with laptop speakers.
 6. **The audio never leaves this laptop:** why Shhanti asks for the microphone, and what is and isn't kept. An **Allow the microphone** button asks Chrome for permission right there and shows the result (allowed, blocked, or not answered yet).
-7. **A practice, not therapy:** the Tele-MANAS helpline (14416) and the **How to use this app** video link.
+7. **A practice, not therapy:** a one-line note that Shhanti isn't therapy or medical care, and the **How to use this app** video link.
 
-On first use there's no Close button: the last step says **Set up my first session**. The tour is marked as seen only when you reach the end. Closing the tab partway through means it runs again next time.
+On first use there's no Close button: the last step says **Go to Settings**, where every setting is chosen before the first session (see *New in 1.5.1*). Until 1.5.1 the tour also asked Free or Live AI, with the key (now gone; see *Validate AI models*). The tour is marked as seen only when you reach the end. Closing the tab partway through means it runs again next time.
 
-**Replay it** from **Settings → Tour and help → Replay the tour**, near the bottom of the check-in screen. A replay has a **Close tour** button, and Esc also closes it.
+**Replay it** from **Settings → Tour and help → Replay the tour** (the Settings button at the top right of the check-in screen); afterwards you're back on the Settings page. A replay has a **Close tour** button, and Esc also closes it.
 
 The popup tells a new user *"New here? A one-minute welcome tour comes first."*
 
@@ -195,9 +256,11 @@ Unlocked by Foundation Certified. Short cues and long silences, rain underneath 
 ## Privacy
 
 - The microphone audio is analysed in memory on your computer. It is never recorded, saved or sent anywhere. Only the names and times of sounds noticed are kept in the session history.
-- The microphone is on only during a session, or during the check-in's microphone test.
+- The microphone is on only during a session, or during the microphone test in *Settings → Listening to the room*.
 - Settings, history and certificates stay in this browser.
-- The only things that use the internet are the help video (it opens on YouTube, in a new tab) and computer voices marked "(online)" (the script text goes to the voice provider). The app tells you about each. Shhanti's own voices (Monika) play from inside the extension and send nothing.
+- Permissions: `storage`, `alarms` and `offscreen` (workday bells and their sound) and, only if you turn on workday bells, `notifications`.
+- **Meditation never sends anything.** Only the *Validate AI models* page does, when you run it: its own public clips, to Google, with your key (see *Validate AI models*).
+- The only other things that use the internet are the help video (it opens on YouTube, in a new tab) and computer voices marked "(online)" (the script text goes to the voice provider). The app tells you about each. Shhanti's own voices (Monika) play from inside the extension and send nothing.
 
 ## Microphone permission
 
@@ -217,15 +280,10 @@ If the status says *Not working*:
 
 ## Voices
 
-Open **Settings → Voice and captions** on the check-in screen to choose a voice and speed (default 0.85×), and press **Hear this voice** to preview it.
+**Monika** is the only voice (since 1.5.1). In **Settings → Voice and captions** (the Settings button at the top right of the check-in screen) you choose her speed (**Slower**, **Normal** or **Faster**), the pauses, captions and full screen, and press **Hear Monika** to preview her. None of these is preset: each is chosen once before the first session.
 
-- **Shhanti voices (recommended):** **Monika** is built into the extension and is the default. She sounds the same on every computer, works offline, and needs nothing installed. (**Viraj** will join her here.)
-- **The computer's own voices** are listed below them, and also stand in for any sentence that has no clip. The rest of this section is about those.
-- **Indian English:** among the computer's voices, Shhanti prefers these and lists them first.
-  - **Windows:** Settings → Time & language → Speech → Add voices → *English (India)*. This adds Heera and Ravi.
-  - **Mac:** System Settings → Accessibility → Spoken Content → System voice → Manage Voices → *English (India)*. Download Isha (the Enhanced version sounds best) or Rishi.
-  - **Restart Chrome** after adding a voice, so it appears in the list.
-- **Microsoft Edge:** Edge has very natural online Indian voices, *Microsoft Neerja* and *Prabhat (Natural)*, and Shhanti should load there the same way (edge://extensions → Developer mode → Load unpacked). It uses only standard features, but hasn't been tried in Edge yet. These voices are marked "(online)", so you pick them yourself; Shhanti won't choose them for you.
+- **Monika** is built into the extension. She sounds the same on every computer, works offline, and needs nothing installed.
+- **A safety net:** a sentence with no Monika clip yet is said by the computer's own voice (Indian English first), so the guide never goes silent. That's the only time another voice is heard.
 - **Mac:** Samantha, Daniel, Karen and Moira are on-device voices. You can download better ones in System Settings → Accessibility → Spoken Content.
 - **Windows:** Microsoft voices (Zira, David, Hazel…) are on-device. You can add more in Settings → Time & language → Speech.
 - **"(online)" voices:** these include Chrome's "Google UK English Female". They often sound more natural, but the script text is sent to the voice provider to be spoken.
@@ -239,7 +297,7 @@ bash dev/build.sh
 
 This writes `shhanti.zip` next to the source folder, leaving out `dev/`, `docs/` and `SCRIPTS.md`. It runs on macOS and Linux and needs `zip`.
 
-The other dev scripts: `node dev/check-scripts.mjs` checks the timing of every script combination (with the default voice's real clip lengths), `node dev/export-scripts.mjs` rewrites `SCRIPTS.md`, and `dev/make-ambient.py` remakes the background sounds.
+The other dev scripts: `node dev/check-scripts.mjs` checks the timing of every script combination (with the default voice's real clip lengths), `node dev/export-scripts.mjs` rewrites `SCRIPTS.md`, `dev/make-ambient.py` remakes the background sounds, and `python3 dev/benchmark/make-benchmark.py <download-folder>` rebuilds the benchmark clips (see *The fixed-clip benchmark*).
 
 ### Making the voice clips
 
@@ -264,6 +322,8 @@ node dev/make-voice.mjs --voice 1U02n4nD6AdIZ9CjF053 --name Viraj
 manifest.json         Manifest V3: "storage" permission, and 'wasm-unsafe-eval' so the sound model can run
 popup.html            toolbar launcher
 room.html             meditation room: welcome tour, check-in, session, results
+validate.html         Validate AI models (testing and R&D): the fixed clips through YAMNet and two Gemini models
+benchmark/            the 68 fixed clips (ESC-50) and their credits, for validate.html
 certificate.html      certificates: drawn on a canvas, optional name, save as PNG
 css/                  styles
 js/config.js          help-video URL, tour version, helpline, mood labels
@@ -281,6 +341,11 @@ js/listener.js        microphone capture (AudioWorklet), 1-second windows every 
 js/tap-worklet.js     audio-thread tap that hands sample blocks to the page
 js/classifier.js      MediaPipe Audio Classifier with the bundled YAMNet model
 js/sounds.js          YAMNet labels → the six sound groups, and when a sound counts
+js/validate.js        the Validate AI models page: runs, live replies, the schema self-test, results
+js/live.js            the Gemini key (validate page only): checking it with Google, and the key form
+js/sound-ids.js       the 54 sound labels shared by YAMNet and Gemini
+js/sound-compare.js   one clip to YAMNet and two Gemini models: streaming, JSON check, one retry
+js/scorecard.js       the validate page's scores: accuracy, valid JSON, speed, export
 js/orb.js, bell.js    breathing orb (still, natural, or a paced rhythm with counts) and synthesised bell
 js/store.js           settings and history (chrome.storage.local)
 data/foundation.json  the Foundation script library
@@ -305,5 +370,9 @@ dev/                  build.sh (the two zips), check-scripts.mjs, export-scripts
 | 6 | Background sound: bundled (YouTube and own file removed in 1.2.0) | Done |
 | 7 | Welcome tour, help video link, polish | Done |
 | 1.2 | Shhanti's own voice (Monika; Viraj to follow), more sounds recognised, and the new name | Done |
+| 1.3 | Silent timer, silence budget, pause length, safety questions and support card, grounding, workday bells | Done |
+| 1.4 | Free or Live AI: your own Gemini key | Done |
+| 1.5 | Live AI compares sound models: clips by loudness, Gemini vs YAMNet in a fixed JSON format, labelling, scorecard and export | Done |
+| 1.5.1 | Safety questions and support removed; popup Meditate and Settings buttons; a Settings page (voice, listening, workday bells, help) where every choice is required before the first session; comparing sound models moved out of sessions to the Validate AI models page; Monika only; a simpler silent timer | Done |
 
-Shhanti is a wellbeing practice, not therapy or medical care. Need support? Tele-MANAS (India): 14416.
+Shhanti is a wellbeing practice, not therapy or medical care.

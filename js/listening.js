@@ -1,4 +1,4 @@
-// The room's ears: microphone permission and test on the check-in screen, the listening
+// The room's ears: microphone permission and test (Settings, and one line on the check-in), the listening
 // indicator and "Sounds heard" panel during a session, and the sounds kept for the summary.
 import { Listener, micPermission } from './listener.js';
 import { loadClassifier } from './classifier.js';
@@ -63,6 +63,7 @@ export class Listening {
   }
 
   showPermission(state) {
+    this.onPermission?.(state); // the check-in's one-line status
     $('micTest').hidden = true;
     $('micHelp').hidden = true;
     if (state === 'granted') this.setStatus('ready', 'Allowed. Press "Test microphone" to check it hears the room.', 'Test microphone');
@@ -79,6 +80,7 @@ export class Listening {
 
   showError(kind) {
     const blocked = kind === 'denied';
+    this.onPermission?.(blocked ? 'denied' : 'failed');
     this.setStatus(blocked ? 'blocked' : 'error', blocked ? 'Blocked' : 'Not working', 'Try again');
     const help = $('micHelp');
     help.innerHTML = HELP[kind] || HELP.other;
@@ -144,7 +146,7 @@ export class Listening {
       }
       this.mode = 'session';
       this.listening = true;
-      this.setIndicator('on', 'Listening');
+      this.setIndicator('on', this.onLabel || 'Listening');
     } catch (err) {
       console.info('Session without listening:', err.kind, err.cause || err);
       this.mode = 'idle';

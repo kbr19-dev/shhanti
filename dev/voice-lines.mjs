@@ -59,6 +59,17 @@ export function collectSentences() {
   for (const info of Object.values(lines.interruptions)) {
     for (const key of ['first', 'again', 'stop']) if (info[key]) add(info[key], 'interruption');
   }
+  // Lines for sounds the guide will speak about once their clips exist ('pending' in noise-lines.json).
+  for (const s of Object.values(lines.pending?.sounds ?? {})) {
+    const it = (t) => t.replaceAll('{it}', s.plural ? 'them' : 'it');
+    add(`${s.say}…`, 'pending sound');
+    (lines.tails?.[s.group] ?? []).forEach((t) => add(it(t), 'pending sound'));
+    add(`${s.short}…`, 'pending sound');
+    const short = lines.shortTails?.[s.group]?.[0];
+    if (lines.again && short) add(lines.again.replace('{short}', s.againShort ?? s.short).replace('{tail}', it(short)), 'pending sound');
+  }
+  const crying = lines.pending?.crying;
+  if (crying) for (const key of ['name', 'first', 'again']) if (crying[key]) add(key === 'name' ? `${crying.name}…` : crying[key], 'pending crying');
   // The sound check at the start (js/embrace.js checkName): each sound's name, then "quiet" if none.
   for (const s of Object.values(lines.sounds)) add(`${s.say}…`, 'sound check');
   for (const info of Object.values(lines.interruptions)) if (info.name) add(`${info.name}…`, 'sound check');

@@ -10,7 +10,7 @@ A Chrome extension with a spoken meditation guide that listens to your room.<br>
 When a dog barks, a phone rings or the doorbell goes, the guide notices it too<br>
 and helps you meet the sound calmly. You don't need a silent room to practise.
 
-Chrome 116+ · Manifest V3 · Version 1.2.0 · Sound recognition runs on your computer, and nothing is recorded
+Chrome 116+ · Manifest V3 · Version 1.5.1 · Sound recognition runs on your computer, and meditation never records or sends anything
 
 </div>
 
@@ -44,13 +44,17 @@ Shhanti turns that around. It recognises everyday sounds as they happen, on your
 - **Handles real interruptions.** For a doorbell, knock, phone, crying baby, siren or alarm, it names the sound and offers an **I need to go** button. A smoke or fire alarm stops the session within about 3 seconds.
 - **A 5-day course, then more.** *Foundation* teaches one skill a day over 5 days. Finishing it on 5 consecutive days earns a certificate and unlocks *Flow*, with shorter cues and longer silences.
 - **Shapes each session to you.** Your goal (Calm, Focus, Work stress, Restless mind) changes what the guide says, and if you feel unsettled it begins with three slow breaths.
-- **Private by design.** The microphone audio never leaves your computer and is never saved. Only the names and times of sounds go into your session history, which stays in your browser.
+- **Says as much as you want.** Choose how often everyday sounds are mentioned (Often, Balanced or Rarely), and set the voice's speed and pause length.
+- **A silent timer.** No voice, just bells: one to begin, optional bells every 2 to 15 minutes, and one to end. Doorbells and phones still show **I need to go**.
+- **Validate AI models (testing and R&D, not part of the meditation).** A separate page, opened from Settings, runs 68 fixed public sound clips through the on-device model and two Gemini models with your own free Gemini key: the replies stream in, every reply is checked against a JSON schema (with one retry that includes the errors), and a baseline table records success, valid-JSON rate and latency. Sessions never use it.
+- **Workday bells.** Optional gentle reminders during working hours ("One breath, right here."), with a 1-minute sit one click away. Set them up in **Settings → Workday bells**.
+- **Private by design.** On the free path, the microphone audio never leaves your computer and is never saved. Only the names and times of sounds go into your session history, which stays in your browser.
 
 ## A session, step by step
 
 ### 1. Welcome tour and check-in
 
-On first launch, a one-minute tour explains the idea and asks for the microphone. Each day after that starts at the check-in: today's course day, your streak, a goal, a length (10, 15 or 20 minutes), an optional background sound, and how settled you feel.
+On first launch, a one-minute tour explains the idea and asks for the microphone, then opens **Settings**, where every setting is chosen once (none is preset) before the first session. Each day after that starts at the check-in: today's course day, your streak, a goal, a length (10, 15 or 20 minutes), an optional background sound, and how settled you feel.
 
 | Welcome tour | Check-in |
 |---|---|
@@ -64,7 +68,7 @@ After the bell, the guide listens for 15 seconds and names each new sound once (
 
 ### 3. Everyday noise becomes part of the practice
 
-A dog, traffic, rain, voices, music next door: the guide waits for its sentence to end, then speaks to the sound and goes back to the breath. Cooldowns stop it from talking too much: at most one line every 30 seconds, and 45 seconds before the same group of sounds is mentioned again. If the same sound returns within those 45 seconds, it says one short line (*"Barking again… let it be."*).
+A dog, traffic, rain, voices, music next door: the guide waits for its sentence to end, then speaks to the sound and goes back to the breath. Cooldowns stop it from talking too much: 45 seconds before the same group of sounds is mentioned again, and a *silence budget* you choose on the check-in screen. **Balanced** (the default) allows a line at most every 45 seconds and about one per 2.5 minutes of session (4 in 10 minutes); **Rarely** halves that; **Often** keeps the original rules (a line every 30 seconds, no limit). Flow says less, and Foundation Day 5 a little more. If the same sound returns within the 45 seconds, it says one short line (*"Barking again… let it be."*).
 
 ![The guide responds to a dog barking: "A dog barking in the distance… let it be part of the background." The panel shows "dog barking, spoke"](docs/images/05-noise-line.jpg)
 
@@ -94,7 +98,7 @@ Click the Shhanti icon in the toolbar to see:
 - your level (Foundation or Flow) and today's course day
 - the course bar, with each day's skill
 - your streak, and any certificates earned
-- one button into the meditation room
+- two buttons: **Meditate** (into the meditation room) and **Settings**
 
 </td>
 </tr>
@@ -142,11 +146,13 @@ A day counts when you complete one full session. A missed day resets the streak 
 ## Privacy
 
 - The microphone audio is analysed in memory on your computer. It is **never recorded, saved or sent anywhere**. Only the names and times of sounds noticed are kept in the session history.
-- The microphone is on only during a session, or during the microphone test on the check-in screen.
+- The microphone is on only during a session, or during the microphone test in Settings.
 - Settings, history and certificates stay in this browser (`chrome.storage.local`).
-- The only permission is `storage`, plus the microphone prompt Chrome shows you. There are no host permissions, no content scripts, and no tracking.
+- The permissions are `storage`, `alarms` and `offscreen` (the workday bells, and the hidden page that plays their sound), plus the microphone prompt Chrome shows you. `notifications` is optional: Chrome asks for it only if you turn on workday bells. There are no host permissions, no content scripts, and no tracking.
+- **Meditation never sends anything. Only the Validate AI models page does, when you run it:** its own public clips (ESC-50) and fixed instructions go to two Gemini models through the user's own Gemini API key. Nothing from the room, the history or the settings is sent.
+- The key is stored only in this browser, apart from the settings, is used only by that page, and is sent only to Google's Gemini API (in a request header, never in a web address). On a free key Google may use what it receives to improve its products; a key with billing turned on keeps it out of that.
 - The sound model and its runtime are bundled, because Manifest V3 doesn't allow downloading code. Nothing is fetched while you meditate.
-- Only two things can use the internet: the help-video link (when set), and computer voices marked "(online)" if you choose one. The app tells you about each. The built-in Monika voice plays from inside the extension.
+- Apart from the Validate AI models page, only two things can use the internet: the help-video link (when set), and computer voices marked "(online)" if you choose one. The app tells you about each. The built-in Monika voice plays from inside the extension.
 
 ## Install
 
@@ -160,11 +166,11 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 **From this repository:** clone it and load the repository folder itself with **Load unpacked**. It has `manifest.json` at the top.
 
-The extension is about 21 MB, because the sound model, the background sounds and the voice clips are all bundled, so it also works offline.
+The extension is about 27 MB, because the sound model, the background sounds and the voice clips are all bundled, so it also works offline (about 6 MB of that is the Validate AI models page's sound clips).
 
 ## Voices
 
-**Monika**, a calm Indian English meditation voice made with ElevenLabs, is built in and is the default. Every one of the 616 sentences the guide can say is a short audio clip inside the extension, so it sounds the same on every computer and works offline. You can change the voice and speed in **Settings → Voice and captions**. The computer's own voices are also listed, with Indian English voices first. A second built-in voice, Viraj, is planned.
+**Monika**, a calm Indian English meditation voice made with ElevenLabs, is built in and is the default. Every one of the 616 sentences the guide can say is a short audio clip inside the extension, so it sounds the same on every computer and works offline. Monika is the only voice: on the **Settings** page (the button at the top right of the check-in screen, or **Settings** in the toolbar popup) you choose her speed and pauses. A sentence without a clip yet is said by the computer's own voice, so nothing goes silent.
 
 ## Built with
 
@@ -177,9 +183,11 @@ The extension is about 21 MB, because the sound model, the background sounds and
 ## Project layout
 
 ```
-manifest.json         Manifest V3: "storage" permission, and 'wasm-unsafe-eval' so the sound model can run
+manifest.json         Manifest V3: "storage", "alarms" and "offscreen" (optional "notifications"), and 'wasm-unsafe-eval' so the sound model can run
 popup.html            toolbar popup
 room.html             meditation room: welcome tour, check-in, session, results
+validate.html         Validate AI models (testing and R&D): the fixed clips through YAMNet and two Gemini models
+benchmark/            the 68 fixed clips (ESC-50) and their credits, for validate.html
 certificate.html      certificates: drawn on a canvas, optional name, save as PNG
 js/room.js            screens and the session lifecycle
 js/player.js          plays a script: speech, pauses, flexible rests, breath cues
@@ -192,6 +200,13 @@ js/listening.js       microphone permission, listening indicator, Sounds heard p
 js/voice.js           built-in voice clips, with the computer's voices as a fallback
 js/progress.js        streaks, certificates and the Flow unlock
 js/store.js           settings and history (chrome.storage.local)
+js/service-worker.js  workday bells (chrome.alarms + optional notifications)
+js/offscreen.js       plays the workday bell's sound (offscreen.html; a service worker has no audio)
+js/validate.js        the Validate AI models page: runs, live replies, the schema self-test, results
+js/live.js            the Gemini key (validate page only): checking it with Google, and the key form
+js/sound-ids.js       the 54 sound labels shared by YAMNet and Gemini
+js/sound-compare.js   one clip to YAMNet and two Gemini models: streaming, JSON check, one retry
+js/scorecard.js       the validate page's scores: accuracy, valid JSON, speed, export
 data/                 the Foundation and Flow scripts, and the noise lines
 sounds/               the four background sounds (Ogg Vorbis)
 voice/                built-in voices: voice/monika/ holds the clips and clips.json
@@ -214,9 +229,10 @@ Other scripts:
 - `node dev/export-scripts.mjs` rewrites [`SCRIPTS.md`](SCRIPTS.md), the full text of everything the guide can say.
 - `node dev/make-voice.mjs` makes the voice clips. It needs `ELEVENLABS_API_KEY`, which is never written into the extension.
 - `python3 dev/make-ambient.py` remakes the background sounds.
+- `python3 dev/benchmark/make-benchmark.py <download-folder>` rebuilds the benchmark: 68 clips (34 sounds × 2) from the public ESC-50 dataset, CC0 and CC-BY recordings only, written to `benchmark/` and credited in [`benchmark/CREDITS.md`](benchmark/CREDITS.md). The Validate AI models page (`validate.html`, in *Settings*) runs them through YAMNet and two Gemini models.
 
 The [full guide](docs/GUIDE.md) covers every feature in detail, microphone troubleshooting and voices.
 
 ## A note on wellbeing
 
-Shhanti is a meditation practice tool. It is not therapy or medical care. If you need support, please reach out to someone you trust or a local helpline. In India, Tele-MANAS is available on **14416**.
+Shhanti is a meditation practice tool. It is not therapy or medical care, and it doesn't give health advice.
