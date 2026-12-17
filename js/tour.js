@@ -1,6 +1,6 @@
 // The welcome tour: six short steps that run before the first session and set expectations,
-// above all the streak rule. It can be replayed from Settings on the check-in screen.
-import { HELPLINE, HELP_VIDEO_URL, TOUR_VERSION } from './config.js';
+// above all the streak rule. It can be replayed from the Settings page (Tour and help).
+import { HELP_VIDEO_URL, TOUR_VERSION } from './config.js';
 import { micPermission } from './listener.js';
 
 export { TOUR_VERSION };
@@ -39,9 +39,8 @@ export class Tour {
       else if (e.key === 'ArrowLeft') this.go(this.i - 1);
       else if (e.key === 'Escape' && !this.firstRun) this.finish();
     });
-    $('tourHelplineName').textContent = `${HELPLINE.name} (${HELPLINE.region})`;
-    $('tourHelplineNumber').textContent = HELPLINE.number;
     wireHelpVideo($('tourVideo'), $('tourVideoNote'));
+    $('tourHelp').hidden = !hasHelpVideo(); // shown once there is a video
   }
 
   // firstRun: shown before the first session, so there's no Close button.
@@ -49,6 +48,8 @@ export class Tour {
     this.firstRun = firstRun;
     this.onDone = onDone;
     $('tourClose').hidden = firstRun;
+    $('tourEndFirst').hidden = !firstRun;
+    $('tourEndReplay').hidden = firstRun;
     this.go(0, false);
     this.showMic();
   }
@@ -57,11 +58,15 @@ export class Tour {
     if (i < 0 || i >= this.steps.length) return;
     this.i = i;
     this.steps.forEach((s, k) => { s.hidden = k !== i; });
-    [...$('tourDots').children].forEach((d, k) => d.classList.toggle('on', k <= i));
+    // Done steps fill in sage; the two streak steps in clay.
+    [...$('tourDots').children].forEach((d, k) => {
+      d.classList.toggle('on', k <= i);
+      d.classList.toggle('clay', this.steps[k].classList.contains('clay'));
+    });
     $('tourCount').textContent = `${i + 1} of ${this.steps.length}`;
     $('tourBack').hidden = i === 0;
     const last = i === this.steps.length - 1;
-    $('tourNext').textContent = !last ? 'Next' : this.firstRun ? 'Set up my first session' : 'Done';
+    $('tourNext').textContent = !last ? 'Next' : this.firstRun ? 'Go to Settings' : 'Done';
     window.scrollTo(0, 0);
     if (focus) this.steps[i].querySelector('h1').focus({ preventScroll: true });
   }
@@ -82,13 +87,13 @@ export class Tour {
       status.textContent = '✓ Microphone allowed. Thank you.';
       status.classList.add('ok');
     } else if (st === 'denied') {
-      status.textContent = 'Chrome is blocking the microphone for Shhanti. Sessions still run, without listening. The check-in screen shows how to allow it.';
+      status.textContent = 'Chrome is blocking the microphone for Shhanti. Sessions still run, without listening. Settings → Listening to the room shows how to allow it.';
       status.classList.add('warn');
       btn.hidden = true;
     } else if (st === 'dismissed') {
-      status.textContent = 'Not allowed yet. You can allow it now, or later on the check-in screen.';
+      status.textContent = 'Not allowed yet. You can allow it now, or later from the check-in screen.';
     } else if (st === 'failed') {
-      status.textContent = 'The microphone could not start. You can test it later on the check-in screen.';
+      status.textContent = 'The microphone could not start. You can test it later in Settings.';
       status.classList.add('warn');
     } else {
       status.textContent = 'Chrome will ask you to allow it.';

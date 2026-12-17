@@ -265,5 +265,36 @@
   "soundCheck": {
     "note": "At the start of every session the tutor listens for 15 s and names each new sound once: a sound's 'say' (or an interruption's 'name') + '…'.",
     "quiet": "It's quiet around you right now."
+  },
+  "pending": {
+    "note": "New sounds the guide will speak about once Monika's clips exist (node dev/make-voice.mjs makes them; dev/voice-lines.mjs already lists these sentences). Until then js/sounds.js keeps hearing them as before (a sneeze as a cough, chanting as singing, children as voices, a ping as a beep), and someone crying gets no line. To switch one on, move it into 'sounds' (or 'crying' into its own handling) and give it its own row in js/sounds.js.",
+    "sounds": {
+      "sneeze": {
+        "group": "voices",
+        "say": "A sneeze",
+        "short": "A sneeze"
+      },
+      "chanting": {
+        "group": "voices",
+        "say": "Chanting nearby",
+        "short": "Chanting"
+      },
+      "children": {
+        "group": "voices",
+        "say": "Children playing nearby",
+        "short": "Children",
+        "plural": true
+      },
+      "notification": {
+        "group": "household",
+        "say": "A message notification",
+        "short": "A ping"
+      }
+    },
+    "crying": {
+      "name": "Someone crying",
+      "first": "I can hear crying. If it's you, that's all right. Let it come, and breathe gently.",
+      "again": "Still some tears. Let them be, and stay with a slow breath."
+    }
   }
 }

@@ -1,0 +1,1366 @@
+{
+ "name": "Shhanti benchmark v1",
+ "note": "Built by dev/benchmark/make-benchmark.py from ESC-50. One known answer per clip (a Shhanti sound label). Every clip: the loudest 3 s, mono, 16 kHz. Only clips licensed CC0 or CC-BY; credits below.",
+ "clips": [
+  {
+   "id": "dog-1",
+   "file": "clips/dog-1.wav",
+   "answer": [
+    "dog"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-100032-A-0.wav",
+    "class": "dog",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "rose_bark.wav",
+    "url": "http://www.freesound.org/people/nfrae/sounds/100032/",
+    "author": "nfrae",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "dog-2",
+   "file": "clips/dog-2.wav",
+   "answer": [
+    "dog"
+   ],
+   "seconds": 3.0,
+   "db": -16,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-114280-A-0.wav",
+    "class": "dog",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "dogbarks.wav",
+    "url": "http://www.freesound.org/people/plingativator/sounds/114280/",
+    "author": "plingativator",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "rooster-1",
+   "file": "clips/rooster-1.wav",
+   "answer": [
+    "rooster"
+   ],
+   "seconds": 3.0,
+   "db": -14,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-26806-A-1.wav",
+    "class": "rooster",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "crows.aiff",
+    "url": "http://www.freesound.org/people/jimblodget/sounds/26806/",
+    "author": "jimblodget",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "rooster-2",
+   "file": "clips/rooster-2.wav",
+   "answer": [
+    "rooster"
+   ],
+   "seconds": 3.0,
+   "db": -17,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-120586-A-6.wav",
+    "class": "hen",
+    "fold": 2,
+    "fromSec": 0.3,
+    "title": "20110503_clucking.04.wav",
+    "url": "http://www.freesound.org/people/dobroide/sounds/120586/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "cat-1",
+   "file": "clips/cat-1.wav",
+   "answer": [
+    "cat"
+   ],
+   "seconds": 3.0,
+   "db": -18,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-34094-A-5.wav",
+    "class": "cat",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "070422-cats-sample.wav",
+    "url": "http://www.freesound.org/people/sazman/sounds/34094/",
+    "author": "sazman",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "cat-2",
+   "file": "clips/cat-2.wav",
+   "answer": [
+    "cat"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-110010-A-5.wav",
+    "class": "cat",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "cat meow II",
+    "url": "http://www.freesound.org/people/tuberatanka/sounds/110010/",
+    "author": "tuberatanka",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "crow-1",
+   "file": "clips/crow-1.wav",
+   "answer": [
+    "crow"
+   ],
+   "seconds": 3.0,
+   "db": -12,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-39835-A-9.wav",
+    "class": "crow",
+    "fold": 1,
+    "fromSec": 0.4,
+    "title": "crows.flac",
+    "url": "http://www.freesound.org/people/aesqe/sounds/39835/",
+    "author": "aesqe",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "crow-2",
+   "file": "clips/crow-2.wav",
+   "answer": [
+    "crow"
+   ],
+   "seconds": 3.0,
+   "db": -19,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-108763-A-9.wav",
+    "class": "crow",
+    "fold": 2,
+    "fromSec": 0.5,
+    "title": "birds_morning02.wav",
+    "url": "http://www.freesound.org/people/soundbytez/sounds/108763/",
+    "author": "soundbytez",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "birds-1",
+   "file": "clips/birds-1.wav",
+   "answer": [
+    "birds"
+   ],
+   "seconds": 3.0,
+   "db": -22,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-100038-A-14.wav",
+    "class": "chirping_birds",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "saz_birds_hyena.wav",
+    "url": "http://www.freesound.org/people/soundbytez/sounds/100038/",
+    "author": "soundbytez",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "birds-2",
+   "file": "clips/birds-2.wav",
+   "answer": [
+    "birds"
+   ],
+   "seconds": 3.0,
+   "db": -27,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-108760-A-14.wav",
+    "class": "chirping_birds",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "birds_evening.wav",
+    "url": "http://www.freesound.org/people/soundbytez/sounds/108760/",
+    "author": "soundbytez",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "insects-1",
+   "file": "clips/insects-1.wav",
+   "answer": [
+    "insects"
+   ],
+   "seconds": 3.0,
+   "db": -23,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-17585-A-7.wav",
+    "class": "insects",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "20060328.fat.fly.flac",
+    "url": "http://www.freesound.org/people/dobroide/sounds/17585/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "insects-2",
+   "file": "clips/insects-2.wav",
+   "answer": [
+    "insects"
+   ],
+   "seconds": 3.0,
+   "db": -26,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-106019-A-13.wav",
+    "class": "crickets",
+    "fold": 2,
+    "fromSec": 0.2,
+    "title": "crickets.wav",
+    "url": "http://www.freesound.org/people/Christoff45/sounds/106019/",
+    "author": "Christoff45",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "animal-1",
+   "file": "clips/animal-1.wav",
+   "answer": [
+    "animal"
+   ],
+   "seconds": 3.0,
+   "db": -13,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-202111-A-3.wav",
+    "class": "cow",
+    "fold": 1,
+    "fromSec": 1.3,
+    "title": "Two bulls singing in the desert of Arizona",
+    "url": "http://www.freesound.org/people/felix.blume/sounds/202111/",
+    "author": "felix.blume",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "animal-2",
+   "file": "clips/animal-2.wav",
+   "answer": [
+    "animal"
+   ],
+   "seconds": 3.0,
+   "db": -13,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-32515-A-4.wav",
+    "class": "frog",
+    "fold": 2,
+    "fromSec": 0.6,
+    "title": "200703101950PacificChorusFrogsChorusAndTrainNR.flac",
+    "url": "http://www.freesound.org/people/daveincamas/sounds/32515/",
+    "author": "daveincamas",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "horn-1",
+   "file": "clips/horn-1.wav",
+   "answer": [
+    "horn"
+   ],
+   "seconds": 3.0,
+   "db": -24,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-17124-A-43.wav",
+    "class": "car_horn",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "car sharp horn.wav",
+    "url": "http://www.freesound.org/people/cognito%20perceptu/sounds/17124/",
+    "author": "cognito perceptu",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "horn-2",
+   "file": "clips/horn-2.wav",
+   "answer": [
+    "horn"
+   ],
+   "seconds": 3.0,
+   "db": -9,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-100648-A-43.wav",
+    "class": "car_horn",
+    "fold": 2,
+    "fromSec": 0.8,
+    "title": "Shanghai Nanjing Road 20100606_02.mp3",
+    "url": "http://www.freesound.org/people/Unice.ys/sounds/100648/",
+    "author": "Unice.ys",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "train-1",
+   "file": "clips/train-1.wav",
+   "answer": [
+    "train"
+   ],
+   "seconds": 3.0,
+   "db": -16,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-119125-A-45.wav",
+    "class": "train",
+    "fold": 1,
+    "fromSec": 1.4,
+    "title": "Steam Train L To R.WAV",
+    "url": "http://www.freesound.org/people/Benboncan/sounds/119125/",
+    "author": "Benboncan",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "train-2",
+   "file": "clips/train-2.wav",
+   "answer": [
+    "train"
+   ],
+   "seconds": 3.0,
+   "db": -10,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-122066-A-45.wav",
+    "class": "train",
+    "fold": 2,
+    "fromSec": 0.1,
+    "title": "06-2011 Freight Train Pass #1.wav",
+    "url": "http://www.freesound.org/people/lonemonk/sounds/122066/",
+    "author": "lonemonk",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "plane-1",
+   "file": "clips/plane-1.wav",
+   "answer": [
+    "plane"
+   ],
+   "seconds": 3.0,
+   "db": -11,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-11687-A-47.wav",
+    "class": "airplane",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "06-airplane-landing-overhead-zaventem.wav",
+    "url": "http://www.freesound.org/people/Bram/sounds/11687/",
+    "author": "Bram",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "plane-2",
+   "file": "clips/plane-2.wav",
+   "answer": [
+    "plane"
+   ],
+   "seconds": 3.0,
+   "db": -34,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-105270-A-47.wav",
+    "class": "airplane",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "single engine plane.WAV",
+    "url": "http://www.freesound.org/people/inchadney/sounds/105270/",
+    "author": "inchadney",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "helicopter-1",
+   "file": "clips/helicopter-1.wav",
+   "answer": [
+    "helicopter"
+   ],
+   "seconds": 3.0,
+   "db": -15,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-172649-A-40.wav",
+    "class": "helicopter",
+    "fold": 1,
+    "fromSec": 0.4,
+    "title": "Small Helicopter Takes Off",
+    "url": "http://www.freesound.org/people/senorstudy/sounds/172649/",
+    "author": "senorstudy",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "helicopter-2",
+   "file": "clips/helicopter-2.wav",
+   "answer": [
+    "helicopter"
+   ],
+   "seconds": 3.0,
+   "db": -18,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-188822-A-40.wav",
+    "class": "helicopter",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "Helicopter landing",
+    "url": "http://www.freesound.org/people/peridactyloptrix/sounds/188822/",
+    "author": "peridactyloptrix",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "siren-1",
+   "file": "clips/siren-1.wav",
+   "answer": [
+    "siren"
+   ],
+   "seconds": 3.0,
+   "db": -12,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-31482-A-42.wav",
+    "class": "siren",
+    "fold": 1,
+    "fromSec": 1.5,
+    "title": "20070224.siren.flac",
+    "url": "http://www.freesound.org/people/dobroide/sounds/31482/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "siren-2",
+   "file": "clips/siren-2.wav",
+   "answer": [
+    "siren"
+   ],
+   "seconds": 3.0,
+   "db": -13,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-43802-A-42.wav",
+    "class": "siren",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "OldCarHornsAndSirens.wav",
+    "url": "http://www.freesound.org/people/daveincamas/sounds/43802/",
+    "author": "daveincamas",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "door-1",
+   "file": "clips/door-1.wav",
+   "answer": [
+    "door"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-51805-A-33.wav",
+    "class": "door_wood_creaks",
+    "fold": 1,
+    "fromSec": 0.8,
+    "title": "door hinge squeak creak o,c.aiff",
+    "url": "http://www.freesound.org/people/kyles/sounds/51805/",
+    "author": "kyles",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "door-2",
+   "file": "clips/door-2.wav",
+   "answer": [
+    "door"
+   ],
+   "seconds": 3.0,
+   "db": -30,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-123712-A-33.wav",
+    "class": "door_wood_creaks",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "creaking-wood-screws.AIF",
+    "url": "http://www.freesound.org/people/alienistcog/sounds/123712/",
+    "author": "alienistcog",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "knock-1",
+   "file": "clips/knock-1.wav",
+   "answer": [
+    "knock"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-103995-A-30.wav",
+    "class": "door_wood_knock",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "Bassdrum_Shell_Ticks.aif",
+    "url": "http://www.freesound.org/people/RutgerMuller/sounds/103995/",
+    "author": "RutgerMuller",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "knock-2",
+   "file": "clips/knock-2.wav",
+   "answer": [
+    "knock"
+   ],
+   "seconds": 3.0,
+   "db": -34,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-114254-A-30.wav",
+    "class": "door_wood_knock",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "Knocking.wav",
+    "url": "http://www.freesound.org/people/GodofPH/sounds/114254/",
+    "author": "GodofPH",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "water-1",
+   "file": "clips/water-1.wav",
+   "answer": [
+    "water"
+   ],
+   "seconds": 3.0,
+   "db": -30,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-12653-A-15.wav",
+    "class": "water_drops",
+    "fold": 1,
+    "fromSec": 1.1,
+    "title": "Drop_Fast_Long_02.wav",
+    "url": "http://www.freesound.org/people/mich3d/sounds/12653/",
+    "author": "mich3d",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "water-2",
+   "file": "clips/water-2.wav",
+   "answer": [
+    "water"
+   ],
+   "seconds": 3.0,
+   "db": -23,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-102414-A-17.wav",
+    "class": "pouring_water",
+    "fold": 2,
+    "fromSec": 1.9,
+    "title": "WATER POURING MULTIPLE.mp3",
+    "url": "http://www.freesound.org/people/deankonidaris/sounds/102414/",
+    "author": "deankonidaris",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "typing-1",
+   "file": "clips/typing-1.wav",
+   "answer": [
+    "typing"
+   ],
+   "seconds": 3.0,
+   "db": -38,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-137-A-32.wav",
+    "class": "keyboard_typing",
+    "fold": 1,
+    "fromSec": 2.0,
+    "title": "keyboard-typing.wav",
+    "url": "http://www.freesound.org/people/Anton/sounds/137/",
+    "author": "Anton",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "typing-2",
+   "file": "clips/typing-2.wav",
+   "answer": [
+    "typing"
+   ],
+   "seconds": 3.0,
+   "db": -33,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-109316-A-32.wav",
+    "class": "keyboard_typing",
+    "fold": 2,
+    "fromSec": 0.6,
+    "title": "Keyboard, writing.wav",
+    "url": "http://www.freesound.org/people/Ryding/sounds/109316/",
+    "author": "Ryding",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "appliance-1",
+   "file": "clips/appliance-1.wav",
+   "answer": [
+    "appliance"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-27165-A-35.wav",
+    "class": "washing_machine",
+    "fold": 1,
+    "fromSec": 1.5,
+    "title": "20061205.washing.machine.pumping.flac",
+    "url": "http://www.freesound.org/people/dobroide/sounds/27165/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "appliance-2",
+   "file": "clips/appliance-2.wav",
+   "answer": [
+    "appliance"
+   ],
+   "seconds": 3.0,
+   "db": -9,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-106072-A-36.wav",
+    "class": "vacuum_cleaner",
+    "fold": 2,
+    "fromSec": 1.7,
+    "title": "vacuum1.mp3",
+    "url": "http://www.freesound.org/people/NoiseCollector/sounds/106072/",
+    "author": "NoiseCollector",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "clock-1",
+   "file": "clips/clock-1.wav",
+   "answer": [
+    "clock"
+   ],
+   "seconds": 3.0,
+   "db": -31,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-21934-A-38.wav",
+    "class": "clock_tick",
+    "fold": 1,
+    "fromSec": 1.6,
+    "title": "20060810.peters.clock.01.flac",
+    "url": "http://www.freesound.org/people/dobroide/sounds/21934/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "clock-2",
+   "file": "clips/clock-2.wav",
+   "answer": [
+    "clock"
+   ],
+   "seconds": 3.0,
+   "db": -38,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-119748-A-38.wav",
+    "class": "clock_tick",
+    "fold": 2,
+    "fromSec": 1.2,
+    "title": "Clock Ticking.wav",
+    "url": "http://www.freesound.org/people/jesabat/sounds/119748/",
+    "author": "jesabat",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "alarm-1",
+   "file": "clips/alarm-1.wav",
+   "answer": [
+    "alarm"
+   ],
+   "seconds": 3.0,
+   "db": -17,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-13613-A-37.wav",
+    "class": "clock_alarm",
+    "fold": 1,
+    "fromSec": 1.5,
+    "title": "alarm clock.aif",
+    "url": "http://www.freesound.org/people/hookhead/sounds/13613/",
+    "author": "hookhead",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "alarm-2",
+   "file": "clips/alarm-2.wav",
+   "answer": [
+    "alarm"
+   ],
+   "seconds": 3.0,
+   "db": -17,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-102435-A-37.wav",
+    "class": "clock_alarm",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "old alarm clock ringing",
+    "url": "http://www.freesound.org/people/tuberatanka/sounds/102435/",
+    "author": "tuberatanka",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "construction-1",
+   "file": "clips/construction-1.wav",
+   "answer": [
+    "construction"
+   ],
+   "seconds": 3.0,
+   "db": -14,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-116765-A-41.wav",
+    "class": "chainsaw",
+    "fold": 1,
+    "fromSec": 1.6,
+    "title": "chainsaw.wav",
+    "url": "http://www.freesound.org/people/UncleSigmund/sounds/116765/",
+    "author": "UncleSigmund",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "construction-2",
+   "file": "clips/construction-2.wav",
+   "answer": [
+    "construction"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-135860-A-49.wav",
+    "class": "hand_saw",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "WOOD_SAW_LONG_001.wav",
+    "url": "http://www.freesound.org/people/JoelAudio/sounds/135860/",
+    "author": "JoelAudio",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "bang-1",
+   "file": "clips/bang-1.wav",
+   "answer": [
+    "bang"
+   ],
+   "seconds": 3.0,
+   "db": -13,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-20133-A-39.wav",
+    "class": "glass_breaking",
+    "fold": 1,
+    "fromSec": 0.1,
+    "title": "breaking_glass.wav",
+    "url": "http://www.freesound.org/people/gezortenplotz/sounds/20133/",
+    "author": "gezortenplotz",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "bang-2",
+   "file": "clips/bang-2.wav",
+   "answer": [
+    "bang"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-106881-A-39.wav",
+    "class": "glass_breaking",
+    "fold": 2,
+    "fromSec": 0.1,
+    "title": "200 pounds stepping on a glass object.aif",
+    "url": "http://www.freesound.org/people/Tomlija/sounds/106881/",
+    "author": "Tomlija",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "bells-1",
+   "file": "clips/bells-1.wav",
+   "answer": [
+    "bells"
+   ],
+   "seconds": 3.0,
+   "db": -14,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-21421-A-46.wav",
+    "class": "church_bells",
+    "fold": 1,
+    "fromSec": 1.4,
+    "title": "20060730.bells.wav",
+    "url": "http://www.freesound.org/people/dobroide/sounds/21421/",
+    "author": "dobroide",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "bells-2",
+   "file": "clips/bells-2.wav",
+   "answer": [
+    "bells"
+   ],
+   "seconds": 3.0,
+   "db": -18,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-56926-A-46.wav",
+    "class": "church_bells",
+    "fold": 2,
+    "fromSec": 1.1,
+    "title": "sorana bells_sette_casa.wav",
+    "url": "http://www.freesound.org/people/dADDoiT/sounds/56926/",
+    "author": "dADDoiT",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "fireworks-1",
+   "file": "clips/fireworks-1.wav",
+   "answer": [
+    "fireworks"
+   ],
+   "seconds": 3.0,
+   "db": -40,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-115545-A-48.wav",
+    "class": "fireworks",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "fireworks_2009_close.wav",
+    "url": "http://www.freesound.org/people/matucha/sounds/115545/",
+    "author": "matucha",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "fireworks-2",
+   "file": "clips/fireworks-2.wav",
+   "answer": [
+    "fireworks"
+   ],
+   "seconds": 3.0,
+   "db": -24,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-117615-A-48.wav",
+    "class": "fireworks",
+    "fold": 2,
+    "fromSec": 1.7,
+    "title": "Fireworks - explode and fizz.wav",
+    "url": "http://www.freesound.org/people/soundmary/sounds/117615/",
+    "author": "soundmary",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "laughter-1",
+   "file": "clips/laughter-1.wav",
+   "answer": [
+    "laughter"
+   ],
+   "seconds": 3.0,
+   "db": -28,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-1791-A-26.wav",
+    "class": "laughing",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "stevenClayLaughLoop.wav",
+    "url": "http://www.freesound.org/people/nicStage/sounds/1791/",
+    "author": "nicStage",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "laughter-2",
+   "file": "clips/laughter-2.wav",
+   "answer": [
+    "laughter"
+   ],
+   "seconds": 3.0,
+   "db": -18,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-109759-A-26.wav",
+    "class": "laughing",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "girl-laugh.wav",
+    "url": "http://www.freesound.org/people/choplin/sounds/109759/",
+    "author": "choplin",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "clapping-1",
+   "file": "clips/clapping-1.wav",
+   "answer": [
+    "clapping"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-104089-A-22.wav",
+    "class": "clapping",
+    "fold": 1,
+    "fromSec": 2.0,
+    "title": "Clapping Small Room.wav",
+    "url": "http://www.freesound.org/people/sorohanro/sounds/104089/",
+    "author": "sorohanro",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "clapping-2",
+   "file": "clips/clapping-2.wav",
+   "answer": [
+    "clapping"
+   ],
+   "seconds": 3.0,
+   "db": -10,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-25292-A-22.wav",
+    "class": "clapping",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "Bye_Bye_Claps_ses1.wav",
+    "url": "http://www.freesound.org/people/freesound/sounds/25292/",
+    "author": "freesound",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "cough-1",
+   "file": "clips/cough-1.wav",
+   "answer": [
+    "cough"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-19111-A-24.wav",
+    "class": "coughing",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "cough1.aiff",
+    "url": "http://www.freesound.org/people/Fratz/sounds/19111/",
+    "author": "Fratz",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "cough-2",
+   "file": "clips/cough-2.wav",
+   "answer": [
+    "cough"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-123896-A-24.wav",
+    "class": "coughing",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "cough.wav",
+    "url": "http://www.freesound.org/people/Sempoo/sounds/123896/",
+    "author": "Sempoo",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "sneeze-1",
+   "file": "clips/sneeze-1.wav",
+   "answer": [
+    "sneeze"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-26143-A-21.wav",
+    "class": "sneezing",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "hatsjoe.wav",
+    "url": "http://www.freesound.org/people/WIM/sounds/26143/",
+    "author": "WIM",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "sneeze-2",
+   "file": "clips/sneeze-2.wav",
+   "answer": [
+    "sneeze"
+   ],
+   "seconds": 3.0,
+   "db": -18,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-109505-A-21.wav",
+    "class": "sneezing",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "atishoo.wav",
+    "url": "http://www.freesound.org/people/jeanorwin/sounds/109505/",
+    "author": "jeanorwin",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "breathing-1",
+   "file": "clips/breathing-1.wav",
+   "answer": [
+    "breathing"
+   ],
+   "seconds": 3.0,
+   "db": -23,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-18631-A-23.wav",
+    "class": "breathing",
+    "fold": 1,
+    "fromSec": 1.0,
+    "title": "female deep breathing.aif",
+    "url": "http://www.freesound.org/people/Walter_Odington/sounds/18631/",
+    "author": "Walter_Odington",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "breathing-2",
+   "file": "clips/breathing-2.wav",
+   "answer": [
+    "breathing"
+   ],
+   "seconds": 3.0,
+   "db": -27,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-50774-A-23.wav",
+    "class": "breathing",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "breath2.ogg",
+    "url": "http://www.freesound.org/people/smcameron/sounds/50774/",
+    "author": "smcameron",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "snoring-1",
+   "file": "clips/snoring-1.wav",
+   "answer": [
+    "snoring"
+   ],
+   "seconds": 3.0,
+   "db": -23,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-20545-A-28.wav",
+    "class": "snoring",
+    "fold": 1,
+    "fromSec": 0.0,
+    "title": "snore.wav",
+    "url": "http://www.freesound.org/people/sirplus/sounds/20545/",
+    "author": "sirplus",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "snoring-2",
+   "file": "clips/snoring-2.wav",
+   "answer": [
+    "snoring"
+   ],
+   "seconds": 3.0,
+   "db": -23,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-114609-A-28.wav",
+    "class": "snoring",
+    "fold": 2,
+    "fromSec": 1.8,
+    "title": "STE-000.wav",
+    "url": "http://www.freesound.org/people/Daxter31/sounds/114609/",
+    "author": "Daxter31",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "baby-1",
+   "file": "clips/baby-1.wav",
+   "answer": [
+    "baby"
+   ],
+   "seconds": 3.0,
+   "db": -14,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-187207-A-20.wav",
+    "class": "crying_baby",
+    "fold": 1,
+    "fromSec": 0.5,
+    "title": "More baby noises...",
+    "url": "http://www.freesound.org/people/k3pp/sounds/187207/",
+    "author": "k3pp",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "baby-2",
+   "file": "clips/baby-2.wav",
+   "answer": [
+    "baby"
+   ],
+   "seconds": 3.0,
+   "db": -14,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-107351-A-20.wav",
+    "class": "crying_baby",
+    "fold": 2,
+    "fromSec": 1.2,
+    "title": "baby-crying-1_(sounds-AT-ermfilm_pl).wav",
+    "url": "http://www.freesound.org/people/ermfilm/sounds/107351/",
+    "author": "ermfilm",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "footsteps-1",
+   "file": "clips/footsteps-1.wav",
+   "answer": [
+    "footsteps"
+   ],
+   "seconds": 3.0,
+   "db": -32,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-155858-A-25.wav",
+    "class": "footsteps",
+    "fold": 1,
+    "fromSec": 2.0,
+    "title": "Footsteps in Factory Hall on Wood and Concrete.wav",
+    "url": "http://www.freesound.org/people/RutgerMuller/sounds/155858/",
+    "author": "RutgerMuller",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "footsteps-2",
+   "file": "clips/footsteps-2.wav",
+   "answer": [
+    "footsteps"
+   ],
+   "seconds": 3.0,
+   "db": -25,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-209471-A-25.wav",
+    "class": "footsteps",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "footsteps_down_stairs_1.WAV",
+    "url": "http://www.freesound.org/people/sinatra314/sounds/209471/",
+    "author": "sinatra314",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "rain-1",
+   "file": "clips/rain-1.wav",
+   "answer": [
+    "rain"
+   ],
+   "seconds": 3.0,
+   "db": -21,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-17367-A-10.wav",
+    "class": "rain",
+    "fold": 1,
+    "fromSec": 0.1,
+    "title": "unlocki door to mod rain.wav",
+    "url": "http://www.freesound.org/people/cognito%20perceptu/sounds/17367/",
+    "author": "cognito perceptu",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "rain-2",
+   "file": "clips/rain-2.wav",
+   "answer": [
+    "rain"
+   ],
+   "seconds": 3.0,
+   "db": -27,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-101676-A-10.wav",
+    "class": "rain",
+    "fold": 2,
+    "fromSec": 0.0,
+    "title": "rain, sm57.wav",
+    "url": "http://www.freesound.org/people/nialldoran/sounds/101676/",
+    "author": "nialldoran",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "thunder-1",
+   "file": "clips/thunder-1.wav",
+   "answer": [
+    "thunder"
+   ],
+   "seconds": 3.0,
+   "db": -38,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-101296-A-19.wav",
+    "class": "thunderstorm",
+    "fold": 1,
+    "fromSec": 0.2,
+    "title": "thunderstorm.wav",
+    "url": "http://www.freesound.org/people/raoul_slayer/sounds/101296/",
+    "author": "raoul_slayer",
+    "license": "CC0"
+   }
+  },
+  {
+   "id": "thunder-2",
+   "file": "clips/thunder-2.wav",
+   "answer": [
+    "thunder"
+   ],
+   "seconds": 3.0,
+   "db": -29,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-39441-A-19.wav",
+    "class": "thunderstorm",
+    "fold": 2,
+    "fromSec": 0.8,
+    "title": "Vihar2.MP3",
+    "url": "http://www.freesound.org/people/csengeri/sounds/39441/",
+    "author": "csengeri",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "wind-1",
+   "file": "clips/wind-1.wav",
+   "answer": [
+    "wind"
+   ],
+   "seconds": 3.0,
+   "db": -15,
+   "source": {
+    "set": "ESC-50",
+    "file": "1-137296-A-16.wav",
+    "class": "wind",
+    "fold": 1,
+    "fromSec": 2.0,
+    "title": "Rain And Wind On Glass.flac",
+    "url": "http://www.freesound.org/people/Benboncan/sounds/137296/",
+    "author": "Benboncan",
+    "license": "CC-BY"
+   }
+  },
+  {
+   "id": "wind-2",
+   "file": "clips/wind-2.wav",
+   "answer": [
+    "wind"
+   ],
+   "seconds": 3.0,
+   "db": -31,
+   "source": {
+    "set": "ESC-50",
+    "file": "2-104952-A-16.wav",
+    "class": "wind",
+    "fold": 2,
+    "fromSec": 2.0,
+    "title": "Vent - wind (1).wav",
+    "url": "http://www.freesound.org/people/Glaneur%20de%20sons/sounds/104952/",
+    "author": "Glaneur de sons",
+    "license": "CC-BY"
+   }
+  }
+ ]
+}

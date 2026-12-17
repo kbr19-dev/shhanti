@@ -26,6 +26,29 @@ export const RULES = {
   cutInScore: 0.5,
 };
 
+// The silence budget: how often the guide may mention everyday sounds in one session. Interruptions,
+// alarms and the sound check are never limited. Flow, with its longer silences, says less; Foundation
+// Day 5 (sounds as practice) a little more.
+//   often     the original rules: a line at most every 30 s, no limit per session
+//   balanced  at most every 45 s, about one line per 2.5 minutes of session
+//   rarely    at most every 90 s, about one line per 5 minutes
+export function budgetFor(setting = 'balanced', { level = 'foundation', length = 10, style = 'default' } = {}) {
+  const base = {
+    often: { gap: RULES.lineGapMs, perMin: Infinity },
+    balanced: { gap: 45 * SEC, perMin: 1 / 2.5 },
+    rarely: { gap: 90 * SEC, perMin: 1 / 5 },
+  }[setting] || { gap: 45 * SEC, perMin: 1 / 2.5 };
+  let lineGapMs = base.gap;
+  let maxLines = Number.isFinite(base.perMin) ? Math.max(1, Math.ceil(length * base.perMin)) : Infinity;
+  if (level === 'flow') {
+    lineGapMs *= 1.5;
+    maxLines = Number.isFinite(maxLines) ? Math.max(1, Math.ceil(maxLines / 2)) : maxLines;
+  } else if (style === 'label' && Number.isFinite(maxLines)) {
+    maxLines += 2; // Day 5 practises labelling sounds, so it mentions a few more
+  }
+  return { lineGapMs, maxLines };
+}
+
 export async function loadNoiseLines() {
   const res = await fetch(new URL('../data/noise-lines.json', import.meta.url));
   if (!res.ok) throw new Error('Could not load the noise lines');
@@ -36,11 +59,16 @@ export class Embrace {
   // say(text, {urgent, keep}) queues a line and returns a promise of whether it was said;
   // stop(reason, line, soundName) ends the session; offerExit(soundName, ms) shows "I need to go";
   // canSpeak() is false during the closing; onLineResult(ev, said) reports a line said or dropped.
-  constructor({ lines, level = 'foundation', style = 'default', speed = 1, say, stop, offerExit, canSpeak = () => true, onLineResult = () => {}, clock = () => performance.now() }) {
+  // silent: the timer, where the guide says nothing (interruptions only show "I need to go", and only
+  // a smoke or fire alarm stops the session). budget: see budgetFor.
+  constructor({ lines, level = 'foundation', style = 'default', speed = 1, silent = false, budget = budgetFor('often', { level }), say, stop, offerExit, canSpeak = () => true, onLineResult = () => {}, clock = () => performance.now() }) {
     this.lines = lines;
     this.level = level;
     this.style = style; // 'label' on Foundation Day 5: "…label it: hearing. And back to the breath."
     this.speed = speed; // developer fast-forward shortens the time windows too
+    this.silent = silent;
+    this.budget = budget;
+    this.linesSaid = 0; // everyday-sound lines said this session, counted against the budget
     this.say = say;
     this.stop = stop;
     this.offerExit = offerExit;
@@ -74,11 +102,13 @@ export class Embrace {
   // its moment passed (see the player) doesn't hold back the next one.
   // again: the short line for a sound back during its cooldown; the cooldown restarts from it,
   // and there's no second "again" until a full line has been said.
-  speak(line, ev, { urgent = false, keep = false, cut = false, again = false } = {}) {
+  // budget: an everyday-sound line, counted against the silence budget once it's said.
+  speak(line, ev, { urgent = false, keep = false, cut = false, again = false, budget = false } = {}) {
     this.pending += 1;
     Promise.resolve(this.say(line, { urgent, keep, cut })).then((said) => {
       this.pending -= 1;
       if (said) {
+        if (budget) this.linesSaid += 1;
         const t = this.clock();
         this.lastLineAt = t;
         if (ev && ev.group !== 'interruptions') this.groupLast[ev.group] = { at: t, name: ev.name, again };
@@ -122,6 +152,7 @@ export class Embrace {
     // 1. Interrupting sounds: counted per sound; the third time stops the session.
     if (ev.group === 'interruptions') return this.interruption(ev, now);
     if (ev.repeat) return 'still sounding';
+    if (this.silent) return 'heard'; // the timer: everyday sounds are only noted
 
     // 2. Too noisy lately?
     const last = [...this.recent].reverse().find((r) => r.name === ev.name);
@@ -136,14 +167,17 @@ export class Embrace {
     // 3. Responded recently? Logged, but not spoken about again, except once, briefly, when the
     //    same sound comes back ("Barking again… let it be."), if a line may be said now.
     const g = this.groupLast[ev.group];
-    const ready = () => now - this.lastLineAt >= this.ms('lineGapMs') && this.pending === 0 && this.canSpeak();
+    const gapMs = this.budget.lineGapMs / this.speed;
+    const spent = this.linesSaid >= this.budget.maxLines;
+    const ready = () => !spent && now - this.lastLineAt >= gapMs && this.pending === 0 && this.canSpeak();
     if (g && now - g.at < this.ms('groupCooldownMs')) {
       const line = g.name === ev.name && !g.again && ready() && this.composeAgain(ev);
       if (!line) return `not mentioned · ${bare(g.name)} named ${this.ago(now, g.at)} s ago`;
-      this.speak(line, ev, { again: true, cut: this.cutsIn(ev) });
+      this.speak(line, ev, { again: true, cut: this.cutsIn(ev), budget: true });
       return 'spoke again';
     }
-    if (now - this.lastLineAt < this.ms('lineGapMs')) return `not mentioned · spoke ${this.ago(now, this.lastLineAt)} s ago`;
+    if (spent) return 'not mentioned · silence budget';
+    if (now - this.lastLineAt < gapMs) return `not mentioned · spoke ${this.ago(now, this.lastLineAt)} s ago`;
     if (this.pending > 0) return 'not mentioned · another line first';
     if (!this.canSpeak()) return 'not mentioned · closing';
 
@@ -151,7 +185,7 @@ export class Embrace {
     //        and sudden, then speak.
     const line = this.compose(ev);
     if (!line) return 'not mentioned';
-    this.speak(line, ev, { cut: this.cutsIn(ev) });
+    this.speak(line, ev, { cut: this.cutsIn(ev), budget: true });
     return 'spoke';
   }
 
@@ -174,11 +208,18 @@ export class Embrace {
     st.last = now;
     this.interrupts.set(ev.name, st);
 
+    if (this.silent && info.stopReason !== 'alarm') {
+      // The timer: no words and no third-time stop, just the "I need to go" button.
+      this.offerExit(ev.name, this.ms('exitOfferMs'));
+      return 'offered "I need to go"';
+    }
     if (st.count >= RULES.interruptionsToStop) {
       this.halt(info.stopReason || 'interrupted', info.stop, ev.name);
       return `${st.count} of ${RULES.interruptionsToStop}: stopped`;
     }
-    if (st.count === 1 || !info.everyDetection) {
+    if (this.silent) {
+      this.offerExit(ev.name, this.ms('exitOfferMs')); // an alarm in the timer: shown, not said
+    } else if (st.count === 1 || !info.everyDetection) {
       // Never dropped: the tutor always says why "I need to go" appeared.
       this.speak(st.count === 1 ? info.first : info.again || info.first, ev, { urgent: Boolean(info.urgent), keep: true, cut: true });
       this.offerExit(ev.name, this.ms('exitOfferMs'));
@@ -215,7 +256,7 @@ export class Embrace {
 
   // Called for every 0.1 s level block while the tutor is silent.
   onLevel(db, blockMs) {
-    if (this.stopped || this.baseline == null) return;
+    if (this.stopped || this.baseline == null || this.silent) return; // the timer doesn't stop for noise
     const loud = db > Math.max(this.baseline + RULES.loudOverDb, RULES.loudFloorDb);
     if (loud) {
       this.loudMs += blockMs;

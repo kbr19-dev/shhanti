@@ -11,34 +11,46 @@
 </head>
 <body>
   <main class="cert-page">
-    <header class="brand">
-      <img src="icons/icon48.png" alt="" width="28" height="28">
-      <span>Shhanti</span>
-    </header>
+    <header class="brand"><span class="app-mark" aria-hidden="true"></span><span>Shhanti</span></header>
 
-    <h1>Your certificates</h1>
-    <p class="lede" id="lede">Certificates are earned with consecutive days of practice, and they're never taken away.</p>
+    <div class="cert-head">
+      <div>
+        <h1>Your certificates</h1>
+        <p class="lede" id="lede">Certificates are earned with consecutive days of practice, and they're never taken away.</p>
+      </div>
+      <div class="segmented" id="levelTabs" role="radiogroup" aria-label="Certificate" hidden></div>
+    </div>
 
-    <div class="segmented" id="levelTabs" role="radiogroup" aria-label="Certificate" hidden></div>
+    <div class="cert-layout" id="layout" hidden>
+      <figure class="cert-frame" id="frame">
+        <canvas id="cert" width="1600" height="1130" role="img" aria-label="Certificate"></canvas>
+      </figure>
 
-    <figure class="cert-frame" id="frame" hidden>
-      <canvas id="cert" width="1600" height="1130" role="img" aria-label="Certificate"></canvas>
-    </figure>
-
-    <section class="cert-controls" id="controls" hidden>
-      <label for="certName">Name on the certificate <span class="optional">Optional, saved only on this computer</span></label>
-      <div class="row">
+      <section class="cert-card" id="controls" aria-label="Your certificate">
+        <p class="cert-eyebrow" id="certEyebrow"></p>
+        <p class="cert-date" id="certDate"></p>
+        <div class="cert-rule"></div>
+        <label for="certName"><b>Name on the certificate</b><span class="optional">Optional, saved only on this computer</span></label>
         <input id="certName" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
         <button class="btn primary" id="saveBtn" type="button">Save as image</button>
-      </div>
-    </section>
+        <p class="cert-note">Saves a PNG (1600 × 1130) to your Downloads, ready to print or share.</p>
+      </section>
+    </div>
 
     <section class="empty" id="empty" hidden>
+      <svg aria-hidden="true" viewBox="0 0 720 90">
+        <line x1="30" y1="40" x2="690" y2="40" stroke="#E2DCD0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g fill="#FFFDF9" stroke="#A9BFA8" stroke-width="2"><circle cx="30" cy="40" r="9"/><circle cx="78" cy="40" r="9"/><circle cx="126" cy="40" r="9"/><circle cx="174" cy="40" r="9"/><circle cx="222" cy="40" r="9"/></g>
+        <circle cx="282" cy="40" r="22" fill="#F7F4EE" stroke="#C98B62" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g fill="#FFFDF9" stroke="#E2DCD0" stroke-width="2"><circle cx="342" cy="40" r="8"/><circle cx="388" cy="40" r="8"/><circle cx="434" cy="40" r="8"/><circle cx="480" cy="40" r="8"/><circle cx="526" cy="40" r="8"/><circle cx="572" cy="40" r="8"/><circle cx="618" cy="40" r="8"/></g>
+        <circle cx="672" cy="40" r="22" fill="#F7F4EE" stroke="#C98B62" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#656A66"><text x="30" y="84">Foundation · 5 days</text><text x="572" y="84">Flow · 7 days</text></g>
+      </svg>
       <h2>No certificates yet</h2>
       <p>Complete a full Foundation session on 5 days in a row to earn <strong>Foundation Certified</strong> and unlock Flow. Then 7 days of Flow in a row earn <strong>Flow Certified</strong>.</p>
     </section>
 
-    <footer class="foot">Shhanti is a wellbeing practice, not therapy or medical care. Need support? Tele-MANAS (India): <strong>14416</strong></footer>
+    <footer class="foot">Shhanti is a wellbeing practice, not therapy or medical care.</footer>
   </main>
 </body>
 </html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shhanti · Validate AI models</title>
+  <!-- Validate AI models: for testing and R&D only, not part of the meditation. The fixed clips in benchmark/
+       go through YAMNet and two Gemini models (js/validate.js). Opened from Settings → Validate AI models. -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/room.css">
+  <style>
+    body { background: var(--bg-0); }
+    .rd-banner { margin: 10px 0 14px; padding: 12px 16px; border-radius: 10px; background: var(--clay-wash); color: var(--clay-deep); font-size: 0.875rem; }
+    .key-box { margin-top: 10px; padding: 16px 18px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); }
+    .bench { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+    .bench h1 { margin: 4px 0 8px; }
+    .bench h2 { margin: 36px 0 8px; font-size: 1.125rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .bench h3 { margin: 18px 0 6px; font-size: 0.95rem; }
+    .bench-setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 20px; margin: 18px 0 12px; padding: 18px 20px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); }
+    .bench-setup label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; color: var(--ink-soft); }
+    .bench-setup label.check { flex-direction: row; align-items: center; gap: 8px; }
+    .model-pick { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .model-pick select:disabled { color: var(--muted); }
+    .bench-setup select { font: inherit; font-size: 0.875rem; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-1); color: var(--ink); }
+    .bench-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+    .bench-progress { font-size: 0.875rem; color: var(--ink-soft); }
+    .bench .warn { color: var(--clay-deep, #9a4f2a); }
+    .live-table td { font-size: 0.8125rem; }
+    .live-table td.wait { color: var(--ink-soft); font-style: italic; }
+    .live-table td.right { color: var(--sage-deep); }
+    .live-table td.wrong { color: var(--clay-deep, #9a4f2a); }
+    .live-table button { border: 0; background: none; cursor: pointer; color: var(--ink-soft); font-size: 0.8rem; padding: 0 6px 0 0; }
+    .live-table tbody tr { cursor: pointer; }
+    .live-table tbody tr.on { background: var(--sage-wash); }
+    .live-wrap { max-height: 420px; overflow: auto; }
+    .runs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .runs li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 14px; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-raised); font-size: 0.8125rem; }
+    .runs li.on { outline: 2px solid var(--sage-wash); }
+    .runs .grow { flex: 1; min-width: 240px; }
+
+    /* The assignment's four tasks, and where each one shows on this page. */
+    .task-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--clay-wash); color: var(--clay-deep); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+    .tasks { list-style: none; padding: 0; margin: 18px 0 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .tasks li { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); border-top: 4px solid var(--line); }
+    .tasks li[data-state="done"] { border-top-color: var(--sage-deep); }
+    .tasks li[data-state="todo"] { border-top-color: var(--clay); }
+    .tasks .task-ask { margin: 0; font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+    .tasks .task-state { margin: 0; font-size: 0.8125rem; font-weight: 600; }
+    .tasks li[data-state="done"] .task-state { color: var(--sage-deep); }
+    .tasks li[data-state="todo"] .task-state { color: var(--clay-deep); }
+    .tasks li[data-state="wait"] .task-state { color: var(--ink-soft); }
+    .tasks .task-how { margin: 0; font-size: 0.8125rem; color: var(--ink-soft); flex: 1; }
+    .tasks a { font-size: 0.8125rem; color: var(--sage-deep); }
+
+    /* Task 2 and 3: each Gemini reply as it streams in, its check, and the retry message. */
+    .streams { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 10px; align-items: start; }
+    .clip-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-raised); font-size: 0.875rem; }
+    .clip-strip[hidden] { display: none; }
+    .clip-strip button { border: 0; border-radius: 999px; width: 30px; height: 30px; cursor: pointer; background: var(--sage-wash); color: var(--sage-deep); font-size: 0.8rem; }
+    .clip-strip .muted { color: var(--ink-soft); }
+    .stream-sub { margin: -4px 0 8px; font-size: 0.75rem; color: var(--ink-soft); }
+    .verdict { font-size: 0.8rem; font-weight: 600; margin: 0 0 6px; }
+    .verdict.right { color: var(--sage-deep); }
+    .verdict.half { color: var(--mist, #46637A); }
+    .verdict.wrong { color: var(--clay-deep); }
+    .stream { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); min-width: 0; }
+    .stream-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; margin-bottom: 8px; font-weight: 600; font-size: 0.875rem; }
+    .pill { padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--sunken); color: var(--ink-soft); white-space: nowrap; }
+    .pill.streaming { background: var(--mist-wash, #E3EAF0); color: var(--mist, #46637A); }
+    .pill.ok { background: var(--sage-wash); color: var(--sage-deep); }
+    .pill.bad { background: var(--clay-wash); color: var(--clay-deep); }
+    .try { margin-top: 10px; }
+    .try-label { font-size: 0.75rem; color: var(--ink-soft); margin: 0 0 4px; }
+    pre.reply { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--bg-1); border: 1px solid var(--sunken); font: 0.78rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow: auto; color: var(--ink); }
+    pre.reply.live::after { content: "▍"; color: var(--mist, #46637A); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .check { margin: 6px 0 0; font-size: 0.8rem; }
+    .check.ok { color: var(--sage-deep); }
+    .check.bad { color: var(--clay-deep); }
+    .check ul { margin: 4px 0 0; padding-left: 18px; }
+    .sent { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid var(--clay); background: var(--clay-wash); border-radius: 0 8px 8px 0; font-size: 0.78rem; }
+    .stream-foot { margin: 10px 0 0; font-size: 0.75rem; color: var(--ink-soft); }
+
+    /* Task 3: the schema and the check, shown here. */
+    .schema-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .schema-grid > div { padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); min-width: 0; }
+    .schema-grid pre.reply { max-height: 320px; }
+    .rules { margin: 6px 0 0; padding-left: 18px; font-size: 0.8125rem; color: var(--ink-soft); }
+    .selftest td { font-size: 0.78rem; }
+    .selftest code { font-size: 0.75rem; word-break: break-word; }
+    .selftest td.ok { color: var(--sage-deep); }
+    .selftest td.bad { color: var(--clay-deep); }
+
+    /* Task 4: the short baseline table. */
+    .baseline td, .baseline th { white-space: nowrap; }
+    .baseline td small { display: block; color: var(--ink-soft); font-size: 0.72rem; font-weight: 400; white-space: normal; }
+    .baseline td.big { font-size: 1.05rem; font-weight: 600; }
+    .defs { margin: 6px 0 0; padding-left: 18px; font-size: 0.8rem; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <main class="bench" id="bench">
+    <span class="brand small"><span class="app-mark small" aria-hidden="true"></span>Shhanti</span>
+    <p class="eyebrow">For testing and R&amp;D · not part of the meditation</p>
+    <h1>Validate AI models</h1>
+    <p class="rd-banner">This page tests AI models for the project: how well each one names a sound. Meditation sessions never use it: they run entirely on this computer, and nothing from your room is sent anywhere. Here, only the public recordings below are sent, and only to Google, when you press <b>Run the benchmark</b>.</p>
+    <p class="lede" id="setLede">Loading the clips…</p>
+    <p class="note">Each clip goes to YAMNet on this computer and to the two Gemini models through your saved key: streaming, the JSON schema, the check and one retry with the errors. Every clip's right answer is known, so accuracy is scored without labelling. The clips are public recordings with one clear sound each, so expect higher scores than in a real room.</p>
+
+    <section aria-labelledby="tasksTitle">
+      <h2 id="tasksTitle">The assignment, task by task</h2>
+      <p class="note">Each card says where the task shows on this page, and whether the run shown below meets it.</p>
+      <ol class="tasks" id="tasks">
+        <li data-task="1" data-state="wait">
+          <span class="task-tag">Task 1 · Connect</span>
+          <p class="task-ask">Connect it to Gemini Flash or Claude Haiku.</p>
+          <p class="task-state"></p>
+          <p class="task-how">Gemini, through your own key, because the task is hearing audio and Claude Haiku takes no audio input. Save the key, then pick the two models under Run settings.</p>
+          <a href="#keyBox">Gemini key</a> · <a href="#modelBox">Models ↓</a>
+        </li>
+        <li data-task="2" data-state="wait">
+          <span class="task-tag">Task 2 · Streaming</span>
+          <p class="task-ask">The reply appears while it arrives.</p>
+          <p class="task-state"></p>
+          <p class="task-how">Each model's reply is shown under Live replies as it streams in, piece by piece, with the time to the first text.</p>
+          <a href="#streamBox">Live replies ↓</a>
+        </li>
+        <li data-task="3" data-state="wait">
+          <span class="task-tag">Task 3 · Schema, check, one retry</span>
+          <p class="task-ask">JSON that follows a schema; every reply checked; one retry with the error.</p>
+          <p class="task-state"></p>
+          <p class="task-how">Every reply gets ✓ or ✗ under Live replies. A failed reply shows the exact message sent back for the one retry. The schema and a test of the check are below.</p>
+          <a href="#schemaBox">Schema and check ↓</a>
+        </li>
+        <li data-task="4" data-state="wait">
+          <span class="task-tag">Task 4 · Baseline table</span>
+          <p class="task-ask">Two models on a fixed task set: success, valid-JSON rate, latency.</p>
+          <p class="task-state"></p>
+          <p class="task-how">The task set is the fixed clips with known answers. After a run, the short table shows the three measures for each model.</p>
+          <a href="#baselineBox">Baseline table ↓</a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="keyBox" aria-labelledby="keyTitle">
+      <h2 id="keyTitle"><span class="task-tag">Task 1</span> Your Gemini key</h2>
+      <p class="note">Kept only in this browser, and sent only to Google's Gemini API (in a request header, never in a web address). On a free key, Google may use what it receives to improve its products; the clips here are public recordings.</p>
+      <div class="key-box" id="keyForm"></div>
+    </section>
+
+    <section id="modelBox" aria-labelledby="modelTitle">
+      <h2 id="modelTitle"><span class="task-tag">Task 1</span> Choose the two models</h2>
+      <p class="note" id="modelNote"></p>
+      <div class="bench-setup model-pick">
+        <label>Model A <select id="modelA"></select></label>
+        <label>Model B <select id="modelB"></select></label>
+      </div>
+    </section>
+
+    <h2 id="setup"><span class="task-tag">Task 1</span> Run settings</h2>
+    <section class="bench-setup" aria-label="Run settings">
+      <label>Clips <select id="clipSet"></select></label>
+      <label>Space between clips <select id="spacing"></select></label>
+      <label>Gemini thinking <select id="thinking"></select></label>
+      <label class="check"><input type="checkbox" id="enforce" checked> Ask Gemini to follow the JSON schema</label>
+      <label class="check"><input type="checkbox" id="listen" checked> Play each clip aloud as it's tested</label>
+    </section>
+    <p class="note" id="keyNote" aria-live="polite"></p>
+    <div class="bench-actions">
+      <button class="btn primary" id="start" type="button">Run the benchmark</button>
+      <button class="btn ghost" id="stop" type="button" hidden>Stop</button>
+      <span class="bench-progress" id="progress" aria-live="polite"></span>
+    </div>
+
+    <section id="streamBox" aria-labelledby="streamTitle">
+      <h2 id="streamTitle"><span class="task-tag">Task 2</span><span class="task-tag">Task 3</span> Live replies</h2>
+      <p class="note" id="streamNote">During a run, each clip's answers appear here side by side: YAMNet on this computer, then each Gemini reply as it streams in and gets checked. Click a row of the clip-by-clip table to see that clip again.</p>
+      <div class="clip-strip" id="clipStrip" hidden></div>
+      <div class="streams" id="streams"></div>
+    </section>
+
+    <section id="liveBox" hidden>
+      <h2>Clip by clip</h2>
+      <div class="score-wrap live-wrap">
+        <table class="score-table live-table" id="liveTable"></table>
+      </div>
+      <p class="note">✓ first guess right · ½ right in a later guess or the same group · ✗ wrong or no answer. Times are from when the clip was sent. Click a row to see its replies under Live replies.</p>
+    </section>
+
+    <section id="results" hidden>
+      <h2 id="runTitle">Results</h2>
+      <section id="baselineBox" aria-labelledby="baselineTitle">
+        <h2 id="baselineTitle"><span class="task-tag">Task 4</span> Baseline table</h2>
+        <p class="note" id="baselineNote"></p>
+        <div class="score-wrap"><table class="score-table baseline" id="baselineTable"></table></div>
+        <ul class="defs">
+          <li><b>Success</b>: the model's first guess is the clip's known sound. Score adds ½ for a right later guess or the same group.</li>
+          <li><b>Valid JSON</b>: replies that passed the schema and the rules on the first try, and after the one retry. A request that got no reply at all (timeout, network) counts as not valid.</li>
+          <li><b>Latency</b>: median time from sending the clip to the first label appearing in the stream, and to the finished, checked answer.</li>
+        </ul>
+      </section>
+      <h3>Full detail</h3>
+      <div class="score-wrap"><table class="score-table" id="scoreTable"></table></div>
+      <section class="field" id="mistakes" hidden>
+        <h2>Most common mistakes <span class="optional">the right sound → what it said first</span></h2>
+        <div class="score-mistakes" id="mistakeList"></div>
+      </section>
+      <div class="bench-actions">
+        <button class="btn ghost" id="copy" type="button">Copy as text</button>
+        <button class="btn ghost" id="csv" type="button">Download CSV</button>
+        <button class="btn ghost" id="json" type="button">Download JSON</button>
+        <span class="bench-progress" id="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="schemaBox" aria-labelledby="schemaTitle">
+      <h2 id="schemaTitle"><span class="task-tag">Task 3</span> The schema and the check</h2>
+      <p class="note">With "Ask Gemini to follow the JSON schema" on, this schema goes with every request (Gemini's <code>responseSchema</code>). Either way, the app checks every reply itself against the same rules. A reply that fails is sent back once with the exact errors; a second failure counts as invalid and its answer isn't used.</p>
+      <div class="schema-grid">
+        <div>
+          <h3>The schema</h3>
+          <pre class="reply" id="schemaText"></pre>
+        </div>
+        <div>
+          <h3>What the check tests</h3>
+          <ul class="rules">
+            <li>The reply is JSON only: no code fence, no sentence around it.</li>
+            <li>An object with <code>sounds</code>: a list of 1 to 3 items.</li>
+            <li>Each <code>label</code> is one of the allowed labels, at most once.</li>
+            <li>Each <code>confidence</code> is a number from 0 to 1.</li>
+            <li>Each <code>detail</code> is present, text, at most 80 characters; for <code>other</code> it must say what the sound was.</li>
+            <li><code>silence</code> is the only item when it's used.</li>
+          </ul>
+          <h3>The prompt</h3>
+          <details class="voice-box"><summary><span>System instruction sent with every clip</span></summary><pre class="reply" id="promptText"></pre></details>
+        </div>
+      </div>
+      <h3>The check, tested on sample replies</h3>
+      <p class="note">These replies are run through the app's own check (<code>parseAnswer</code> in js/sound-compare.js) when this page opens: no key needed. The last column is the exact message the app would send back for the retry.</p>
+      <div class="score-wrap"><table class="score-table selftest" id="selfTest"></table></div>
+    </section>
+
+    <section id="runsBox" hidden>
+      <h2>Saved runs</h2>
+      <p class="note">The last 10 runs are kept in this browser. Runs on the same clips can be compared across models, settings and app versions.</p>
+      <ul class="runs" id="runs"></ul>
+    </section>
+  </main>
+  <script type="module" src="js/validate.js"></script>
+</body>
+</html>

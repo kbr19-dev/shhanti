@@ -1,27 +1,50 @@
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(900px 520px at 50% -10%, rgba(var(--glow-page-rgb), 0.35), transparent 70%),
-    linear-gradient(180deg, var(--bg-1), var(--bg-0));
-}
-.cert-page { max-width: 980px; margin: 0 auto; padding: 32px 16px 48px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 36px; }
-.brand img { border-radius: 8px; }
-.cert-page h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
-.lede { color: var(--ink-soft); margin: 0.6rem 0 1.6rem; max-width: 60ch; }
-.segmented { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); margin-bottom: 18px; }
-.segmented button { appearance: none; border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 550; padding: 0.5em 1.2em; border-radius: 999px; cursor: pointer; }
-.segmented button[aria-checked="true"] { background: var(--ink); color: var(--bg-0); }
-.cert-frame { margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(var(--shadow-rgb), 0.45); border: 1px solid var(--line); }
+/* The certificates page: the certificate large on the left, the name and Save beside it. */
+body { min-height: 100vh; }
+.cert-page { max-width: 1440px; margin: 0 auto; padding: 22px 64px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 0.875rem; font-weight: 600; }
+.app-mark { position: relative; flex: none; width: 22px; height: 22px; }
+.app-mark::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.3px solid var(--sage); }
+.app-mark::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--pond); }
+
+.cert-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 8px; }
+.cert-head h1 { margin: 0 0 8px; font-size: clamp(2.25rem, 4vw, 2.875rem); line-height: 1.1; }
+.lede { margin: 0; color: var(--ink-soft); font-size: 1rem; max-width: 60ch; }
+.segmented { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--sunken); }
+.segmented[hidden] { display: none; }
+.segmented button { appearance: none; border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.875rem; font-weight: 500; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+.segmented button:hover { color: var(--ink); }
+.segmented button[aria-checked="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(var(--shadow-rgb), 0.12); }
+
+.cert-layout { display: grid; grid-template-columns: minmax(0, 880px) minmax(280px, 1fr); gap: 40px; align-items: start; margin-top: 32px; }
+.cert-layout[hidden] { display: none; }
+.cert-frame { margin: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(60, 48, 30, 0.06), 0 20px 48px rgba(60, 48, 30, 0.11); }
 .cert-frame canvas { display: block; width: 100%; height: auto; }
-.cert-controls { margin-top: 22px; }
-.cert-controls label { display: block; font-weight: 600; margin-bottom: 8px; }
-.optional { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-left: 6px; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; }
-.row input { flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.65em 1.1em; }
-.row input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-.empty { border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: 22px; }
-.empty h2 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.4rem; }
-.empty p { color: var(--ink-soft); margin: 0; }
-.foot { margin-top: 36px; color: var(--faint); font-size: 0.82rem; }
-.foot strong { color: var(--muted); }
+
+.cert-card { display: flex; flex-direction: column; gap: 14px; padding: 26px 26px 24px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-raised); }
+.cert-eyebrow { margin: 0; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--sage-deep); }
+.cert-card.flow .cert-eyebrow { color: var(--clay-deep); }
+.cert-date { margin: 0; font-family: var(--serif); font-size: 1.375rem; }
+.cert-rule { height: 1px; margin: 4px 0; background: var(--sunken); }
+.cert-card label { display: flex; flex-direction: column; gap: 4px; }
+.cert-card label b { font-size: 0.9rem; font-weight: 600; }
+.optional { color: var(--muted); font-size: 0.78rem; }
+.cert-card input { font: inherit; font-size: 0.9375rem; color: var(--ink); background: var(--surface); border: 0; box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 12px; padding: 11px 13px; }
+.cert-card input::placeholder { color: var(--muted); }
+.cert-card input:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 3px var(--surface), 0 0 0 5px var(--sage-deep); }
+.cert-card .btn { margin-top: 6px; font-size: 0.9375rem; padding: 0.85em 1.4em; }
+.cert-note { margin: 0; color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
+
+.empty { max-width: 780px; margin-top: 28px; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-raised); }
+.empty[hidden] { display: none; }
+.empty svg { width: 100%; height: auto; }
+.empty h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.625rem; }
+.empty p { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.6; }
+.empty strong { color: var(--ink); font-weight: 600; }
+
+.foot { margin-top: auto; padding-top: 36px; text-align: center; color: var(--muted); font-size: 0.8125rem; }
+
+/* A narrow window: the certificate goes full width, the card underneath. */
+@media (max-width: 900px) {
+  .cert-page { padding: 16px 20px 28px; }
+  .cert-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+}
