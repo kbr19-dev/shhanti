@@ -14,26 +14,22 @@ Chrome 116+ · Manifest V3 · Version 1.5.1 · Sound recognition runs on your co
 
 </div>
 
-![A session in progress. A dog barks, and the guide says: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
+![A session in progress on the dusk screen. A dog barks, and the guide says: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
 
+## Videos
 
-## YOUTUBE VIDEO 
-### https://www.youtube.com/watch?v=QToNinfXrlU
+| Walkthrough (3 min) | Validate AI models (44 s) |
+|---|---|
+| [![Watch the walkthrough on YouTube](docs/images/video-walkthrough.jpg)](https://youtu.be/hQEWSePxFJ8) | [![Watch the Validate AI models video on YouTube](docs/images/video-promo-validate.jpg)](https://youtu.be/VqNsnbGPgYI) |
+| The whole app, narrated by Monika: where it started, the check-in and Settings, a real 10-minute session with a dog and a snorer, and the Validate AI models page. | YAMNet on the laptop and two Gemini models hear the same six clips, side by side, and the results go into a table. |
+
+The first version of Shhanti, before the redesign, is [on YouTube too](https://www.youtube.com/watch?v=QToNinfXrlU).
 
 ## Why Shhanti?
 
 Most meditation apps assume a quiet room. Real rooms have traffic, neighbours, pressure cookers, doorbells and phones. Usually a noise breaks the practice: you get annoyed, lose the thread, or give up.
 
 Shhanti turns that around. It recognises everyday sounds as they happen, on your own computer, and the guide works them into the practice: *"Birds outside… let them be part of the background."* If something needs you, like the doorbell or your phone, it stops mid-sentence and lets you choose whether to go.
-
-## Demo videos
-
-<!-- To play the videos inline on GitHub: open a new issue, drag an .mp4 from docs/videos into the comment box (no need to submit), copy the link GitHub inserts, and paste it on its own line here. Both files are under the 10 MB limit for free accounts. -->
-
-| Promo (42 s) | Explainer (2 min 36 s) |
-|---|---|
-| [![Watch the promo](docs/images/video-promo.jpg)](docs/videos/shhanti-promo.mp4) | [![Watch the explainer](docs/images/video-explainer.jpg)](docs/videos/shhanti-explainer.mp4) |
-| A phone rings and a dog barks during a real session. | A full walk-through: check-in, sound check, the practice, interruptions, everyday noise, what it heard, and privacy. |
 
 ## What it does
 
@@ -58,19 +54,21 @@ On first launch, a one-minute tour explains the idea and asks for the microphone
 
 | Welcome tour | Check-in |
 |---|---|
-| ![Welcome tour, step 1 of 7: "Welcome to Shhanti. Meditation that works with the noise around you."](docs/images/01-welcome-tour.jpg) | ![Check-in for Day 5, Sounds as practice, with Work stress selected, 10 minutes, and background sound Off](docs/images/03-check-in.jpg) |
+| ![Welcome tour, step 1 of 7: "Welcome to Shhanti. Meditation that works with the noise around you."](docs/images/01-welcome-tour.jpg) | ![Check-in for Day 1, Arriving, with Calm selected, 10 minutes, and background sound Off](docs/images/03-check-in.jpg) |
+
+![Settings, Voice and captions: Monika's voice, speed, pauses, captions and full screen. The list on the left shows Voice and captions, Listening to the room, Workday bells, and Tour and help](docs/images/09-settings.jpg)
 
 ### 2. The sound check
 
 After the bell, the guide listens for 15 seconds and names each new sound once (*"Birds outside…"*). The orb counts down, and the **Sounds heard** panel in the corner lists everything noticed. Then the guide explains that it won't mention every sound straight away, but will always tell you about anything that needs your attention.
 
-![The sound check: the orb shows 7 seconds left, the caption reads "Birds outside…", and the panel shows "birds, named in sound check"](docs/images/04-sound-check.jpg)
+![The sound check: the orb shows 11 seconds left and the caption reads "A dog barking in the distance…"](docs/images/04-sound-check.jpg)
 
 ### 3. Everyday noise becomes part of the practice
 
 A dog, traffic, rain, voices, music next door: the guide waits for its sentence to end, then speaks to the sound and goes back to the breath. Cooldowns stop it from talking too much: 45 seconds before the same group of sounds is mentioned again, and a *silence budget* you choose on the check-in screen. **Balanced** (the default) allows a line at most every 45 seconds and about one per 2.5 minutes of session (4 in 10 minutes); **Rarely** halves that; **Often** keeps the original rules (a line every 30 seconds, no limit). Flow says less, and Foundation Day 5 a little more. If the same sound returns within the 45 seconds, it says one short line (*"Barking again… let it be."*).
 
-![The guide responds to a dog barking: "A dog barking in the distance… let it be part of the background." The panel shows "dog barking, spoke"](docs/images/05-noise-line.jpg)
+![The guide responds to a dog barking: "A dog barking in the distance… let it be part of the background."](docs/images/05-noise-line.jpg)
 
 ### 4. Interruptions: you decide
 
@@ -84,25 +82,40 @@ At the end you say how you feel now, and see your minutes, streak, the sounds yo
 
 | Session complete | Certificate |
 |---|---|
-| ![Session complete: "Well done." Day 5 is done and Foundation Certified is earned, with a View your certificate button](docs/images/07-complete.jpg) | ![The Foundation Certified certificate with the name Asha Rao, listing the five skills of the course](docs/images/08-certificate.jpg) |
+| ![Session complete: "Well done." Day 5 is done and Foundation Certified is earned, with a View your certificate button. On the right: how settled you feel now, what helped, and the session's minutes and streak](docs/images/07-complete.jpg) | ![The Foundation Certified certificate with the name Asha Rao, listing the five skills of the course](docs/images/08-certificate.jpg) |
 
 ### The toolbar popup
 
 <table>
 <tr>
-<td width="300"><img src="docs/images/02-popup.jpg" width="280" alt="The popup: Foundation, Day 5 Sounds as practice, the course bar, the streak, and a Go to the meditation room button"></td>
+<td width="300"><img src="docs/images/02-popup.jpg" width="280" alt="The popup: Flow, Day 1 of 7, the course bar, the streak, the Foundation Certified badge, a Meditate button and Settings"></td>
 <td>
 
 Click the Shhanti icon in the toolbar to see:
 
 - your level (Foundation or Flow) and today's course day
-- the course bar, with each day's skill
+- the course bar, with each day's skill (Foundation) or day number (Flow)
 - your streak, and any certificates earned
 - two buttons: **Meditate** (into the meditation room) and **Settings**
 
 </td>
 </tr>
 </table>
+
+## Validate AI models (testing and R&D)
+
+A separate page, opened from **Settings**, for the project's research: how well does each model name a sound? It sends a fixed set of public sound clips (ESC-50) to YAMNet on your computer and to two Gemini models you choose, through your own Gemini key. Meditation never uses it.
+
+- Each clip's answers appear side by side as they arrive: YAMNet's in a few milliseconds, each Gemini reply as it streams in.
+- Every Gemini reply is checked against a JSON schema. A reply that fails gets one retry, with the errors sent back.
+- Each model gets 20 seconds per clip. A model that hasn't answered by then is marked "no answer in 20 s", so one slow model can't hold up the run.
+- The results go into a clip-by-clip table and a baseline table: success, valid-JSON rate and latency for each model.
+
+| Live replies | Clip by clip |
+|---|---|
+| ![Clip 1, a dog barking. YAMNet answered in 34 ms with Dog 0.89. gemini-3.8-flash is still waiting for its first text. gemini-3.5-flash-lite streamed valid JSON, "dog barking", in 5.2 s](docs/images/10-validate-replies.jpg) | ![The clip-by-clip table for six clips. YAMNet got all six right. gemini-3.8-flash gave no answer within 20 s on any clip. gemini-3.5-flash-lite got four right, hearing a siren for the rooster and a baby crying for the cat](docs/images/11-validate-table.jpg) |
+
+In this run, gemini-3.8-flash never started replying within the 20 seconds, which is the kind of thing the page is there to show.
 
 ## How it listens
 
@@ -158,7 +171,7 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 **From the zip**
 
-1. Download [`shhanti.zip`](https://github.com/kbr19-dev/shhanti/releases/) from this repository (on the file's page, click the download button) and unzip it. You get a folder called `shhanti`.
+1. Download `shhanti.zip` from the [latest release](https://github.com/kbr19-dev/shhanti/releases/latest) and unzip it. You get a folder called `shhanti`.
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the `shhanti` folder (the one containing `manifest.json`).
 4. Pin **Shhanti** from the puzzle-piece menu, click its icon, then **Go to the meditation room**.
@@ -166,7 +179,7 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 **From this repository:** clone it and load the repository folder itself with **Load unpacked**. It has `manifest.json` at the top.
 
-The extension is about 27 MB, because the sound model, the background sounds and the voice clips are all bundled, so it also works offline (about 6 MB of that is the Validate AI models page's sound clips).
+The extension is about 28 MB, because the sound model, the background sounds and the voice clips are all bundled, so it also works offline (about 6.5 MB of that is the Validate AI models page's sound clips).
 
 ## Voices
 
@@ -212,7 +225,7 @@ sounds/               the four background sounds (Ogg Vorbis)
 voice/                built-in voices: voice/monika/ holds the clips and clips.json
 vendor/, models/      MediaPipe runtime and yamnet.tflite
 dev/                  build and maintenance scripts (not included in shhanti.zip)
-docs/                 the full guide, and this page's screenshots and videos
+docs/                 the full guide, and this page's screenshots
 ```
 
 ## Building
@@ -221,7 +234,7 @@ docs/                 the full guide, and this page's screenshots and videos
 bash dev/build.sh
 ```
 
-This packages the extension as `shhanti.zip` next to the repository folder, leaving out `dev/`, `docs/` and `SCRIPTS.md`. It needs `zip` and runs on macOS and Linux.
+This packages the extension as `shhanti.zip` next to the repository folder, leaving out `dev/`, `docs/`, `reports/`, `research_notes/` and `SCRIPTS.md`. It also makes `shhanti-test.zip`, a test build with developer tools in the meditation room (`room.html?dev`): it installs beside the release as "Shhanti (test build)" and keeps its own data. It needs `zip` and runs on macOS and Linux.
 
 Other scripts:
 
@@ -229,6 +242,7 @@ Other scripts:
 - `node dev/export-scripts.mjs` rewrites [`SCRIPTS.md`](SCRIPTS.md), the full text of everything the guide can say.
 - `node dev/make-voice.mjs` makes the voice clips. It needs `ELEVENLABS_API_KEY`, which is never written into the extension.
 - `python3 dev/make-ambient.py` remakes the background sounds.
+- `python3 dev/video/promo.py` and `python3 dev/video/long.py` render the two videos from screen recordings (GStreamer and Pillow); `python3 dev/video/make-vo.py` makes the walkthrough's narration with ElevenLabs, and `python3 dev/video/readme_shots.py <url>` takes this page's screenshots from the test build in headless Chrome.
 - `python3 dev/benchmark/make-benchmark.py <download-folder>` rebuilds the benchmark: 68 clips (34 sounds × 2) from the public ESC-50 dataset, CC0 and CC-BY recordings only, written to `benchmark/` and credited in [`benchmark/CREDITS.md`](benchmark/CREDITS.md). The Validate AI models page (`validate.html`, in *Settings*) runs them through YAMNet and two Gemini models.
 
 The [full guide](docs/GUIDE.md) covers every feature in detail, microphone troubleshooting and voices.
