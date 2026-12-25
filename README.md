@@ -26,6 +26,11 @@ Chrome 116+ · Manifest V3 · Version 1.6.0 · Sound recognition runs on your co
 | [![Watch the walkthrough on YouTube](docs/images/video-walkthrough.jpg)](https://youtu.be/hQEWSePxFJ8) | [![Watch the Validate AI models video on YouTube](docs/images/video-promo-validate.jpg)](https://youtu.be/VqNsnbGPgYI) |
 | The whole app, narrated by Monika: where it started, the check-in and Settings, a real 10-minute session with a dog and a snorer, and the Validate AI models page. | YAMNet on the laptop and two Gemini models hear the same six clips, side by side, and the results go into a table. |
 
+| Word Weave (3 min) | Word Weave promo (38 s) |
+|---|---|
+| [![Watch the Word Weave video on YouTube](docs/images/video-word-weave.jpg)](https://youtu.be/ty7-DSnO0Dc) | [![Watch the Word Weave promo on YouTube](docs/images/video-word-weave-promo.jpg)](https://youtu.be/qtnXJgLFPUQ) |
+| Why the quiz needs an AI agent, how its loop and four tools work, and a real Medium game with Gemini, with every step on the screen. When an answer comes without a total, the tool returns an error and Gemini asks for it. | Can you count the words with your eyes closed? The first round of the same game, in short. |
+
 The first version of Shhanti, before the redesign, is [on YouTube too](https://www.youtube.com/watch?v=QToNinfXrlU).
 
 ## Why Shhanti?
