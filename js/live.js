@@ -1,6 +1,7 @@
-// The Gemini key for Validate AI models (validate.html, testing and R&D only): Gemini models name the
-// sounds in fixed clips, to compare them with YAMNet on this computer. Meditation sessions never use
-// the key. This file holds the key setup: checking a key with Google, and the key form on that page.
+// The user's own Gemini key, for two pages: Word Weave (quiz.html), where Gemini runs the quiz and hears
+// the player's replies, and Validate AI models (validate.html, testing and R&D only), where Gemini models
+// name the sounds in fixed clips. Meditation sessions never use the key. This file holds the key setup:
+// checking a key with Google, and the key form on those pages.
 // The key is stored only in this browser (store.js getLiveKey) and is sent only to Google's Gemini
 // API, never anywhere else.
 import { getLiveKey, setLiveKey, removeLiveKey } from './store.js';

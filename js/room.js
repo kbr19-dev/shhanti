@@ -169,7 +169,13 @@ function renderCheckin() {
   const foundation = level === 'foundation';
   const timer = isTimer();
 
-  radioGroup($('modePick'), [{ value: 'guided', label: 'Guided session' }, { value: 'timer', label: 'Silent timer' }], state.mode, (m) => {
+  // Word Weave is a page of its own (quiz.html), which has the same menu to come back.
+  radioGroup($('modePick'), [{ value: 'guided', label: 'Guided session' }, { value: 'timer', label: 'Silent timer' }, { value: 'quiz', label: 'Word Weave' }], state.mode, (m) => {
+    if (m === 'quiz') {
+      renderCheckin(); // so the browser's Back button finds the menu as it was
+      location.href = 'quiz.html';
+      return;
+    }
     state.mode = m;
     state.oneMinute = false;
     state.timer = { ...DEFAULT_SETTINGS.timer, ...state.settings.timer };

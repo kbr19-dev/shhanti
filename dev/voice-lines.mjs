@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { buildSession, splitSentences, GOAL_ORDER } from '../js/library.js';
 import { SOUNDS } from '../js/sounds.js';
 import { PREVIEW_LINE } from '../js/voice.js';
+import { QUIZ_CLIPS } from '../js/quiz-lines.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
 
@@ -76,6 +77,8 @@ export function collectSentences() {
   if (lines.soundCheck?.quiet) add(lines.soundCheck.quiet, 'sound check');
   add(lines.tooNoisy, 'too noisy');
   add(PREVIEW_LINE, 'voice preview');
+  // Word Weave (quiz.html): its lines, the ten words and the numbers.
+  for (const line of QUIZ_CLIPS) add(line, 'word weave');
   return found;
 }
 

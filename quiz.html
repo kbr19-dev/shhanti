@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Weave · Shhanti</title>
+  <!-- Word Weave: an eyes-closed listening quiz run by a Gemini agent with four tools (js/quiz.js).
+       Opened from the popup. Meditation sessions (room.html) don't use any of this. -->
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/room.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <script type="module" src="js/quiz.js"></script>
+</head>
+<body class="quiz-page">
+  <div class="sky" aria-hidden="true"></div>
+  <main id="quiz">
+
+    <!-- 1. Before the game: eyes open. The same layout as the meditation check-in. -->
+    <section id="ready" class="checkin">
+      <header class="ci-head">
+        <span class="brand"><span class="app-mark" aria-hidden="true"></span><span>Shhanti</span></span>
+        <div class="segmented mode-pick" id="modePick" role="radiogroup" aria-label="What to do">
+          <button type="button" role="radio" data-mode="guided" aria-checked="false">Guided session</button>
+          <button type="button" role="radio" data-mode="timer" aria-checked="false">Silent timer</button>
+          <button type="button" role="radio" data-mode="quiz" aria-checked="true">Word Weave</button>
+        </div>
+        <button class="btn ghost settings-open" id="settingsOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+      </header>
+      <div class="ci-grid">
+        <div class="ci-left">
+          <section class="day-card" aria-labelledby="quizTitle">
+            <p class="eyebrow">Eyes-closed quiz</p>
+            <h1 id="quizTitle">Word Weave</h1>
+            <p class="lede">Pick a few words from the screen, then close your eyes. Monika weaves them into an old memory pattern, and you count them as they go by.</p>
+            <div class="day-orb" aria-hidden="true"><i class="day-orb-ring"></i><i class="day-orb-ring outer"></i><i class="day-orb-body"></i></div>
+            <dl class="q-how">
+              <div><dt>You pick</dt><dd>“Moon and river.”</dd></div>
+              <div class="monika"><dt>You hear</dt><dd>“Moon river, river moon, moon river.”</dd></div>
+              <div><dt>You count</dt><dd>“Moon three, river three, total six.”</dd></div>
+            </dl>
+          </section>
+          <div class="ci-go">
+            <button class="btn primary big" id="start" type="button">Begin</button>
+            <p class="begin-summary" id="summary" aria-live="polite"></p>
+            <p class="q-problem" id="problem" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="ci-right">
+          <section class="field">
+            <h2 id="playLabel"><span class="step-num" aria-hidden="true">1</span>What would you like to play?</h2>
+            <div class="goals" id="modes" role="radiogroup" aria-labelledby="playLabel"></div>
+            <p class="note">Each round is longer than the one before, so there are more words to count.</p>
+          </section>
+
+          <section class="field">
+            <h2 id="answerLabel"><span class="step-num" aria-hidden="true">2</span>How will you answer?</h2>
+            <div class="segmented" id="answer" role="radiogroup" aria-labelledby="answerLabel">
+              <button type="button" role="radio" data-v="voice" aria-checked="true">With my voice</button>
+              <button type="button" role="radio" data-v="type" aria-checked="false">By typing</button>
+            </div>
+            <p class="note" id="privacyNote"></p>
+            <p class="note" id="voiceNote" hidden></p>
+          </section>
+
+          <section class="field">
+            <h2><span class="step-num" aria-hidden="true">3</span>Your Gemini key</h2>
+            <div class="q-card">
+              <div class="key-box" id="keyForm"></div>
+              <label class="q-model" id="modelRow" hidden>Model <select id="model"></select></label>
+            </div>
+          </section>
+
+          <aside class="rules">
+            <strong>Where the patterns come from</strong>
+            <p>Vedic students in India repeat a text in woven patterns, so that no syllable is ever lost. Word Weave borrows three of them: <b>krama</b> (1-2, 2-3), <b>jata</b> (1-2, 2-1, 1-2) and <b>ghana</b> (1-2, 2-1, 1-2-3, 3-2-1, 1-2-3). Only the patterns are used, with everyday words. No mantra is ever spoken here.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The game: eyes closed -->
+    <section id="play" class="q-play" hidden>
+      <div class="q-orb" id="orb" aria-hidden="true"><i class="q-ring outer"></i><i class="q-ring"></i><i class="q-pond"></i></div>
+      <p class="q-state" id="state"></p>
+      <p class="caption" id="caption"></p>
+      <ul class="q-board" id="board" aria-label="Words to pick from" hidden></ul>
+      <form class="q-type" id="typeForm" hidden>
+        <input id="typed" type="text" autocomplete="off" maxlength="120" aria-label="Your answer">
+        <button class="btn primary small" type="submit">Send</button>
+      </form>
+      <div class="q-play-actions">
+        <button class="btn ghost small" id="toggleSteps" type="button" aria-expanded="false" aria-controls="steps">Show Gemini's steps</button>
+        <button class="btn ghost small" id="stop" type="button">Stop <kbd>Esc</kbd></button>
+      </div>
+    </section>
+
+    <!-- 3. After the game: eyes open -->
+    <section id="done" class="result result-complete" hidden>
+      <header class="result-head"><span class="brand small"><span class="app-mark small" aria-hidden="true"></span>Shhanti</span></header>
+      <div class="done-grid">
+        <section class="done-story">
+          <div class="done-mark" aria-hidden="true"><i></i><i></i><i class="pond"></i></div>
+          <p class="eyebrow">Word Weave</p>
+          <h1 id="doneTitle">Well listened.</h1>
+          <p class="lede" id="doneLede"></p>
+          <div class="actions"><button class="btn primary" id="again" type="button">Play again</button></div>
+        </section>
+        <section id="results" aria-label="Your rounds"></section>
+      </div>
+    </section>
+
+    <!-- Every step of the agent: live during the game, and complete after it -->
+    <section id="steps" class="q-steps" aria-labelledby="stepsTitle" hidden>
+      <header>
+        <h2 id="stepsTitle">Gemini's steps</h2>
+        <button class="btn small" id="copyLog" type="button">Copy the log</button>
+      </header>
+      <p class="note" id="stepsNote"></p>
+      <ol id="stepList"></ol>
+    </section>
+  </main>
+</body>
+</html>

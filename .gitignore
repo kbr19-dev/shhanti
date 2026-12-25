@@ -1,0 +1,13 @@
+# Keys, logins and local settings: never commit these
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+.claude/settings.local.json
+
+# Builds and caches
+*.zip
+node_modules/
+__pycache__/
+.DS_Store

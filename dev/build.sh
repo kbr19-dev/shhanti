@@ -19,7 +19,7 @@ grep -q "TEST_SWITCH = false;" "$SRC/js/config.js" || { echo "js/config.js must 
 # guide, so the zip gets the guide as its README.
 tidy() {
   if [ -f "$1/docs/GUIDE.md" ]; then cp "$1/docs/GUIDE.md" "$1/README.md"; fi
-  rm -rf "$1/.git" "$1/.github" "$1/.gitignore" "$1/.gitattributes" "$1/docs" "$1/reports" "$1/research_notes" "$1/.claude"
+  rm -rf "$1/.git" "$1/.github" "$1/.gitignore" "$1/.gitattributes" "$1/docs" "$1/reports" "$1/research_notes" "$1/logs" "$1/.claude"
   rm -f "$1"/*.zip
   find "$1" -name .DS_Store -delete
 }

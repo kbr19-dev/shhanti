@@ -1,0 +1,118 @@
+/* Word Weave (quiz.html). The screens use the check-in, session and results styles of room.css, and the
+   colours of base.css, so the game turns to dusk by itself. */
+
+/* ---------- Before the game ---------- */
+.quiz-page .lede { text-wrap: pretty; }
+.q-how { margin: 6px 0 0; display: grid; }
+.q-how div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.q-how dt { font-size: 0.8125rem; font-weight: 600; color: var(--sage-deep); }
+.q-how .monika dt { color: var(--clay-deep); }
+.q-how dd { margin: 0; font-family: var(--serif); font-size: 1.02rem; line-height: 1.45; }
+
+.quiz-page .goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.q-model select, .q-type input {
+  font: inherit; color: var(--ink); background: var(--bg-1);
+  border: 0; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.q-model select:focus-visible, .q-type input:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--sage-deep), 0 0 0 3px rgba(var(--accent-rgb), 0.18); }
+.quiz-page .ci-right .field > .note { margin: 14px 0 0; max-width: 62ch; }
+.quiz-page .rules p { margin: 8px 0 0; }
+
+.q-card { padding: 20px 22px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); }
+.q-card .key-box { margin: 0; padding: 0; background: none; box-shadow: none; }
+.q-card .key-form .note { margin: 0; }
+.q-model { display: flex; flex-direction: row; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--ink-soft); }
+.q-model select { flex: 1; max-width: 300px; padding: 9px 12px; font-size: 0.875rem; }
+.q-problem { margin: 0; padding: 12px 16px; border-radius: var(--r-sm); background: var(--clay-wash); color: var(--clay-deep); font-size: 0.92rem; }
+
+/* ---------- The game ---------- */
+#play:not([hidden]) { animation: q-fade 1.4s ease-out 0.9s both; } /* once the page is nearly dusk */
+#done:not([hidden]), body:not(.in-session) .q-steps:not([hidden]) { animation: q-fade 0.9s ease-out 0.7s both; }
+.quiz-page:not(.in-session) { transition-duration: 1.2s; } /* and back to paper */
+@keyframes q-fade { from { opacity: 0; } }
+
+.q-play { min-height: 100vh; padding: 24px; display: grid; justify-items: center; align-content: center; text-align: center; }
+.q-orb { --size: clamp(170px, 32vh, 280px); --level: 0; position: relative; width: var(--size); height: var(--size); margin: 34px 0 60px; }
+.q-orb i { position: absolute; display: block; border-radius: 48% 52% 55% 45% / 50% 46% 54% 50%; }
+.q-pond { inset: 0; background: var(--pond); filter: brightness(0.9); box-shadow: 0 0 60px 14px rgba(226, 184, 150, 0.14); transform: scale(calc(0.93 + var(--level) * 0.12)); transition: transform 0.15s linear; animation: pond-morph 16s ease-in-out infinite; }
+.q-ring { inset: -9%; border: 1px solid rgba(var(--overlay-rgb), 0.12); transition: border-color 0.4s; animation: pond-morph 22s ease-in-out infinite reverse; }
+.q-ring.outer { inset: -17%; border-color: rgba(var(--overlay-rgb), 0.07); animation-duration: 28s; }
+/* The three breaths: 4 seconds in, 6 out, like the breathing in a session. */
+.q-orb[data-breath="in"] .q-pond { transform: scale(1.1); transition: transform 4s ease-in-out; }
+.q-orb[data-breath="out"] .q-pond { transform: scale(0.8); transition: transform 6s ease-in-out; }
+/* Your turn: the rings turn clay, and the pond swells a little with your voice. */
+.q-orb.listening .q-ring { border-color: var(--clay); }
+.q-orb.listening .q-ring.outer { border-color: rgba(226, 184, 150, 0.4); }
+.q-state { margin: 0; min-height: 1.6em; font-size: 0.875rem; color: var(--muted); }
+.q-orb.listening ~ .q-state { color: var(--clay); font-weight: 600; }
+.q-play .caption { margin-top: 6px; max-width: 24em; text-wrap: balance; }
+.q-type { display: flex; gap: 10px; width: min(460px, 100%); margin-top: -34px; }
+.q-type input { flex: 1; min-width: 0; padding: 12px 16px; }
+.q-play-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.q-play-actions kbd { margin-left: 6px; font: inherit; font-size: 0.75rem; color: var(--faint); }
+
+/* The ten words, while the player picks with eyes open. */
+.q-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: min(640px, 100%); margin: 26px 0 0; padding: 0; list-style: none; }
+.q-board[hidden] { display: none; }
+.q-board li { padding: 11px 6px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px transparent; font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--ink); transition: background 0.3s, box-shadow 0.3s, opacity 0.5s; }
+.q-board li.now { background: rgba(var(--overlay-rgb), 0.1); }
+.q-board li.chosen { background: rgba(var(--accent-rgb), 0.2); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.7); }
+.q-board:has(.chosen) li:not(.chosen) { opacity: 0.4; }
+.picking .q-orb { --size: clamp(100px, 18vh, 150px); margin: 20px 0 40px; }
+.picking .q-type { margin-top: 24px; }
+
+/* ---------- After the game ---------- */
+#results { display: grid; gap: 14px; }
+.q-round { padding: 22px 26px; border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-raised); }
+.q-round header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.q-round h2 { font-size: 1rem; font-weight: 600; }
+.q-round header span { font-size: 0.8125rem; color: var(--muted); }
+.q-said { margin: 10px 0 16px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 1.1rem; line-height: 1.5; color: var(--ink-soft); }
+.q-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.q-counts li { padding: 7px 14px; border-radius: 999px; font-size: 0.875rem; background: var(--sage-wash); color: var(--ink); }
+.q-counts li.off { background: var(--clay-wash); color: var(--clay-deep); }
+.q-counts li b { font-weight: 650; }
+
+/* ---------- The agent's steps ---------- */
+.q-steps { box-sizing: border-box; width: min(1160px, 100% - 80px); margin: 0 auto 56px; padding: 26px 30px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-raised); text-align: left; }
+.q-steps header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.q-steps h2 { font-size: 1.1875rem; font-weight: 600; }
+.q-steps .note { margin: 6px 0 14px; }
+#stepList { list-style: none; margin: 0; padding: 0; }
+#stepList li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 6px 0; font-size: 0.9rem; line-height: 1.5; }
+#stepList li > b { font-weight: 600; font-size: 0.8125rem; line-height: 1.7; color: var(--muted); }
+#stepList li > span { overflow-wrap: anywhere; color: var(--ink); }
+#stepList li.query { display: block; margin-top: 12px; padding: 12px 0 2px; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); }
+#stepList li.thought > span { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+#stepList li.tool_call > b { color: var(--sage-deep); }
+#stepList li.error > b, #stepList li.error > span { color: var(--clay-deep); }
+body.in-session #stepList li.error > b, body.in-session #stepList li.error > span { color: var(--clay); }
+#stepList li.answer > b { color: var(--ink); }
+#stepList code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.84rem; font-weight: 600; }
+#stepList .args { color: var(--ink-soft); }
+
+/* Watching the steps live (for a demonstration): the game and its steps side by side. */
+@media (min-width: 900px) {
+  .in-session.steps-open #quiz { max-width: 1240px; margin: 0 auto; padding: 24px 40px; display: grid; grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr); gap: 28px; }
+  .in-session.steps-open .q-play { min-height: calc(100vh - 48px); padding: 0; }
+  .in-session.steps-open .q-steps { width: auto; margin: 0; height: calc(100vh - 48px); display: flex; flex-direction: column; }
+  .in-session.steps-open #stepList { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(var(--overlay-rgb), 0.25) transparent; }
+}
+@media (max-width: 899px) {
+  .in-session.steps-open .q-play { min-height: 0; }
+  .in-session.steps-open .q-orb { --size: 110px; }
+  .done-grid { display: flex; flex-direction: column; align-items: stretch; padding-left: 0; }
+  .q-steps { width: calc(100% - 40px); }
+}
+@media (max-width: 700px) { .quiz-page .goals { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .q-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+  .q-board li { padding: 8px 6px; font-size: 1.2rem; }
+  .q-steps { padding: 22px 20px; }
+  #stepList li { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .q-orb i, #play, #done, .q-steps { animation: none !important; } }
+
+/* ---------- The voice test (dev/voice-test.html) ---------- */
+.quiz { max-width: 720px; margin: 0 auto; padding: 48px 24px 72px; }
+.quiz .q-card { margin-top: 20px; }

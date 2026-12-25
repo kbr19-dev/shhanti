@@ -10,7 +10,9 @@ A Chrome extension with a spoken meditation guide that listens to your room.<br>
 When a dog barks, a phone rings or the doorbell goes, the guide notices it too<br>
 and helps you meet the sound calmly. You don't need a silent room to practise.
 
-Chrome 116+ · Manifest V3 · Version 1.5.1 · Sound recognition runs on your computer, and meditation never records or sends anything
+Chrome 116+ · Manifest V3 · Version 1.6.0 · Sound recognition runs on your computer, and meditation never records or sends anything
+
+**[Download the latest release](https://github.com/kbr19-dev/shhanti/releases/latest)** · [Install](#install) · [Versions and features](#versions-and-features) · [Full guide](docs/GUIDE.md)
 
 </div>
 
@@ -44,8 +46,48 @@ Shhanti turns that around. It recognises everyday sounds as they happen, on your
 - **Says as much as you want.** Choose how often everyday sounds are mentioned (Often, Balanced or Rarely), and set the voice's speed and pause length.
 - **A silent timer.** No voice, just bells: one to begin, optional bells every 2 to 15 minutes, and one to end. Doorbells and phones still show **I need to go**.
 - **Validate AI models (testing and R&D, not part of the meditation).** A separate page, opened from Settings, runs 68 fixed public sound clips through the on-device model and two Gemini models with your own free Gemini key: the replies stream in, every reply is checked against a JSON schema (with one retry that includes the errors), and a baseline table records success, valid-JSON rate and latency. Sessions never use it.
+- **Word Weave, an eyes-closed listening quiz.** Choose Easy (two words), Medium (three) or Difficult (five), and say the words you like from the list on the screen. Then close your eyes: they come back woven into an old memory pattern, and you count how many times each word came, and how many in total. There are three rounds, each longer than the one before. If there's noise behind your voice, you're told, and asked again when it covered your answer. A Gemini agent runs the game through four tools, with your own Gemini key, and the page shows every step it took.
 - **Workday bells.** Optional gentle reminders during working hours ("One breath, right here."), with a 1-minute sit one click away. Set them up in **Settings → Workday bells**.
-- **Private by design.** On the free path, the microphone audio never leaves your computer and is never saved. Only the names and times of sounds go into your session history, which stays in your browser.
+- **Private by design.** While you meditate, the microphone audio never leaves your computer and is never saved. The Word Weave quiz is the one exception: your short spoken replies go to Google's Gemini with your own key. Only the names and times of sounds go into your session history, which stays in your browser.
+
+## Versions and features
+
+| Release | App version | Date | In short |
+|---|---|---|---|
+| [**v3**](https://github.com/kbr19-dev/shhanti/releases/tag/v3) (latest) | 1.6.0 | 25 December 2026 | Word Weave, an eyes-closed listening quiz |
+| [**v2**](https://github.com/kbr19-dev/shhanti/releases/tag/v2) | 1.5.1 | 17 December 2026 | A new look, a silent timer, workday bells, a Settings page and Validate AI models |
+| [**v1**](https://github.com/kbr19-dev/shhanti/releases/tag/v1) | 1.2.0 | 11 December 2026 | The first release: a spoken guide that listens to the room |
+
+### v3 (1.6.0): Word Weave
+
+- **A listening quiz played with your eyes closed.** Pick words, hear them woven into a memory pattern, and count them. Three modes (Easy, Medium, Difficult), with three rounds each.
+- **Played by voice.** You say your words and your counts, and can type instead. If noise covered your answer, you're asked again.
+- **Run by a Gemini agent with four tools:** `offer_words`, `play_pattern`, `ask_count` and `check_count`. The code does the counting, so the right answer never depends on the model. *Gemini's steps* shows every call, and you can copy the log.
+- **106 new voice clips,** 722 in all, so everything in the quiz is said by Monika.
+- **Word Weave in the menus:** at the top of the check-in screen and in the toolbar popup.
+- **Clearer privacy wording** in the app, the guide and this page, because the quiz sends your short spoken replies to Gemini. Meditation still sends nothing.
+
+Word Weave is new and has had little testing with real Gemini models so far. If a game can't start, the screen says why.
+
+### v2 (1.5.1): a new look and more control
+
+- **The Dawn Courtyard design:** a light check-in, Settings and popup, a dusk session screen, new icons, and bundled fonts.
+- **A silent timer** with start, interval and end bells.
+- **Workday bells:** optional reminders during working hours, with a 1-minute sit one click away.
+- **A Settings page** for voice, listening and workday bells, where each setting is chosen once before the first session.
+- **How often sounds are mentioned:** Often, Balanced or Rarely. The pauses between sentences can be shorter or longer too.
+- **Validate AI models:** a research page that compares the on-device model with two Gemini models on 68 public clips.
+- Tried in 1.3 to 1.5.0 and removed in 1.5.1: safety questions and a support card, and comparing AI models during a session.
+
+### v1 (1.2.0): the first release
+
+- **A spoken guide with captions** and a breathing orb, in Monika's voice (616 recorded sentences).
+- **Sound recognition on your computer:** 45 named sounds in six groups, with a 15-second sound check at the start.
+- **Sounds worked into the practice:** gentle lines for everyday noise, cutting in for loud, sudden sounds, and **I need to go** for doorbells and phones.
+- **The Foundation course** (5 days) and **Flow**, with streaks and certificates.
+- **Background sounds, a welcome tour, and a new name:** the app was called TaPause before this.
+
+The [full guide](docs/GUIDE.md) describes each version in detail.
 
 ## A session, step by step
 
@@ -97,11 +139,40 @@ Click the Shhanti icon in the toolbar to see:
 - your level (Foundation or Flow) and today's course day
 - the course bar, with each day's skill (Foundation) or day number (Flow)
 - your streak, and any certificates earned
-- two buttons: **Meditate** (into the meditation room) and **Settings**
+- buttons for **Meditate** (into the meditation room), **Word Weave** and **Settings**
 
 </td>
 </tr>
 </table>
+
+## Word Weave, the listening quiz
+
+Open it from the top of the check-in screen or from the toolbar popup. It needs a [free Gemini key](https://aistudio.google.com/apikey), which you paste into the page once.
+
+![The Word Weave page: the three modes, answering by voice or by typing, and the box for the Gemini key](docs/images/12-word-weave.jpg)
+
+1. **Pick your words** from the ten on the screen: *"Moon and river."*
+2. **Close your eyes and listen:** *"Moon river, river moon, moon river."*
+3. **Say what you counted:** *"Moon three, river three, total six."*
+
+| Mode | Words | Pace |
+|---|---|---|
+| Easy | 2 | Slow |
+| Medium | 3 | Normal |
+| Difficult | 5 | Changing |
+
+The patterns (*krama*, *jata* and *ghana*) are the ones Vedic students use to remember a text without losing a syllable. Only the patterns are borrowed, with everyday words.
+
+Gemini runs the game by calling four tools, one step at a time, with the whole conversation in every request:
+
+| Tool | What it does |
+|---|---|
+| `offer_words` | Shows the ten words and records your choice |
+| `play_pattern` | Builds the pattern, counts it in code, and plays it |
+| `ask_count` | Asks how many times you heard each word, and records your answer |
+| `check_count` | Compares your numbers with the real counts, and says how you did |
+
+A tool that gets something wrong sends back one sentence saying how to fix it, so Gemini can correct itself.
 
 ## Validate AI models (testing and R&D)
 
@@ -159,14 +230,15 @@ A day counts when you complete one full session. A missed day resets the streak 
 
 ## Privacy
 
-- The microphone audio is analysed in memory on your computer. It is **never recorded, saved or sent anywhere**. Only the names and times of sounds noticed are kept in the session history.
-- The microphone is on only during a session, or during the microphone test in Settings.
+- While you meditate, the microphone audio is analysed in memory on your computer. It is **never recorded, saved or sent anywhere**. Only the names and times of sounds noticed are kept in the session history.
+- **The Word Weave quiz is different, because Gemini has to hear your answers.** Your short spoken replies go to Google's Gemini API with your own key. It records only after the beep, until you stop talking (15 seconds at most). The recordings stay in memory until the game ends and are never saved. You can type your answers instead, and then the microphone stays off.
+- The microphone is on only during a session, during a Word Weave game played by voice, or during the microphone test in Settings.
 - Settings, history and certificates stay in this browser (`chrome.storage.local`).
 - The permissions are `storage`, `alarms` and `offscreen` (the workday bells, and the hidden page that plays their sound), plus the microphone prompt Chrome shows you. `notifications` is optional: Chrome asks for it only if you turn on workday bells. There are no host permissions, no content scripts, and no tracking.
-- **Meditation never sends anything. Only the Validate AI models page does, when you run it:** its own public clips (ESC-50) and fixed instructions go to two Gemini models through the user's own Gemini API key. Nothing from the room, the history or the settings is sent.
-- The key is stored only in this browser, apart from the settings, is used only by that page, and is sent only to Google's Gemini API (in a request header, never in a web address). On a free key Google may use what it receives to improve its products; a key with billing turned on keeps it out of that.
+- **Meditation never sends anything.** Two separate pages do, only when you use them, and only to Google's Gemini API with your own key. Word Weave sends your request, your replies and the game so far. Validate AI models sends its own public clips (ESC-50) and fixed instructions. Neither sends your session history or settings.
+- The key is stored only in this browser, apart from the settings, is used only by those two pages, and is sent only to Google's Gemini API (in a request header, never in a web address). On a free key Google may use what it receives to improve its products; a key with billing turned on keeps it out of that.
 - The sound model and its runtime are bundled, because Manifest V3 doesn't allow downloading code. Nothing is fetched while you meditate.
-- Apart from the Validate AI models page, only two things can use the internet: the help-video link (when set), and computer voices marked "(online)" if you choose one. The app tells you about each. The built-in Monika voice plays from inside the extension.
+- Apart from those two pages, only two things can use the internet: the help-video link (when set), and computer voices marked "(online)" if you choose one. The app tells you about each. The built-in Monika voice plays from inside the extension.
 
 ## Install
 
@@ -184,7 +256,7 @@ The extension is about 28 MB, because the sound model, the background sounds and
 
 ## Voices
 
-**Monika**, a calm Indian English meditation voice made with ElevenLabs, is built in and is the default. Every one of the 616 sentences the guide can say is a short audio clip inside the extension, so it sounds the same on every computer and works offline. Monika is the only voice: on the **Settings** page (the button at the top right of the check-in screen, or **Settings** in the toolbar popup) you choose her speed and pauses. A sentence without a clip yet is said by the computer's own voice, so nothing goes silent.
+**Monika**, a calm Indian English meditation voice made with ElevenLabs, is built in and is the default. Every one of the 722 sentences she can say, in the meditations and in Word Weave, is a short audio clip inside the extension, so it sounds the same on every computer and works offline. Monika is the only voice: on the **Settings** page (the button at the top right of the check-in screen, or **Settings** in the toolbar popup) you choose her speed and pauses. A sentence without a clip yet is said by the computer's own voice, so nothing goes silent.
 
 ## Built with
 
@@ -200,6 +272,7 @@ The extension is about 28 MB, because the sound model, the background sounds and
 manifest.json         Manifest V3: "storage", "alarms" and "offscreen" (optional "notifications"), and 'wasm-unsafe-eval' so the sound model can run
 popup.html            toolbar popup
 room.html             meditation room: welcome tour, check-in, session, results
+quiz.html             Word Weave, the eyes-closed listening quiz
 validate.html         Validate AI models (testing and R&D): the fixed clips through YAMNet and two Gemini models
 benchmark/            the 68 fixed clips (ESC-50) and their credits, for validate.html
 certificate.html      certificates: drawn on a canvas, optional name, save as PNG
@@ -217,7 +290,14 @@ js/store.js           settings and history (chrome.storage.local)
 js/service-worker.js  workday bells (chrome.alarms + optional notifications)
 js/offscreen.js       plays the workday bell's sound (offscreen.html; a service worker has no audio)
 js/validate.js        the Validate AI models page: runs, live replies, the schema self-test, results
-js/live.js            the Gemini key (validate page only): checking it with Google, and the key form
+js/quiz.js            the Word Weave page: setup, the game screen, Gemini's steps, results
+js/quiz-agent.js      the agent loop: Gemini → tool → result → Gemini, with the whole conversation each time
+js/quiz-tools.js      the four tools Gemini can call, and their error messages
+js/quiz-patterns.js   builds the word patterns and counts them (no AI)
+js/quiz-lines.js      every line Monika can say in the quiz
+js/quiz-voice.js      plays the quiz's voice clips on a steady beat
+js/reply-recorder.js  records a short spoken reply, and notices noise behind it
+js/live.js            the Gemini key (Word Weave and the validate page): checking it with Google, and the key form
 js/sound-ids.js       the 54 sound labels shared by YAMNet and Gemini
 js/sound-compare.js   one clip to YAMNet and two Gemini models: streaming, JSON check, one retry
 js/scorecard.js       the validate page's scores: accuracy, valid JSON, speed, export
@@ -239,6 +319,7 @@ This packages the extension as `shhanti.zip` next to the repository folder, leav
 
 Other scripts:
 
+- `dev/test-quiz.html` runs the Word Weave tests in the browser, with a stand-in for Gemini. Serve the folder with `python3 -m http.server` and open the page.
 - `node dev/check-scripts.mjs` checks that every session fits its time, using the voice's real clip lengths.
 - `node dev/export-scripts.mjs` rewrites [`SCRIPTS.md`](SCRIPTS.md), the full text of everything the guide can say.
 - `node dev/make-voice.mjs` makes the voice clips. It needs `ELEVENLABS_API_KEY`, which is never written into the extension.

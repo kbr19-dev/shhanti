@@ -177,9 +177,14 @@ export async function resetProgress() {
 export const getBenchRuns = () => get('benchRuns', []);
 export const setBenchRuns = (runs) => set('benchRuns', runs);
 
-/* ---------- The user's own Gemini API key (only for the Validate AI models page, validate.html) ---------- */
+// Word Weave (quiz.html): the model, the way of answering and the mode chosen last. No scores or
+// voice clips are ever saved.
+export const getQuizChoices = () => get('quiz', {});
+export const setQuizChoices = (choices) => set('quiz', choices);
+
+/* ---------- The user's own Gemini API key (for Word Weave, quiz.html, and Validate AI models, validate.html) ---------- */
 // The key is kept on its own, never inside settings, so it can't travel with them. It's sent only to
-// Google's Gemini API (live.js, sound-compare.js). Stored as { key, ok, audioModels, message, checkedAt }.
+// Google's Gemini API (live.js, sound-compare.js, quiz-agent.js). Stored as { key, ok, audioModels, message, checkedAt }.
 export const getLiveKey = () => get('liveKey', null);
 export const setLiveKey = (record) => set('liveKey', record);
 export async function removeLiveKey() {
