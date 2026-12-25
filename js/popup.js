@@ -122,6 +122,11 @@ async function init() {
   if (roomTab) $('startBtn').textContent = 'Go to meditation';
   else if (st.doneToday) $('startBtn').textContent = 'Sit again';
   $('startBtn').addEventListener('click', () => openRoom());
+  // Word Weave, the eyes-closed listening quiz, in its own tab.
+  $('quizBtn').addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('quiz.html') });
+    window.close();
+  });
   $('settingsBtn').addEventListener('click', () => openRoom({ settings: true }));
 
   // "How to use" appears only once there's a video to show.

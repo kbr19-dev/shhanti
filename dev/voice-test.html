@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Weave voice test</title>
+  <!-- Development only (dev/build.sh leaves dev/ out of the release). Ten spoken answers go to the real
+       Gemini, to see how many it hears fully right and how long it takes. -->
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/room.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <style>
+    #line { margin: 6px 0 4px; font-family: var(--serif); font-size: 1.7rem; line-height: 1.35; }
+    #now { margin: 0 0 18px; color: var(--muted); min-height: 1.5em; }
+    #now.on { color: var(--clay-deep); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:last-child { white-space: nowrap; }
+    td.wrong { color: var(--clay-deep); }
+    td.right { color: var(--sage-deep); }
+  </style>
+</head>
+<body class="quiz-page">
+  <main class="quiz">
+    <p class="eyebrow">Development only</p>
+    <h1>Voice test</h1>
+    <p class="lede">Read ten answers aloud, each after the beep, the way you would in the quiz. Gemini writes down the numbers it hears.</p>
+    <div class="q-card"><div class="key-box" id="keyForm"></div><label class="q-model">Gemini model <select id="model"></select></label></div>
+    <div class="q-card">
+      <p id="line">Moon three, river three, total six.</p>
+      <p id="now">Press Start when you're ready. Your voice goes to Google's Gemini with your own key.</p>
+      <button class="btn primary" id="go" type="button">Start</button>
+      <button class="btn" id="copy" type="button" hidden>Copy the results</button>
+    </div>
+    <div class="q-card" id="resultCard" hidden>
+      <h2 id="summary"></h2>
+      <table><thead><tr><th>You read</th><th>Gemini heard</th><th>Wait</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </main>
+  <script type="module" src="voice-test.js"></script>
+</body>
+</html>

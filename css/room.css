@@ -289,6 +289,10 @@ output { color: var(--ink-soft); font-variant-numeric: tabular-nums; min-width: 
   .ci-right { order: 2; padding: 0; }
   .ci-go { order: 3; }
 }
+@media (max-width: 480px) {
+  .ci-head .mode-pick { justify-self: stretch; }
+  .ci-head .mode-pick button { flex: 1; padding: 0.75em 0.5em; font-size: 0.8125rem; white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) { .day-orb i { animation: none !important; } }
 
 /* ---------- Session ---------- */

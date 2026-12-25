@@ -11,7 +11,7 @@
    "speed": 0.9
   },
   "seed": 7,
-  "made": "2026-12-11"
+  "made": "2026-12-23"
  },
  "gapSec": 0.6,
  "clips": {
@@ -2431,6 +2431,74 @@
    "1dadef6eae2b91d0.ogg",
    6.303
   ],
+  "A sneeze…": [
+   "f4c0d5ddaf59eb93.ogg",
+   1.222
+  ],
+  "A sneeze again…": [
+   "2784b21ee766924d.ogg",
+   1.62
+  ],
+  "Chanting nearby…": [
+   "e94b3c970ea7c776.ogg",
+   1.606
+  ],
+  "Chanting…": [
+   "c68b6ae25decc79b.ogg",
+   1.314
+  ],
+  "Chanting again…": [
+   "333acc2264d4843e.ogg",
+   1.391
+  ],
+  "Children playing nearby…": [
+   "acb1540a3cf6c247.ogg",
+   1.761
+  ],
+  "Children…": [
+   "83ea60e226e4e3f7.ogg",
+   0.954
+  ],
+  "Children again…": [
+   "db74b51cba6517c4.ogg",
+   1.539
+  ],
+  "A message notification…": [
+   "fdf1795016fae7f2.ogg",
+   1.789
+  ],
+  "A ping…": [
+   "ac79a7ae034e2202.ogg",
+   1.108
+  ],
+  "A ping again…": [
+   "1ff62b986db3233e.ogg",
+   1.418
+  ],
+  "Someone crying…": [
+   "9fc4ed092bdbfab4.ogg",
+   1.959
+  ],
+  "I can hear crying.": [
+   "1d27266a09c6e9fc.ogg",
+   1.666
+  ],
+  "If it's you, that's all right.": [
+   "fa02a3af90ffc9ea.ogg",
+   2.245
+  ],
+  "Let it come, and breathe gently.": [
+   "bd7e2f46fe97cbd5.ogg",
+   3.063
+  ],
+  "Still some tears.": [
+   "ef65b268845e8c0c.ogg",
+   1.805
+  ],
+  "Let them be, and stay with a slow breath.": [
+   "d7a80a8462ec193f.ogg",
+   3.956
+  ],
   "The doorbell…": [
    "9b83eca2c3eb4618.ogg",
    1.135
@@ -2478,6 +2546,362 @@
   "Let's take a few quiet minutes, just for you.": [
    "fd04376a4e92ef11.ogg",
    3.502
+  ],
+  "Welcome to Word Weave.": [
+   "5a8e8f5b47bd3c33.ogg",
+   1.826
+  ],
+  "Pick two words from my list.": [
+   "b6e1e5fb2bdc6462.ogg",
+   2.166
+  ],
+  "Pick three words from my list.": [
+   "a6d988578d6be504.ogg",
+   2.234
+  ],
+  "Pick five words from my list.": [
+   "e07a149d94c740d1.ogg",
+   2.505
+  ],
+  "That word isn't on my list.": [
+   "f2a7495555a4a2d2.ogg",
+   2.829
+  ],
+  "After the soft beep, say the words you like.": [
+   "2ad00c1cc58fc111.ogg",
+   4.195
+  ],
+  "Thank you.": [
+   "e80993548f369c65.ogg",
+   0.795
+  ],
+  "You chose…": [
+   "278ad5a93a38997e.ogg",
+   1.381
+  ],
+  "Sit comfortably, and close your eyes.": [
+   "e6f72d87240a25bd.ogg",
+   3.847
+  ],
+  "Let's take three slow breaths.": [
+   "e2cbafe371234113.ogg",
+   2.539
+  ],
+  "Listen, and count each word.": [
+   "413ccc1c9a1625d1.ogg",
+   3.272
+  ],
+  "Here is the next one.": [
+   "8937fa16a0bc9be5.ogg",
+   1.746
+  ],
+  "How many of each word?": [
+   "c5da314f9893767e.ogg",
+   1.757
+  ],
+  "And how many in total?": [
+   "3c7901b20e142653.ogg",
+   1.734
+  ],
+  "How many times did you hear…": [
+   "a4ec8c7f92654499.ogg",
+   2.35
+  ],
+  "I didn't hear you.": [
+   "a8e994946dd90a45.ogg",
+   1.25
+  ],
+  "I didn't catch that.": [
+   "26d0c339d561e59b.ogg",
+   1.597
+  ],
+  "I can hear some noise around you.": [
+   "ae2a42a8b25ab686.ogg",
+   2.438
+  ],
+  "Please say it once more, a little louder.": [
+   "e417e167434425b4.ogg",
+   4.438
+  ],
+  "Let me see…": [
+   "c6c89694315da2d5.ogg",
+   1.018
+  ],
+  "You said…": [
+   "9f082d8debb883ed.ogg",
+   1.184
+  ],
+  "There were…": [
+   "14f695e1eea8252b.ogg",
+   0.866
+  ],
+  "Total…": [
+   "a43bb72cffda99be.ogg",
+   0.721
+  ],
+  "All correct.": [
+   "af016040d152a2a9.ogg",
+   1.148
+  ],
+  "So close.": [
+   "8af6ac0eb594843a.ogg",
+   1.384
+  ],
+  "That was a long one.": [
+   "e4f4fbf1ccccf4e7.ogg",
+   1.387
+  ],
+  "Let's rest in the quiet for one minute.": [
+   "0a8f3f58c4cea29b.ogg",
+   3.116
+  ],
+  "I've lost the connection.": [
+   "28c6e88188c05762.ogg",
+   1.674
+  ],
+  "Open your eyes whenever you're ready.": [
+   "e3eec9c8a69ddd60.ogg",
+   2.318
+  ],
+  "This one is a little longer.": [
+   "a4abffc4a679dde5.ogg",
+   1.423
+  ],
+  "You're listening well.": [
+   "5b6dc7e8adb6d339.ogg",
+   1.313
+  ],
+  "Take your time with this one.": [
+   "aaa8f0f4241e4f24.ogg",
+   1.7
+  ],
+  "Listen for the busiest word.": [
+   "dbcfce2c0935e114.ogg",
+   2.303
+  ],
+  "Stay close to the sound.": [
+   "91fe147eca4859e9.ogg",
+   2.012
+  ],
+  "Let the last one go, and listen again.": [
+   "aef57d18c8ee7001.ogg",
+   4.764
+  ],
+  "You counted every word today.": [
+   "667672963218abb4.ogg",
+   2.155
+  ],
+  "You listened well today.": [
+   "4a3f3b07ce74912e.ogg",
+   1.498
+  ],
+  "Those were long, and you kept listening.": [
+   "07297bfd6a3b4930.ogg",
+   3.828
+  ],
+  "It was noisy around you, and you still listened.": [
+   "2aba15359a4261a8.ogg",
+   3.924
+  ],
+  "That's enough for today.": [
+   "e20171eee4685769.ogg",
+   1.407
+  ],
+  "Come back whenever you like.": [
+   "1c0aa352e28d2f0f.ogg",
+   1.997
+  ],
+  "Moon.": [
+   "32475c765ec98cc0.ogg",
+   0.946
+  ],
+  "River.": [
+   "5b5a46ae31b7ce5b.ogg",
+   0.675
+  ],
+  "Tree.": [
+   "71c4d1a6c0a060b8.ogg",
+   0.611
+  ],
+  "Bell.": [
+   "7a49c2084e5b3a9e.ogg",
+   0.417
+  ],
+  "Lamp.": [
+   "2777a978be067d20.ogg",
+   0.807
+  ],
+  "Cloud.": [
+   "1ef3470cbd7671a3.ogg",
+   1.129
+  ],
+  "Mango.": [
+   "0d3a77d0c000ad4c.ogg",
+   0.821
+  ],
+  "Peacock.": [
+   "d3c66f773d82825a.ogg",
+   0.999
+  ],
+  "Drum.": [
+   "337a8ed4e8db4827.ogg",
+   0.752
+  ],
+  "Sky.": [
+   "17ba4a2dec6f6b8f.ogg",
+   0.87
+  ],
+  "Zero.": [
+   "9398ad5d7a14a7c9.ogg",
+   0.756
+  ],
+  "Four.": [
+   "e36c16cd4c29a481.ogg",
+   0.671
+  ],
+  "Five.": [
+   "223a37d9b3f9b26a.ogg",
+   0.995
+  ],
+  "Six.": [
+   "eedcbdc9c6a84512.ogg",
+   0.906
+  ],
+  "Seven.": [
+   "cb4d8f0893e8b76f.ogg",
+   0.929
+  ],
+  "Eight.": [
+   "5410a6705aa2fa12.ogg",
+   0.925
+  ],
+  "Nine.": [
+   "70f9c18192745b03.ogg",
+   0.996
+  ],
+  "Ten.": [
+   "93a863511d8680d3.ogg",
+   0.625
+  ],
+  "Eleven.": [
+   "70c471207175798b.ogg",
+   1.108
+  ],
+  "Twelve.": [
+   "8e9286c4039bac7e.ogg",
+   1.099
+  ],
+  "Thirteen.": [
+   "1ef5647ebc98bb3b.ogg",
+   1.013
+  ],
+  "Fourteen.": [
+   "68d7fb45b601d088.ogg",
+   0.799
+  ],
+  "Fifteen.": [
+   "eca2d2e12aaccdf2.ogg",
+   1.022
+  ],
+  "Sixteen.": [
+   "6ee30ca5525798cc.ogg",
+   1.354
+  ],
+  "Seventeen.": [
+   "adba3fb83c2a5695.ogg",
+   1.19
+  ],
+  "Eighteen.": [
+   "34532c9efdfd478e.ogg",
+   0.843
+  ],
+  "Nineteen.": [
+   "c1d7469f54f6ba2f.ogg",
+   1.209
+  ],
+  "Twenty.": [
+   "1f5a8a333fc89443.ogg",
+   0.937
+  ],
+  "Twenty-one.": [
+   "8e85cbae3dac1435.ogg",
+   1.181
+  ],
+  "Twenty-two.": [
+   "8a98a5d58314d580.ogg",
+   1.024
+  ],
+  "Twenty-three.": [
+   "15ba21ddaab33504.ogg",
+   1.028
+  ],
+  "Twenty-four.": [
+   "132869ec2ff3077b.ogg",
+   1.073
+  ],
+  "Twenty-five.": [
+   "6a7fef3230ff5643.ogg",
+   1.23
+  ],
+  "Twenty-six.": [
+   "cf30bc41944d62cb.ogg",
+   1.266
+  ],
+  "Twenty-seven.": [
+   "fad316ee10fb21f8.ogg",
+   1.298
+  ],
+  "Twenty-eight.": [
+   "67ef2ebe625d12e8.ogg",
+   1.237
+  ],
+  "Twenty-nine.": [
+   "97618f896c472792.ogg",
+   1.292
+  ],
+  "Thirty.": [
+   "270068207b2fea2a.ogg",
+   0.878
+  ],
+  "Thirty-one.": [
+   "3a3a282b03889010.ogg",
+   1.054
+  ],
+  "Thirty-two.": [
+   "6ccf7318de46f1ce.ogg",
+   0.92
+  ],
+  "Thirty-three.": [
+   "86c1e0daec14b001.ogg",
+   1.033
+  ],
+  "Thirty-four.": [
+   "8c22714783dab82b.ogg",
+   1.027
+  ],
+  "Thirty-five.": [
+   "4099e51a0f9ef1f3.ogg",
+   1.232
+  ],
+  "Thirty-six.": [
+   "51a9f387168200d2.ogg",
+   1.306
+  ],
+  "Thirty-seven.": [
+   "e9645638a3c98653.ogg",
+   1.158
+  ],
+  "Thirty-eight.": [
+   "a81d13c3427ef87f.ogg",
+   1.358
+  ],
+  "Thirty-nine.": [
+   "f8a16470ad2c9820.ogg",
+   1.335
+  ],
+  "Forty.": [
+   "62875ef3771df6c3.ogg",
+   0.831
   ]
  }
 }
