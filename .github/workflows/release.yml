@@ -1,0 +1,46 @@
+# Builds shhanti.zip from the v3 tag and publishes it as the v3 release. Runs only on a push to release-v3.
+name: Publish the v3 release
+
+on:
+  push:
+    branches: [release-v3]
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Build shhanti.zip from the v3 tag
+        run: |
+          git clone --quiet --depth 1 --branch v3 "https://github.com/${GITHUB_REPOSITORY}.git" shhanti
+          bash shhanti/dev/build.sh
+          unzip -p shhanti.zip shhanti/manifest.json | grep '"version": "1.6.0"'
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: |
+            **Word Weave**, a listening quiz you play with your eyes closed.
+
+            - Pick words, hear them woven into a memory pattern, and count them: *"Moon three, river three, total six."*
+            - Easy, Medium and Difficult, with three rounds each. Answer with your voice or by typing.
+            - A Gemini agent runs the game through four tools, with your own free Gemini key. The code does the counting, and *Gemini's steps* shows every call.
+            - 106 new voice clips by Monika, 722 in all.
+            - Meditation still sends nothing. Only the quiz sends your short spoken replies to Google's Gemini.
+
+            Word Weave is new and has had little testing with real Gemini models so far. If a game can't start, the screen says why.
+
+            **Install:** download `shhanti.zip` below, unzip it, open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick the `shhanti` folder. Needs Chrome 116 or newer.
+
+            App version 1.6.0. Earlier versions and their features are listed in the [README](https://github.com/kbr19-dev/shhanti/blob/v3/README.md#versions-and-features).
+        run: |
+          if gh release view v3 >/dev/null 2>&1; then
+            # A draft (or an earlier run) is there already: add the zip and make it public.
+            gh release upload v3 shhanti.zip --clobber
+            gh release edit v3 --draft=false --latest
+          else
+            gh release create v3 shhanti.zip --verify-tag --latest --title "version 3.0 - Word Weave" --notes "$NOTES"
+          fi
